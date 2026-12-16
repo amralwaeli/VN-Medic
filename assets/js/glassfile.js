@@ -1,6 +1,7 @@
-/* "The glass file" (services.html): one glass plate for every test in a screening package.
+/* "The glass spiral" (services.html): one glass name plate for every test in a screening package,
+   set like the steps of a spiral staircase. Drag to turn it, tap a plate to read about the test.
    All wording lives in the HTML list; the canvas only draws it. Plain WebGL2, no library.
-   Otherwise (reduced motion, Save-Data, weak phone, slow frames, no WebGL2) the still picture and full list stay. */
+   Slow frames lower the sharpness first. Without WebGL2, or if it stays very slow, the full list shows instead. */
 (function () {
   var root = document.querySelector('[data-glassfile]');
   if (!root) return;
@@ -10,10 +11,7 @@
   var items = [].slice.call(root.querySelectorAll('[data-plate]'));
   var canvas = $('canvas');
   var status = $('[data-gf-status]');
-  var calm = matchMedia('(prefers-reduced-motion: reduce)');
-  var weak = !!(navigator.connection && navigator.connection.saveData) || navigator.deviceMemory <= 2;
-  var near = false;
-  var MAX = 21;                                    // slots in the base: package C for women
+  var near = false, seen = false, failed = false;
   var plan = 'a', sel = 0, list = [], scene = null;
 
   function text(el) {
@@ -26,7 +24,7 @@
     sel = i;
     items.forEach(function (li) { li.classList.toggle('is-up', li === list[i]); });
     if (!silent) status.textContent = text(list[i]);
-    if (scene) scene.kick();
+    if (scene) scene.face();
   }
 
   function rebuild(silent) {
@@ -44,7 +42,6 @@
     // Show the first plate this package adds.
     var first = list.findIndex(function (li) { return before.length && before.indexOf(li) === -1; });
     pick(first === -1 ? Math.min(sel, list.length - 1) : first, silent);
-    if (scene) scene.print();
   }
 
   root.addEventListener('change', function () { rebuild(); });
@@ -53,110 +50,102 @@
     if (b) pick((sel + Number(b.getAttribute('data-gf-step')) + list.length) % list.length);
   });
 
-  /* ---------- Scene ---------- */
+  /* ---------- Scene. The axis is y, the spiral has radius 1, the camera looks along -z. ---------- */
   var HEAD = `#version 300 es
   precision highp float; precision highp int;
-  uniform vec4 P[21]; uniform vec3 size, base; uniform int mode;`;
+  uniform vec4 P[${items.length}];                 // each plate: angle, height, distance from the axis, opacity
+  uniform float K[${items.length}];                // and its place in the list
+  uniform vec4 cam, lens;                          // sin and cos of the tilt, distance, height; scale x, y and shift y
+  uniform vec3 size; uniform int mode;`;
 
   var VS = HEAD + `
   layout(location=0) in vec3 p; layout(location=1) in vec3 n;
-  uniform mat4 VP;
-  out vec3 w, nn; out vec2 uv; flat out int id; flat out vec4 st;
+  out vec3 w, nn, eye; out vec2 uv; flat out float k, a, side;
   void main() {
-    id = gl_InstanceID; st = P[id]; nn = n; uv = p.xy / size.xy * .5 + .5;
-    vec3 q = p;
-    if (mode == 0) q = vec3(p.x * 13., -2. * base.y, p.z * 13.);
-    if (mode == 1) {                               // plate: leans about its slot, then lifts
-      q.y += size.y + st.y;
-      float c = cos(st.w), s = sin(st.w);
-      q.yz = vec2(q.y * c - q.z * s, q.y * s + q.z * c);
-      nn.yz = vec2(n.y * c - n.z * s, n.y * s + n.z * c);
-      q.z += st.x;
+    vec4 st = P[gl_InstanceID];
+    k = K[gl_InstanceID]; a = st.w; side = n.z; nn = n; uv = p.xy * .5 + .5;
+    vec3 q = p * size;
+    if (mode == 2) { q = vec3(p.x * size.x, p.z * size.x + size.y, p.y * st.z); nn = n.xzy; } // arm: along z, above the name
+    if (mode > 1) {
+      float c = cos(st.x), s = sin(st.x);
+      if (mode == 3) q.z += st.z;
+      q.xz = vec2(q.x * c + q.z * s, q.z * c - q.x * s); q.y += st.y;
+      nn.xz = vec2(nn.x * c + nn.z * s, nn.z * c - nn.x * s);
     }
-    if (mode == 2) q.y -= size.y;
-    w = q; gl_Position = VP * vec4(q, 1.);
+    w = q; eye = vec3(0., cam.w + cam.z * cam.x, cam.z * cam.y);
+    q.y -= cam.w;
+    float d = cam.z - q.y * cam.x - q.z * cam.y;
+    gl_Position = vec4(q.x * lens.x, (q.y * cam.y - q.z * cam.x) * lens.y + lens.z * d, (d - cam.z) * .4 * d, d);
+    // Glass holds its box twice: first the faces turned away, then the ones turned to us.
+    if (mode == 3 && (dot(nn, eye - w) < 0.) != (gl_VertexID < 132)) gl_Position = vec4(0.);
   }`;
 
   var FS = HEAD + `
-  in vec3 w, nn; in vec2 uv; flat in int id; flat in vec4 st; out vec4 o;
-  uniform vec3 eye; uniform float sweep, gap, focus; uniform sampler2D T;
-  const float N = 21.;
+  in vec3 w, nn, eye; in vec2 uv; flat in float k, a, side; out vec4 o;
+  uniform vec2 band; uniform float used; uniform sampler2D T;
   const vec3 INK = vec3(.055, .165, .278), TEAL = vec3(.055, .478, .420);
 
   float pane(vec2 d, vec2 b, float s) { vec2 q = abs(d) - b; return smoothstep(s, -s, max(q.x, q.y)); }
 
-  // What the glass reflects: a white room with a barred window and a strip light; "sweep" slides them.
+  // What the glass reflects: a white room with a tall barred window and a strip light.
   vec3 room(vec3 r) {
-    float az = atan(r.x, r.z) - sweep, el = asin(clamp(r.y, -1., 1.));
-    az = mod(az + 3.14159, 6.28318) - 3.14159;
-    vec3 c = mix(vec3(.80, .84, .87), vec3(.95, .97, .98), smoothstep(-.3, .7, el));
-    c = mix(c, vec3(.42, .52, .60), smoothstep(.05, -.5, el) * .6);
-    float win = pane(vec2(az + .55, el - .42), vec2(.34, .40), .035)
-      * (1. - pane(vec2(az + .55, el - .42), vec2(.018, .5), .01))
-      * (1. - pane(vec2(az + .55, el - .50), vec2(.5, .014), .01));
-    return c + 1.5 * win + 1.15 * pane(vec2(az - .75, el - .55), vec2(.07, .6), .04);
+    float az = atan(r.x, r.z), el = r.y;
+    vec3 c = mix(vec3(.78, .83, .86), vec3(.95, .97, .98), smoothstep(-.4, .6, el));
+    float win = pane(vec2(az + 1.15, el - .1), vec2(.36, .5), .05) * (1. - pane(vec2(az + 1.15, el), vec2(.02, 2.), .012));
+    return c + 1.5 * win + 1.1 * pane(vec2(az - .95, el - .1), vec2(.08, .7), .05);
   }
 
   void main() {
     vec3 V = normalize(eye - w), n = normalize(nn);
 
-    if (mode == 0) {                               // floor: shadow, and a streak of light per plate
-      vec2 d = abs(w.xz - vec2(.18, -.12)) - base.xz;
-      float sh = 1. - smoothstep(-.25, 1.25, length(max(d, 0.)) + min(max(d.x, d.y), 0.));
-      float a = .34 * sh * sh, c = 0., run = w.x - size.x * .9;
-      float u = (w.z - run * .42) / gap + (N - 1.) * .5;
-      int i0 = int(floor(u));                      // only the two nearest plates can light this point
-      if (run > 0.) for (int j = 0; j < 2; j++) {
-        int i = i0 + j; if (i < 0 || i > 20) continue;
-        c += P[i].z * smoothstep(.55, 0., abs(u - float(i))) * smoothstep(0., .5, run) * smoothstep(2.9 + P[i].y * 1.6, .5, run);
-      }
-      float ca = min(c, 1.) * .30;
-      o = vec4(INK * a * (1. - ca) + vec3(.36, .80, .74) * ca, a * (1. - ca) + ca) * smoothstep(12.5, 8., length(w.xz));
+    if (mode == 0) {                               // floor: the shadow of the foot, and a wider one of the plates
+      float r = length(w.xz), sh = smoothstep(.75, .25, r);
+      float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.99, 78.23))) * 43758.5) / 255.; // no rings in the soft shadow
+      o = vec4(INK, 1.) * max(.34 * sh * sh + .10 * smoothstep(1.2, .3, r) - grain, 0.);
+      return;
+    }
+    if (mode < 3) {                                // foot, axis and arms: dark metal
+      vec3 env = room(reflect(-V, n));
+      float f = pow(1. - max(dot(n, V), 0.), 5.);
+      vec3 c = INK * (.45 + .6 * max(dot(n, normalize(vec3(-.5, .8, .5))), 0.)) + env * env * (.12 + .4 * f) * .8;
+      float m = mode == 2 ? a * mix(.25, 1., smoothstep(-1., .3, w.z)) : 1.;
+      o = vec4(c, 1.) * m;
       return;
     }
 
-    vec3 env = room(reflect(-V, n));
-    float F = pow(1. - max(dot(n, V), 0.), 5.);
-
-    if (mode == 2) {                               // base: dark metal, one slot per plate
-      vec3 c = INK * (.55 + .75 * max(dot(n, normalize(vec3(-.5, .9, .45))), 0.));
-      if (n.y > .5) {
-        float s = w.z / gap + (N - 1.) * .5, f = abs(fract(s + .5) - .5) * gap;
-        float inside = step(-.5, s) * step(s, N - .5) * step(abs(w.x), size.x - .16);
-        c = mix(c, INK * .25, smoothstep(.062, .045, f) * inside);
-        c += smoothstep(.02, 0., abs(f - .066)) * inside * .10;
-      }
-      o = vec4(c + env * (.05 + .5 * F) * .9, 1.);
-      return;
-    }
-
-    if (st.z < .004) discard;
-    F = .045 + .955 * F;
-
-    if (max(abs(uv.x - .5), abs(uv.y - .5)) > .5 - .001 || abs(n.x) > .3) { // ground edges
+    float depth = mix(.34, 1., smoothstep(-1., .3, w.z)) * a; // the far side pales
+    if (abs(side) < .99) {                         // ground edges
+      vec3 env = room(reflect(-V, n));
       float g = .5 + .5 * dot(n, normalize(vec3(-.4, .85, .3)));
-      vec3 c = mix(TEAL * .62, vec3(.60, .93, .87), pow(g, 2.2)) + max(env - .9, 0.) * .55 + F * .2;
-      o = vec4(c, 1.) * .94 * st.z;
+      o = vec4(mix(TEAL * .62, vec3(.58, .87, .81), pow(g, 2.2)) + max(env - .95, 0.) * .25, 1.) * .9 * depth;
       return;
     }
-    float e = min(min(uv.x, 1. - uv.x) * size.x, min(uv.y, 1. - uv.y) * size.y) * 2., rim = exp(-e * 9.);
-    float ab = .085 + .30 * rim;
-    vec3 hi = max(env - .93, 0.) * (.34 - .7 * abs(st.w)), refl = min(env, 1.) * clamp(F * 1.6, 0., 1.) * .35;
-    vec3 c = mix(vec3(.62, .86, .83), TEAL, rim * .55) * ab + refl + hi;
-    float a = clamp(ab + clamp(F * 1.6, 0., 1.) * .35 + hi.g * .8, 0., 1.);
+    bool inner = dot(n, V) < 0.;                   // a far plate, seen from inside the spiral
+    if (inner) n = -n;
+    // A slight bow in the glass lets the window slide across it.
+    vec3 env = room(reflect(-V, normalize(n + cross(vec3(0., 1., 0.), n) * (uv.x - .5) * .22)));
+    float F = .045 + .955 * pow(1. - max(dot(n, V), 0.), 5.);
+    float e = min(min(uv.x, 1. - uv.x) * size.x, min(uv.y, 1. - uv.y) * size.y) * 2., rim = exp(-e * 60.);
+    float ab = .10 + .30 * rim, rf = clamp(F * 1.6, 0., 1.) * .35;
+    vec3 hi = max(env - .93, 0.) * .34;
+    vec3 c = mix(vec3(.62, .86, .83), TEAL, rim * .55) * ab + min(env, 1.) * rf + hi;
+    float al = clamp(ab + rf + hi.g * .8, 0., 1.);
 
-    // frosted band; only the raised and the front plate show their names, so names never overlap
-    vec3 frost = vec3(.975, .985, .985) * (.92 + .08 * dot(n, normalize(vec3(-.3, .5, .8)))) + max(env - .95, 0.) * .05;
-    vec4 t = texture(T, vec2(uv.x, (float(id) + clamp((1. - uv.y) / .30, 0., 1.)) / N));
-    float raised = 1. - smoothstep(.1, .9, abs(N - 1. - float(id) - focus)), front = step(N - 1.5, float(id));
-    t *= nn.z < 0. ? 0. : max(step(.272, 1. - uv.y), max(raised, front));
-    frost = frost * (1. - t.a) + t.rgb;
-    float band = smoothstep(.700, .704, uv.y);
-    o = vec4(mix(c, frost * .95, band), mix(a, .95, band)) * st.z;
+    if (side > 0.) {                               // frosted band with the name, never mirrored
+      float v = (uv.y - band.x) / (band.y - band.x), f = fwidth(v), g = fwidth(uv.x), x = min(uv.x, 1. - uv.x) - .02;
+      float on = smoothstep(0., f, v) * smoothstep(0., f, 1. - v) * smoothstep(0., g, x);
+      vec3 frost = vec3(.975, .985, .985) * (.90 + .10 * dot(n, normalize(vec3(-.3, .5, .8)))) + max(env - .95, 0.) * .05;
+      vec2 cell = vec2(mod(k, 3.), floor(k / 3.));
+      vec4 t = texture(T, (cell + vec2(inner ? 1. - uv.x : uv.x, (1. - clamp(v, 0., 1.)) * used)) / vec2(3., 8.), -.5);
+      if (inner) t *= .55;
+      frost = frost * (1. - t.a) + t.rgb;
+      c = mix(c, frost * .96, on); al = mix(al, .96, on);
+    }
+    o = vec4(c, al) * depth;
   }`;
 
   function start() {
-    var gl = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'low-power' });
+    var gl = canvas.getContext('webgl2', { alpha: true, antialias: true });
     if (!gl || gl.isContextLost()) return null;
 
     var prog = gl.createProgram();
@@ -168,16 +157,15 @@
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
     gl.useProgram(prog);
     var U = {};
-    ['VP', 'P', 'size', 'base', 'eye', 'mode', 'sweep', 'gap', 'focus'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    ['P', 'K', 'cam', 'lens', 'size', 'mode', 'band', 'used'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 
-    /* Box with bevelled edges: 44 triangles. h: half sizes, b: bevel. */
+    /* Box with bevelled edges: 44 triangles, corners at ±1. h: half sizes, b: bevel. */
     function box(h, b) {
       var v = [], S = [-1, 1];
-      function sub(a, c) { return [a[0] - c[0], a[1] - c[1], a[2] - c[2]]; }
       function tri(a, c, d) {
         var n = norm(cross(sub(c, a), sub(d, a)));
-        if (dot(n, a.map(function (k, i) { return (k + c[i] + d[i]) / h[i] / h[i]; })) < 0) { n = n.map(function (k) { return -k; }); var t = c; c = d; d = t; }
-        [a, c, d].forEach(function (q) { v.push.apply(v, q.concat(n)); });
+        if (dot(n, a.map(function (k, i) { return (k + c[i] + d[i]) / h[i] / h[i]; })) < 0) n = n.map(function (k) { return -k; });
+        [a, c, d].forEach(function (q) { v.push(q[0] / h[0], q[1] / h[1], q[2] / h[2], n[0], n[1], n[2]); });
       }
       function quad(a, c, d, e) { tri(a, c, d); tri(a, d, e); }
       function P(axis, s) { return s.map(function (k, i) { return k * (h[i] - (i === axis ? 0 : b)); }); }
@@ -195,6 +183,18 @@
       S.forEach(function (x) { S.forEach(function (y) { S.forEach(function (z) { var s = [x, y, z]; tri(P(0, s), P(1, s), P(2, s)); }); }); });
       return v;
     }
+    /* A turned piece: the outline [radius, height] goes round the axis. */
+    function lathe(line, sides) {
+      var v = [], T = 2 * Math.PI / sides;
+      for (var i = 1; i < line.length; i++) for (var j = 0; j < sides; j++) {
+        var a = line[i - 1], b = line[i], m = norm([a[1] - b[1], b[0] - a[0], 0]);
+        [[a, 0], [b, 0], [b, 1], [a, 0], [b, 1], [a, 1]].forEach(function (c) {
+          var s = Math.sin((j + c[1]) * T), k = Math.cos((j + c[1]) * T);
+          v.push(c[0][0] * s, c[0][1], c[0][0] * k, m[0] * s, m[1], m[0] * k);
+        });
+      }
+      return v;
+    }
     function mesh(data) {
       var m = { vao: gl.createVertexArray(), n: data.length / 6 };
       gl.bindVertexArray(m.vao);
@@ -204,52 +204,43 @@
       return m;
     }
 
-    var PLATE = [1.75, 1, .036];
-    var plate = mesh(box(PLATE, .012));
+    /* Two builds: phone and wide. size: half sizes of a plate. rise: height of one step, per package. */
+    var BUILDS = [
+      { size: [.47, .200, .013], rise: { a: .34, b: .142, c: .105 }, band: [.07, .86], px: 76 },
+      { size: [.47, .150, .013], rise: { a: .16, b: .082, c: .066 }, band: [.08, .84], px: 62 }
+    ].map(function (b) { var v = box(b.size, .004); b.mesh = mesh(v.concat(v)); return b; });
+    var STEP = Math.PI * 2 / 6, FOOT = .2;
     var floor = mesh([-1, 0, -1, 0, 1, 0, -1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, -1, 0, -1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, -1, 0, 1, 0]);
-    var bases = [.3, .5].map(function (gap) {      // phone, wide
-      var size = [1.95, .17, (MAX - 1) * gap / 2 + .28];
-      return { gap: gap, size: size, mesh: mesh(box(size, .03)) };
-    });
+    var foot = mesh(lathe([[0, .05], [.36, .05], [.375, .035], [.375, 0]], 64)), axis = mesh(lathe([[0, 1], [1, 1], [1, 0]], 24)), arm = mesh(lathe([[0, 1], [1, 1], [1, 0]], 8));
 
-    /* ---- camera ---- */
-    var base, eye, VP;
-    function layout() {
-      var W = canvas.clientWidth, H = canvas.clientHeight, narrow = W < 600;
-      if (!W) return;
-      var dpr = Math.min(devicePixelRatio || 1, 1.5);
-      canvas.width = W * dpr; canvas.height = H * dpr;
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      base = bases[narrow ? 0 : 1];
-      var yaw = narrow ? .8 : .92, pitch = narrow ? .46 : .36, dist = 26, ty = narrow ? .95 : .62;
-      eye = [dist * Math.sin(yaw) * Math.cos(pitch), ty + dist * Math.sin(pitch), dist * Math.cos(yaw) * Math.cos(pitch)];
-      // Half the visible width; the second value keeps short, wide canvases from cropping the top.
-      var f = dist / Math.max(narrow ? 4.2 : 8.3, (narrow ? 3.7 : 3.3) * W / H), n = 5, far = 60;
-      var z = norm([eye[0], eye[1] - ty, eye[2]]), x = norm(cross([0, 1, 0], z)), y = cross(z, x);
-      var view = [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, eye), -dot(y, eye), -dot(z, eye), 1];
-      var proj = [f, 0, 0, 0, 0, f * W / H, 0, 0, 0, 0, (far + n) / (n - far), -1, 0, 0, 2 * far * n / (n - far), 0];
-      VP = new Float32Array(16);
-      for (var c = 0; c < 4; c++) for (var r = 0; r < 4; r++) for (var k = 0; k < 4; k++) VP[c * 4 + r] += proj[k * 4 + r] * view[c * 4 + k];
-    }
-
-    /* ---- names, printed on one 2D canvas ---- */
-    var WIDE = 512, ROW = 88, sheet = document.createElement('canvas'), ink = sheet.getContext('2d'), tex = gl.createTexture(), fonts = false;
-    sheet.width = WIDE; sheet.height = MAX * ROW;
+    /* ---- names, printed on one 2D canvas: 3 x 8 cells ---- */
+    var CW = 682, CH = 256, sheet = document.createElement('canvas'), ink = sheet.getContext('2d'), tex = gl.createTexture(), fonts = false;
+    sheet.width = CW * 3; sheet.height = CH * 8;
     function print() {
-      ink.clearRect(0, 0, WIDE, sheet.height);
-      list.forEach(function (li, s) {
-        var y = (MAX - 1 - s) * ROW;               // plates are drawn back to front
-        var name = text(li.querySelector('b')).split(' (')[0], px = 54;
+      var high = CW * build.size[1] * (build.band[1] - build.band[0]) / build.size[0], room = CW - 84;
+      ink.clearRect(0, 0, sheet.width, sheet.height);
+      ink.textAlign = 'center'; ink.textBaseline = 'middle';
+      items.forEach(function (li, i) {
+        var x = i % 3 * CW, y = Math.floor(i / 3) * CH, px = build.px + 2;
+        var wide = function (s) { return ink.measureText(s).width; };
+        var lines = lay(text(li.querySelector('b')).split(' (')[0]);
+        function lay(name) {                       // one line, or the two most equal ones
+          var best = [name];
+          ink.font = '500 ' + build.px + 'px "IBM Plex Sans", system-ui, sans-serif';
+          if (wide(name) > room) name.split(' ').forEach(function (w, k, all) {
+            var two = [all.slice(0, k).join(' '), all.slice(k).join(' ')];
+            if (k && Math.max(wide(two[0]), wide(two[1])) < Math.max.apply(0, best.map(wide))) best = two;
+          });
+          return best;
+        }
+        do { px -= 2; ink.font = '500 ' + px + 'px "IBM Plex Sans", system-ui, sans-serif'; } while (Math.max.apply(0, lines.map(wide)) > room);
         ink.fillStyle = { a: '#0E2A47', b: '#1F5FAE', c: '#C8202F' }[li.getAttribute('data-group')];
-        ink.fillRect(0, y + ROW - 8, WIDE, 8);
+        ink.fillRect(x, y + high - 14, CW, 14);
         ink.fillStyle = '#0E2A47';
-        do { px -= 2; ink.font = '400 ' + px + 'px Newsreader, Georgia, serif'; } while (ink.measureText(name).width * 1.2 > WIDE - 40);
-        ink.scale(1.2, 1);                         // the viewing angle narrows the letters
-        if (fonts) ink.fillText(name, 18, y + 56);
-        ink.resetTransform();
+        if (fonts) lines.forEach(function (s, k) { ink.fillText(s, x + CW / 2, y + (high - 10) / 2 + (k - (lines.length - 1) / 2) * px * 1.1); });
         if (li.hasAttribute('data-if')) {
-          ink.strokeStyle = '#4A5A6D'; ink.lineWidth = 3; ink.setLineDash([10, 7]);
-          ink.strokeRect(6, y + 6, WIDE - 12, ROW - 20);
+          ink.strokeStyle = '#4A5A6D'; ink.lineWidth = 4; ink.setLineDash([16, 11]);
+          ink.strokeRect(x + 26, y + 12, CW - 52, high - 38);
         }
       });
       gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -259,169 +250,231 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
       ['S', 'T'].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_WRAP_' + k], gl.CLAMP_TO_EDGE); });
       var an = gl.getExtension('EXT_texture_filter_anisotropic');
-      if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+      if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+      gl.uniform1f(U.used, high / CH);
       kick();
     }
 
-    /* ---- movement: springs, and frames only while something moves ---- */
-    var HIGH = 2.4, plates = [], raf = 0, last = 0, focus = sel, sweep = -.5, data = new Float32Array(MAX * 4);
-    var frames = 0, spent = 0;
-    for (var i = 0; i < MAX; i++) plates.push({ y: HIGH, v: 0, a: 0, lean: 0, wait: 0, on: false });
+    /* ---- camera: fits the spiral at any tilt ---- */
+    var build, W, H, ratio, sharp = 2, DIST = 4.6, fit;
+    function pixels(most) {
+      ratio = Math.min(devicePixelRatio || 1, most);
+      canvas.width = W * ratio; canvas.height = H * ratio;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    function layout() {
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      if (!W) return;
+      pixels(sharp);
+      var b = BUILDS[W < 600 ? 0 : 1];
+      if (b !== build) { build = b; print(); }
+      kick();
+    }
+    function aim() {
+      var s = Math.sin(tilt.x), c = Math.cos(tilt.x), top = FOOT + size.x, mid = top / 2;
+      function up(y, z) { y -= mid; return (y * c - z * s) / (DIST - y * s - z * c); }
+      var hi = Math.max(up(top, 1.4), up(top + .06, 0), up(top, -1)), lo = Math.min(up(FOOT, 1.4), up(0, .5)), pad = H * .03;
+      var scale = Math.min((H - 2 * pad) / (hi - lo), W * 1.69);
+      fit = { s: s, c: c, mid: mid, scale: scale, y: H / 2 + (hi + lo) / 2 * scale };
+    }
+    function project(v) {                          // the same sums as the vertex shader
+      var y = v[1] - fit.mid, d = DIST - y * fit.s - v[2] * fit.c;
+      return [W / 2 + v[0] / d * fit.scale, fit.y - (y * fit.c - v[2] * fit.s) / d * fit.scale, d];
+    }
 
-    function kick() {
+    /* ---- movement: springs, and frames only while something moves ---- */
+    var raf = 0, last = 0, frames = -3, spent = 0, slow = 0, running = false, rest, order = [], P = new Float32Array(items.length * 4), K = new Float32Array(items.length);
+    var turn = { x: seen ? 0 : -2.2, v: 0 }, goal = turn.x, tilt = { x: .16, v: 0 }, rise = { x: 0, v: 0 }, size = { x: 0, v: 0 };
+    var plates = items.map(function (li, i) { return { i: i, slot: { x: 0, v: 0 }, out: { x: 0, v: 0 }, push: { x: 0, v: 0 }, up: { x: 0, v: 0 }, a: { x: 0, v: 0 }, wait: 0 }; });
+
+    function height() { return (list.length - 1) * build.rise[plan] + 2 * build.size[1]; }
+    function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    function face() {                              // turn the chosen plate to the front, the short way round
+      if (seen) goal = -sel * STEP + 2 * Math.PI * Math.round((turn.x + sel * STEP) / 2 / Math.PI);
       var now = performance.now(), fresh = 0;
-      plates.forEach(function (p, s) {
-        var on = s < list.length;
-        if (on && !p.on) { p.y = HIGH; p.v = 0; p.wait = now + 35 * fresh++; }
-        p.on = on;
+      plates.forEach(function (p) {
+        var s = list.indexOf(items[p.i]);
+        if (s !== -1 && p.a.x < .01) { p.slot.x = s; p.up.x = .5; p.wait = now + 40 * fresh++; }
       });
-      if (!raf) { last = now; raf = requestAnimationFrame(frame); }
+      kick();
     }
 
     function frame(now) {
       raf = 0;
       if (scene !== self) return;
-      var gone = Math.max(now - last, 1), dt = Math.min(gone / 1000, .033), busy = false;
+      var gone = Math.max(now - last, 0), dt = gone / 1000, busy = false;
       last = now;
-      // 40 frames may take 24 ms each on average. The first five do not count: they include compiling.
-      if (++frames > 5 && frames <= 45 && (spent += Math.min(gone, 100)) > 960) { weak = true; sync(); return; }
-      function ease(from, to, rate, eps) {
-        if (Math.abs(to - from) < eps) return to;
-        busy = true;
-        return from + (to - from) * Math.min(1, dt * rate);
+      clearTimeout(rest);
+      if (ratio > sharp) pixels(sharp);
+      if (running && ++frames > 0) spent += gone;  // the first frames do not count: they include compiling
+      if (frames === 8) { pace(spent / 8); frames = spent = 0; if (failed) return; }
+      function to(o, aim, w) {                     // a spring without overshoot, exact for any frame time
+        var d = o.x - aim, t = (o.v + w * d) * dt, e = Math.exp(-w * dt);
+        o.v = (o.v - w * t) * e; o.x = aim + (d + t) * e;
+        if (Math.abs(o.x - aim) < .0006 && Math.abs(o.v) < .006) { o.x = aim; o.v = 0; } else busy = true;
       }
-      focus = ease(focus, sel, 14, .01);
-      sweep = ease(sweep, self.sweep, 8, .002);
-      plates.forEach(function (p, s) {
-        var k = s - sel, goal = !p.on ? HIGH : k === 0 ? 1.02 : s === self.hover ? .16 : 0;
-        // Plates beside the raised one lean away from it, like records in a crate.
-        var lean = k && p.on ? Math.max(0, .4 - base.gap * .42 * (Math.abs(k) - 1)) * (k < 0 ? 1 : -1) : 0;
-        if (p.on && now < p.wait) busy = true;
-        else {
-          p.lean = ease(p.lean, lean, 12, .004);
-          p.a = ease(p.a, p.on ? 1 : 0, 14, .01);
-          var w = p.on ? 15 : 9;
-          p.v += (w * w * (goal - p.y) - 2 * w * p.v) * dt; p.y += p.v * dt;
-          if (Math.abs(goal - p.y) > .002 || Math.abs(p.v) > .01) busy = true; else { p.y = goal; p.v = 0; }
-        }
-        data.set([z(s), p.y - .1, p.a, p.lean], (MAX - 1 - s) * 4);
+      to(turn, goal, 6);
+      if (!rise.x) { rise.x = build.rise[plan]; size.x = height(); }
+      to(rise, build.rise[plan], 8); to(size, height(), 8);
+      plates.forEach(function (p) {
+        var s = list.indexOf(items[p.i]), on = s !== -1;
+        if (on && now < p.wait) { busy = true; return; }
+        if (on) to(p.slot, s, 8);
+        to(p.up, on ? 0 : .5, 9); to(p.a, on ? 1 : 0, on ? 9 : 16);
+        to(p.out, on && s === sel ? .4 : 0, 10); to(p.push, on && s === self.hover ? .07 : 0, 12);
       });
       draw();
+      running = busy;
       if (busy) raf = requestAnimationFrame(frame);
+      else if (sharp < 2) rest = setTimeout(function () { if (scene === self) { pixels(2); draw(); } }, 250); // at rest the names are always sharp
     }
-    function z(s) { return ((MAX - 1) / 2 - s) * base.gap; }
+    /* Under 28 frames a second: fewer pixels. The full list comes only if the lowest setting still gives under 4. */
+    function pace(ms) {
+      if (ms > 36 && ratio > .75) { sharp = ratio > 1.5 ? 1.5 : ratio > 1 ? 1 : .75; layout(); }
+      else if (ms > 250 && ++slow > 2) { failed = true; sync(); }
+    }
+
+    function place(p) {                            // the chosen plate slides out as it comes to the front, so it never leaves the canvas
+      var a = turn.x + p.slot.x * STEP, c = Math.max(Math.cos(a), 0);
+      return [a, FOOT + build.size[1] + p.slot.x * rise.x + p.up.x, 1 + p.out.x * c * c + p.push.x];
+    }
+    function at(q, x, y, z) { z += q[2]; return project([x * Math.cos(q[0]) + z * Math.sin(q[0]), q[1] + y, z * Math.cos(q[0]) - x * Math.sin(q[0])]); }
 
     function pass(mode, m, size, count) {
       gl.uniform1i(U.mode, mode); gl.uniform3fv(U.size, size);
       gl.bindVertexArray(m.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, m.n, count);
     }
     function draw() {
+      aim();
+      order = plates.filter(function (p) { return p.a.x > .004; });
+      order.forEach(function (p) { p.q = place(p); p.d = at(p.q, 0, 0, 0)[2]; });
+      order.sort(function (a, b) { return b.d - a.d; }); // far to near
+      order.forEach(function (p, i) { P.set(p.q, i * 4); P[i * 4 + 3] = p.a.x; K[i] = p.i; });
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
-      gl.uniformMatrix4fv(U.VP, false, VP); gl.uniform3fv(U.eye, eye); gl.uniform4fv(U.P, data);
-      gl.uniform3fv(U.base, base.size); gl.uniform1f(U.gap, base.gap); gl.uniform1f(U.sweep, sweep); gl.uniform1f(U.focus, focus);
-      pass(0, floor, PLATE, 1);
-      gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
-      pass(2, base.mesh, base.size, 1);
-      gl.depthMask(false);                         // glass: far faces, then near faces, back to front
-      gl.cullFace(gl.FRONT); pass(1, plate, PLATE, MAX);
-      gl.cullFace(gl.BACK); pass(1, plate, PLATE, MAX);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.DEPTH_TEST);
+      gl.uniform4fv(U.P, P); gl.uniform1fv(U.K, K); gl.uniform2fv(U.band, build.band);
+      gl.uniform4f(U.cam, fit.s, fit.c, DIST, fit.mid);
+      gl.uniform4f(U.lens, 2 * fit.scale / W, 2 * fit.scale / H, 1 - 2 * fit.y / H, 0);
+      gl.depthMask(false);
+      pass(0, floor, [1.4, 0, 1.4], 1);
       gl.depthMask(true);
-      root.classList.add('has-drawn');
+      pass(1, foot, [1, 1, 1], 1);
+      pass(1, axis, [.024, FOOT + size.x + .03, .024], 1);
+      pass(2, arm, [.0065, build.size[1] * .87, 0], order.length);
+      gl.depthMask(false);
+      pass(3, build.mesh, build.size, order.length);
+      gl.depthMask(true);
     }
 
-    /* Which plate is under this point? Front to back. */
+    /* Which plate is drawn at this point? Near to far. */
     function hit(x, y) {
-      var W = canvas.clientWidth, H = canvas.clientHeight;
-      return list.findIndex(function (li, s) {
-        var p = plates[s], side = 0;
-        var q = [[-1, 0], [1, 0], [1, 2], [-1, 2]].map(function (c) {
-          var h = p.y - .1 + c[1], v = [c[0] * PLATE[0], h * Math.cos(p.lean), z(s) + h * Math.sin(p.lean), 1], o = [0, 0, 0, 0];
-          for (var r = 0; r < 4; r++) for (var k = 0; k < 4; k++) o[r] += VP[k * 4 + r] * v[k];
-          return [(o[0] / o[3] * .5 + .5) * W, (.5 - o[1] / o[3] * .5) * H];
-        });
-        return q.every(function (a, k) {
+      for (var i = order.length - 1; i >= 0; i--) {
+        var p = order[i], s = list.indexOf(items[p.i]), side = 0, h = build.size;
+        if (s !== -1 && [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (c) { return at(p.q, c[0] * h[0], c[1] * h[1], h[2]); }).every(function (a, k, q) {
           var b = q[(k + 1) % 4], t = (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]);
           if (side && t * side < 0) return false;
           side = t || side;
           return true;
-        });
-      });
+        })) return s;
+      }
+      return -1;
     }
 
-    var self = { kick: kick, print: print, hit: hit, layout: function () { layout(); kick(); }, sweep: -.5, hover: -1 };
+    var self = {
+      face: face, print: print, layout: layout, hit: hit, hover: -1, kick: kick,
+      grab: function () { goal = turn.x; turn.v = tilt.v = 0; return { turn: turn.x, tilt: tilt.x }; },
+      drag: function (from, dx, dy) {
+        var px = fit.scale / (DIST - 1);           // pixels per radian at the front of the spiral
+        goal = turn.x = from.turn + dx / px;
+        tilt.x = Math.max(.04, Math.min(.5, from.tilt + dy / px));
+        kick();
+      },
+      let: function (v) { turn.v = v * (DIST - 1) / fit.scale; goal = turn.x + turn.v / 6; kick(); } // glides out
+    };
     layout();
-    print();
     var ready = function () { fonts = true; if (scene === self) print(); };
-    document.fonts.load('400 52px Newsreader').then(ready, ready);
+    document.fonts.load('500 60px "IBM Plex Sans"').then(ready, ready);
     return self;
   }
 
+  function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
   function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
   function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
   function norm(a) { var l = Math.hypot(a[0], a[1], a[2]); return [a[0] / l, a[1] / l, a[2] / l]; }
 
-  /* Live scene, or still picture and full list? */
+  /* Live scene, or full list? */
   function sync() {
-    var ok = !weak && !calm.matches;
-    if (!ok) scene = null;
-    else if (near && !scene) { scene = start(); if (scene) scene.kick(); }
-    root.classList.toggle('is-live', ok && (!near || !!scene));
-    if (!scene) root.classList.remove('has-drawn');
+    root.classList.toggle('is-live', !failed);     // first, because the scene measures its box
+    if (failed) scene = null;
+    else if (near && !scene) {
+      scene = start();
+      if (scene) scene.face(); else root.classList.remove('is-live');
+    }
   }
 
-  /* ---------- Pointer: tap a plate, or slide sideways to flip. The buttons do the same. ---------- */
-  var downX = null, downSel = 0;
-  function at(e) { var r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r.width]; }
+  /* ---------- Pointer: drag to turn, tap a plate to choose it. The buttons do the same. ---------- */
+  var held = null;
+  function spot(e) { var r = canvas.getBoundingClientRect(); return scene.hit(e.clientX - r.left, e.clientY - r.top); }
+  function over(e) {
+    scene.hover = e.pointerType === 'touch' ? -1 : spot(e);
+    canvas.style.cursor = scene.hover === -1 ? '' : 'pointer';
+    scene.kick();
+  }
   canvas.addEventListener('pointerdown', function (e) {
-    if (!scene || !e.isPrimary) return;
-    downX = e.clientX; downSel = sel;
+    if (!scene || !e.isPrimary || e.button) return;
+    held = { x: e.clientX, y: e.clientY, from: scene.grab(), far: 0, at: e.clientX, time: e.timeStamp, v: 0 };
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', function (e) {
     if (!scene || !e.isPrimary) return;
-    var p = at(e);
-    if (downX !== null) {
-      var n = Math.max(0, Math.min(list.length - 1, downSel + Math.round((downX - e.clientX) / 16)));
-      if (n !== sel) pick(n);
-    } else {
-      scene.hover = scene.hit(p[0], p[1]);
-      canvas.style.cursor = scene.hover === -1 ? '' : 'pointer';
+    if (!held) { over(e); return; }
+    var dx = e.clientX - held.x, dy = e.pointerType === 'touch' ? 0 : e.clientY - held.y, gone = e.timeStamp - held.time;
+    held.far = Math.max(held.far, Math.hypot(dx, dy));
+    if (gone > 0) { held.v += ((e.clientX - held.at) / gone * 1000 - held.v) * Math.min(1, gone / 40); held.at = e.clientX; held.time = e.timeStamp; }
+    scene.hover = -1;
+    canvas.style.cursor = 'grabbing';
+    scene.drag(held.from, dx, dy);
+  });
+  function release(e) {
+    if (!held) return;
+    var h = held, s;
+    held = null;
+    if (!scene) return;
+    if (e.type === 'pointerup') {
+      s = h.far < 8 ? spot(e) : -1;
+      if (s !== -1) pick(s);
+      else if (h.far >= 8 && e.timeStamp - h.time < 60) scene.let(h.v);
     }
-    scene.sweep = -.5 + (p[0] / p[2] - .5) * .9;
-    scene.kick();
-  });
-  canvas.addEventListener('pointerup', function (e) {
-    if (!scene || downX === null) return;
-    var p = at(e), s = Math.abs(e.clientX - downX) < 8 ? scene.hit(p[0], p[1]) : -1;
-    downX = null;
-    if (s !== -1) pick(s);
-  });
-  canvas.addEventListener('pointercancel', function () { downX = null; });
-  canvas.addEventListener('pointerleave', function () { if (scene) { scene.hover = -1; scene.kick(); } });
+    over(e);
+  }
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('pointerleave', function () { if (scene && !held) { scene.hover = -1; scene.kick(); } });
 
   canvas.addEventListener('webglcontextlost', function (e) {
     e.preventDefault();                            // lets the browser give it back
     scene = null;
-    root.classList.remove('is-live', 'has-drawn');
+    root.classList.remove('is-live');
   });
   canvas.addEventListener('webglcontextrestored', sync);
-  calm.onchange = sync;
   new MutationObserver(function () { status.textContent = ''; if (scene) scene.print(); }).observe(doc, { attributes: true, attributeFilter: ['class'] });
 
   /* ---------- Start: after the page has loaded, and just before the scene is in view ---------- */
   rebuild(true);
   sync();
   window.addEventListener('pageshow', function () { rebuild(true); }); // after Back the browser restores the choice without an event
-  function watch() {
+  function when(options, go) {
     new IntersectionObserver(function (entries, io) {
-      if (!entries[entries.length - 1].isIntersecting) return;
-      io.disconnect();
+      if (entries[entries.length - 1].isIntersecting) { io.disconnect(); go(); }
+    }, options).observe(canvas);
+  }
+  function watch() {
+    when({ rootMargin: '300px 0px' }, function () {
       near = true;
       sync();
       new ResizeObserver(function () { if (scene) scene.layout(); }).observe(canvas);
-    }, { rootMargin: '300px 0px' }).observe(root);
+    });
+    when({ threshold: .5 }, function () { seen = true; if (scene) scene.face(); }); // the entrance: it turns to the front
   }
   if (document.readyState === 'complete') watch(); else window.addEventListener('load', watch);
 })();

@@ -16,19 +16,12 @@
 .gf-plans input:checked + .gf-tab { background: var(--marble); border-top-color: var(--blue); color: var(--ink); }
 @media (min-width: 768px) { .gf-tab { grid-template-columns: auto 1fr auto; align-items: baseline; gap: 1rem; padding: 1rem 1.25rem; } }
 
-.gf-scene { position: relative; height: 330px; border-bottom: 1px solid var(--rule); }
-@media (min-width: 640px) { .gf-scene { height: 420px; } }
-@media (min-width: 960px) { .gf-scene { height: 500px; } }
-.gf-scene > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-.gf-scene canvas { opacity: 0; transition: opacity .3s ease; touch-action: pan-y pinch-zoom; }
-.gf:not(.is-live) canvas { visibility: hidden; } /* not display: none, the script needs its size to start */
-.gf-still { transition: opacity .3s ease; }
-.has-drawn .gf-still { opacity: 0; }
-.has-drawn .gf-scene canvas { opacity: 1; }
-.gf-a { color: var(--ink); }
-.gf-b, .gf[data-plan="b"] .gf-x { color: var(--blue); }
-.gf-c, .gf-w, .gf-x { color: var(--red); }
-.gf[data-plan="a"] :is(.gf-b, .gf-x, .gf-c, .gf-w), .gf[data-plan="b"] :is(.gf-c, .gf-w), .gf[data-plan="cm"] .gf-w { display: none; }
+.gf-scene { border-bottom: 1px solid var(--rule); }
+.gf-scene canvas { display: block; width: 100%; height: 430px; cursor: grab; touch-action: pan-y pinch-zoom; }
+@media (min-width: 640px) { .gf-scene canvas { height: 500px; } }
+@media (min-width: 960px) { .gf-scene canvas { height: 560px; } }
+.gf-hint { padding-bottom: 1rem; font-size: .9375rem; line-height: 1.45; text-align: center; color: var(--muted); }
+.gf:not(.is-live) .gf-scene { display: none; }
 
 /* Live: one name at a time under the scene. Still: every name in the package. */
 .gf-list { display: grid; gap: 1rem var(--col-gap); padding-top: 1.25rem; }
@@ -72,7 +65,7 @@
 /* The photo is the content. shopfront.js lays copies of it in depth: room, facade, sign box.
    main.js sets html[data-light]; every state below changes only opacity. */
 .shop {
-  --yaw: 5deg; --room: 0; --dusk: 0; --off: 0; --glow: 0;
+  --yaw: 4deg; --grow: 1; --room: 0; --dusk: 0; --off: 0; --glow: 0;
   position: relative; overflow: hidden; container-type: size; aspect-ratio: 5 / 4; background: #16202B;
 }
 html[data-light="open-night"] .shop { --dusk: .62; --glow: 1; }
@@ -86,7 +79,10 @@ html[data-light="closed-night"] .shop { --room: .46; --off: .44; --dusk: .42; }
 .shop-cam { --u: max(1cqw, .75cqh); position: absolute; bottom: 0; left: calc(50cqw - 50 * var(--u)); width: calc(100 * var(--u)); height: calc(133.333 * var(--u)); }
 .shop-cam { perspective: calc(300 * var(--u)); perspective-origin: 50% 74%; opacity: 0; transition: opacity .8s ease; }
 .shop.is-lit .shop-cam { opacity: 1; }
-.shop-world { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 74%; transform: rotateX(1.5deg) rotateY(var(--yaw)); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.shop-world { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 74%; transform: rotateX(1.5deg) rotateY(var(--yaw)) scale(var(--grow)); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.shop.is-lit { cursor: grab; touch-action: pan-y pinch-zoom; user-select: none; -webkit-user-select: none; }
+.shop.is-held { cursor: grabbing; }
+.is-held .shop-world { transition: none; }
 .shop-world * { position: absolute; inset: 0; }
 .shop-world *, .shop-world *::after { transition: opacity .9s ease; }
 .shop-photo { background: var(--photo) 0 0 / 100% 100%; }
@@ -115,4 +111,3 @@ html[data-light] .is-lit + .shop-note { visibility: visible; }
   .shop { aspect-ratio: auto; min-height: 36rem; }
   .shop-note { padding-inline: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .shop { --yaw: 4deg !important; } }

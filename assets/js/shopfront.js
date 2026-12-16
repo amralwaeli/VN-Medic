@@ -1,22 +1,22 @@
-/* "The light is on" (index.html hero): lays copies of the entrance photo in depth with CSS 3D.
+/* "The light is on" (index.html hero): lays copies of the entrance photo in depth with CSS 3D. Drag to turn it.
    The lighting follows html[data-light], set by main.js, through scenes.css alone.
-   The plain photo stays for Save-Data, weak phones, old browsers and slow frames. */
+   Only browsers without CSS 3D or container units keep the plain photo. */
 (function () {
   var shop = document.querySelector('[data-shopfront]');
-  if (!shop || (navigator.connection && navigator.connection.saveData) || navigator.deviceMemory <= 2) return;
-  if (!window.CSS || !CSS.supports('width', '1cqw') || !CSS.supports('transform-style', 'preserve-3d')) return;
+  if (!shop || !window.CSS || !CSS.supports('width', '1cqw') || !CSS.supports('transform-style', 'preserve-3d')) return;
 
   var img = shop.querySelector('img');
-  var calm = matchMedia('(prefers-reduced-motion: reduce)');
-  var cam;
+  var MAX = 14, rest = 4, yaw = rest, held = null;
 
-  function turn(x) {                               // x: 0 at the left edge, 1 at the right
-    shop.style.setProperty('--yaw', calm.matches ? '' : (5 - 8 * x).toFixed(1) + 'deg');
+  function turn(deg) {
+    yaw = Math.max(-MAX, Math.min(MAX, deg));
+    shop.style.setProperty('--yaw', yaw.toFixed(2) + 'deg');
+    shop.style.setProperty('--grow', (1 + Math.max(0, Math.abs(yaw) - 5) * .0045).toFixed(4)); // the turned photo must still fill its frame
   }
 
   function build() {
     shop.style.setProperty('--photo', 'url("' + (img.currentSrc || img.src) + '")');
-    cam = document.createElement('div');
+    var cam = document.createElement('div');
     cam.className = 'shop-cam';
     cam.setAttribute('aria-hidden', 'true');
     cam.innerHTML = '<div class="shop-world"><div class="shop-photo shop-room"></div><div class="shop-photo shop-wall"></div>' +
@@ -26,21 +26,29 @@
     shop.appendChild(cam);
     cam.offsetWidth;                               // commit the first style, so the light fades in
     shop.classList.add('is-lit');
-
-    // Too slow while it fades in? Go back to the photo.
-    var n = 0, t0;                                 // the first two frames do not count: they prepare the layers
-    requestAnimationFrame(function check(now) {
-      if (++n === 3) t0 = now;
-      if (n < 4 || now - t0 < 600) requestAnimationFrame(check);
-      else if ((now - t0) / (n - 3) > 24) { cam.remove(); shop.classList.remove('is-lit'); }
-    });
   }
 
-  // Mouse: the shop turns towards the pointer. Touch: a tap on either side turns it that way.
-  function where(e) { var r = shop.getBoundingClientRect(); turn((e.clientX - r.left) / r.width); }
-  shop.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') where(e); });
-  shop.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') turn(0); });
-  shop.addEventListener('click', where);
+  // A drag turns the shop and it rests there. Without a button down it leans a little towards the mouse.
+  function lean(e) { var r = shop.getBoundingClientRect(); return 4 - 8 * (e.clientX - r.left) / r.width; }
+  shop.addEventListener('pointerdown', function (e) {
+    if (!e.isPrimary || e.button || !shop.classList.contains('is-lit')) return;
+    held = { x: e.clientX, yaw: yaw };
+    shop.setPointerCapture(e.pointerId);
+    shop.classList.add('is-held');
+  });
+  shop.addEventListener('pointermove', function (e) {
+    if (held && e.isPrimary) turn(held.yaw + (e.clientX - held.x) / shop.clientWidth * 50);
+    else if (e.pointerType === 'mouse') turn(rest + lean(e));
+  });
+  function release(e) {
+    if (!held) return;
+    held = null;
+    shop.classList.remove('is-held');
+    rest = e.pointerType === 'mouse' ? yaw - lean(e) : yaw;
+  }
+  shop.addEventListener('pointerup', release);
+  shop.addEventListener('pointercancel', release);
+  shop.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !held) turn(rest); });
 
   function watch() {
     new IntersectionObserver(function (entries, io) {
