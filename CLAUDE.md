@@ -14,7 +14,7 @@ practice clinic with best price
 screening and onboarding inquiries  
 2. Website Features & Scope 
  Instant Contact Bar which includes WhatsApp chat, Direct Call, 
-Social Media, Email, Clinic Address and Google Maps/ Waze  
+Social Media, Email, Clinic Address and Google Maps (no Waze anywhere: owner says it is blocked by the government; never link to or mention it)  
  Menu includes Homepage, About Us, Our Services, Location, Our 
 Panels, Education Hub, Gallery, Our Doctors and Contact Us 
  Panel & Insurance Directory with searchable list of accepted corporate 

@@ -1,0 +1,118 @@
+/* The two 3D pieces. Load after style.css, whose variables it uses, and only on index.html and services.html. */
+
+/* ---------- The glass file (services.html, with glassfile.js) ---------- */
+@media (scripting: none) { .gf { display: none; } } /* the comparison table says the same */
+
+.gf { margin-top: clamp(2rem, 4vw, 3rem); }
+.gf fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.gf label { position: relative; cursor: pointer; }
+.gf input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.gf input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; z-index: 1; }
+
+.gf-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--rule) !important; }
+.gf-plans label + label { border-left: 1px solid var(--rule); }
+.gf-tab { position: relative; display: grid; gap: .125rem; height: 100%; align-content: start; padding: 1rem .75rem; font-size: .9375rem; line-height: 1.35; color: var(--muted); border-top: 3px solid transparent; }
+.gf-letter { font-family: var(--serif); font-size: 2.5rem; line-height: 1; color: var(--ink); }
+.gf-plans input:checked + .gf-tab { background: var(--marble); border-top-color: var(--blue); color: var(--ink); }
+@media (min-width: 768px) { .gf-tab { grid-template-columns: auto 1fr auto; align-items: baseline; gap: 1rem; padding: 1rem 1.25rem; } }
+
+.gf-scene { position: relative; height: 330px; border-bottom: 1px solid var(--rule); }
+@media (min-width: 640px) { .gf-scene { height: 420px; } }
+@media (min-width: 960px) { .gf-scene { height: 500px; } }
+.gf-scene > * { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.gf-scene canvas { opacity: 0; transition: opacity .3s ease; touch-action: pan-y pinch-zoom; }
+.gf:not(.is-live) canvas { visibility: hidden; } /* not display: none, the script needs its size to start */
+.gf-still { transition: opacity .3s ease; }
+.has-drawn .gf-still { opacity: 0; }
+.has-drawn .gf-scene canvas { opacity: 1; }
+.gf-a { color: var(--ink); }
+.gf-b, .gf[data-plan="b"] .gf-x { color: var(--blue); }
+.gf-c, .gf-w, .gf-x { color: var(--red); }
+.gf[data-plan="a"] :is(.gf-b, .gf-x, .gf-c, .gf-w), .gf[data-plan="b"] :is(.gf-c, .gf-w), .gf[data-plan="cm"] .gf-w { display: none; }
+
+/* Live: one name at a time under the scene. Still: every name in the package. */
+.gf-list { display: grid; gap: 1rem var(--col-gap); padding-top: 1.25rem; }
+.gf-list li { align-content: start; }
+.gf-list b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.5rem; line-height: 1.3; letter-spacing: -.01em; }
+.gf-if { display: block; font-size: .9375rem; font-weight: 500; }
+.gf-what { display: block; max-width: 56ch; color: var(--muted); }
+.gf-lbl { font-weight: 500; color: var(--ink); }
+.gf.is-live .gf-list { min-height: 11.75rem; align-content: start; }
+.gf.is-live .gf-list li:not(.is-up) { display: none; }
+.gf:not(.is-live) .gf-steps { display: none; }
+@media (min-width: 640px) { .gf:not(.is-live) .gf-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .gf.is-live .gf-list { min-height: 8.5rem; } }
+
+.gf-steps { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.25rem; }
+.gf-steps button, .gf-chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .625rem 1rem;
+  border: 1px solid var(--rule-strong); border-radius: 2px; background: #fff; color: var(--ink);
+  font-size: .9375rem; font-weight: 500; line-height: 1.25; cursor: pointer;
+}
+.gf-steps button:hover, .gf-markers label:hover .gf-chip { border-color: var(--ink); }
+.gf-markers { margin-top: 1.5rem; padding: 1.25rem; background: var(--marble); }
+.gf-markers legend { float: left; width: 100%; margin-bottom: .75rem; padding: 0; font-family: var(--serif); font-size: 1.375rem; line-height: 1.3; }
+.gf-markers label { clear: left; display: inline-block; margin-right: .5rem; }
+.gf-markers legend + label { clear: both; }
+.gf-markers input:checked + .gf-chip { background: var(--blue); border-color: var(--blue); color: #fff; }
+.gf-markers p { margin-top: 1rem; max-width: 72ch; font-size: .9375rem; }
+.gf-end { display: grid; justify-items: start; gap: 1rem; margin-top: 1.5rem; }
+.gf-end p { font-size: .875rem; color: var(--muted); }
+@media (min-width: 640px) { .gf-end { grid-template-columns: auto 1fr; align-items: center; gap: 1.5rem; } }
+@media (min-width: 768px) {
+  .gf.is-live { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--col-gap); }
+  .gf.is-live > * { grid-column: 1 / -1; }
+  .gf.is-live .gf-list { grid-area: 3 / 1; }
+  .gf.is-live .gf-steps { grid-area: 3 / 2; align-self: start; }
+}
+@media (forced-colors: active) { .gf input:checked + span { outline: 3px solid Highlight; outline-offset: -3px; } }
+@media (forced-colors: active) { .gf input:focus-visible + span { outline: 3px solid CanvasText; outline-offset: 3px; } }
+
+/* ---------- The light is on (index.html hero, with shopfront.js) ---------- */
+/* The photo is the content. shopfront.js lays copies of it in depth: room, facade, sign box.
+   main.js sets html[data-light]; every state below changes only opacity. */
+.shop {
+  --yaw: 5deg; --room: 0; --dusk: 0; --off: 0; --glow: 0;
+  position: relative; overflow: hidden; container-type: size; aspect-ratio: 5 / 4; background: #16202B;
+}
+html[data-light="open-night"] .shop { --dusk: .62; --glow: 1; }
+html[data-light="break"] .shop { --room: .30; --off: .30; }
+html[data-light="closed-day"] .shop { --room: .42; --off: .40; }
+html[data-light="closed-night"] .shop { --room: .46; --off: .44; --dusk: .42; }
+
+.shop > img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 100%; animation: none; }
+
+/* --u: 1% of the photo's width. These sizes repeat the photo's cover / bottom-centre fit, so the layers land on it. */
+.shop-cam { --u: max(1cqw, .75cqh); position: absolute; bottom: 0; left: calc(50cqw - 50 * var(--u)); width: calc(100 * var(--u)); height: calc(133.333 * var(--u)); }
+.shop-cam { perspective: calc(300 * var(--u)); perspective-origin: 50% 74%; opacity: 0; transition: opacity .8s ease; }
+.shop.is-lit .shop-cam { opacity: 1; }
+.shop-world { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 74%; transform: rotateX(1.5deg) rotateY(var(--yaw)); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.shop-world * { position: absolute; inset: 0; }
+.shop-world *, .shop-world *::after { transition: opacity .9s ease; }
+.shop-photo { background: var(--photo) 0 0 / 100% 100%; }
+.shop-photo::after { content: ""; position: absolute; inset: 0; background: #0A1A2E; opacity: var(--dusk); }
+.shop-room { transform: translateZ(calc(-8 * var(--u))) scale(1.027); clip-path: polygon(8% 60%, 84% 60%, 84% 100%, 8% 100%); }
+.shop-room::after { opacity: var(--room); }
+.shop-wall { transform: scale(1.03); clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 16.8% 65.6%, 16.8% 96.2%, 75.6% 96.2%, 73.6% 65.6%, 16.8% 65.6%, 0 0); }
+/* The strip of lit wall beside the door, which the opening cannot include because the flag hangs over it. */
+.shop-wall::before { content: ""; position: absolute; inset: 0; background: #0A1A2E; opacity: var(--room); transition: opacity .9s ease; clip-path: polygon(73.6% 65.6%, 76% 65.6%, 77% 81%, 77.8% 96.4%, 75.6% 96.2%); }
+/* Covers the flat sign in the photo, and the neighbour's lettering above it. */
+.shop-shade { transform: scale(1.03); background: linear-gradient(#0F1F26 42%, #12242D 50%, #1C2E3A 60%); clip-path: polygon(16.9% 42.4%, 82.3% 42.4%, 82.3% 45%, 100% 44.4%, 100% 60.6%, 4.8% 60.6%, 5.8% 45.2%, 16.9% 45%); }
+.shop-spill { opacity: var(--glow); background: radial-gradient(46% 9% at 52% 63%, rgba(222, 212, 250, .5), transparent 75%), radial-gradient(50% 6% at 48% 99%, rgba(255, 238, 205, .3), transparent 75%), radial-gradient(52% 7% at 52% 43.5%, rgba(222, 212, 250, .28), transparent 75%); }
+.shop-world .shop-sign { inset: 45.4% 1% 41.1% 5.6%; --d: calc(5 * var(--u)); transform-style: preserve-3d; transform: translateZ(var(--d)); }
+.shop-front { background: var(--photo) 84.85% 52.5% / 107.07% 740.7%; }
+.shop-world .shop-top { bottom: auto; height: var(--d); background: #CFC6D8; transform-origin: top; transform: rotateX(-90deg); }
+.shop-world .shop-under { top: auto; height: var(--d); background: #8F889B; transform-origin: bottom; transform: rotateX(90deg); }
+.shop-world .shop-left { right: auto; width: var(--d); background: #B1A9BC; transform-origin: left; transform: rotateY(90deg); }
+.shop-world .shop-right { left: auto; width: var(--d); background: #B1A9BC; transform-origin: right; transform: rotateY(-90deg); }
+.shop-sign i::after { content: ""; position: absolute; inset: 0; background: #16202B; opacity: var(--off); }
+.shop-world .shop-halo { inset: -22% -7%; transform: translateZ(1px); opacity: calc(var(--glow) * .45); background: radial-gradient(closest-side, rgba(232, 222, 255, .55), transparent); }
+/* Only said while it is true: not over the plain photo, and not before main.js knows the hours. */
+.shop-note { visibility: hidden; margin-top: .75rem; padding-inline: var(--gutter); font-size: .875rem; color: var(--muted); }
+html[data-light] .is-lit + .shop-note { visibility: visible; }
+@media (min-width: 960px) {
+  .shop-fig { display: grid; grid-template-rows: 1fr auto; }
+  .shop { aspect-ratio: auto; min-height: 36rem; }
+  .shop-note { padding-inline: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .shop { --yaw: 4deg !important; } }
