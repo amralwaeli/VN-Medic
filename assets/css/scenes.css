@@ -17,7 +17,7 @@
 @media (min-width: 768px) { .gf-tab { grid-template-columns: auto 1fr auto; align-items: baseline; gap: 1rem; padding: 1rem 1.25rem; } }
 
 .gf-scene { border-bottom: 1px solid var(--rule); }
-.gf-scene canvas { display: block; width: 100%; height: 430px; cursor: grab; touch-action: pan-y pinch-zoom; }
+.gf-scene canvas { display: block; width: calc(100% + 2 * var(--gutter)); height: 430px; margin-inline: calc(-1 * var(--gutter)); cursor: grab; touch-action: pan-y pinch-zoom; } /* page-wide: room for the shadow */
 @media (min-width: 640px) { .gf-scene canvas { height: 500px; } }
 @media (min-width: 960px) { .gf-scene canvas { height: 560px; } }
 .gf-hint { padding-bottom: 1rem; font-size: .9375rem; line-height: 1.45; text-align: center; color: var(--muted); }
