@@ -1,6 +1,6 @@
 // Run with: node tests/status.test.js
 const assert = require('assert');
-const { CLOSED_DATES, malaysiaNow, clinicStatus, clinicNow, slotPassed } = require('../assets/js/status.js');
+const { CLOSED_DATES, malaysiaNow, clinicStatus, clinicNow, slotPassed, SLOTS, slotLabel } = require('../assets/js/status.js');
 
 const cases = [
   [8, 59, 'closed'],
@@ -18,6 +18,11 @@ for (const [h, m, expected] of cases) {
   console.log(`ok  ${h}:${String(m).padStart(2, '0')} -> ${expected}`);
 }
 console.log(`All ${cases.length} status tests passed.`);
+
+// Yearly reminder: fails once every closed date has passed, so next year's Deepavali gets added to status.js.
+const todayMY = malaysiaNow(0).slice(0, 10);
+assert.ok(CLOSED_DATES.some(d => d >= todayMY), 'CLOSED_DATES in assets/js/status.js has no future date: add next Deepavali (day 1 and 2).');
+console.log('ok  CLOSED_DATES still has a future date');
 
 // What visitors read, and the light on the 3D shopfront, with 1 and 2 January closed.
 const closed = ['2030-01-01', '2030-01-02'];
@@ -61,4 +66,11 @@ assert.strictEqual(slotPassed('2026-12-16', '09:00', now), false);
 assert.strictEqual(slotPassed('', '09:00', now), false);
 assert.match(malaysiaNow(), /^\d{4}-\d\d-\d\dT\d\d:\d\d$/);
 assert.ok(malaysiaNow(1) > malaysiaNow());
-console.log('All status, closed-date and past-time tests passed.');
+
+// Booking times: the same 24 slots supabase/setup.sql accepts.
+assert.strictEqual(SLOTS.length, 24);
+assert.deepStrictEqual([SLOTS[0], SLOTS[9], SLOTS[10], SLOTS.at(-1)], ['09:00', '13:30', '15:00', '21:30']);
+assert.deepStrictEqual(slotLabel('09:00'), ['9:00 AM', '9.00 pagi']);
+assert.deepStrictEqual(slotLabel('13:30'), ['1:30 PM', '1.30 tengah hari']);
+assert.deepStrictEqual(slotLabel('19:00'), ['7:00 PM', '7.00 malam']);
+console.log('All status, closed-date, past-time and slot tests passed.');

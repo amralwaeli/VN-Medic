@@ -7,14 +7,21 @@
 .gf fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .gf label { position: relative; cursor: pointer; }
 .gf input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.gf input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; z-index: 1; }
+.gf input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 3px; z-index: 1; }
 
-.gf-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--rule) !important; }
-.gf-plans label + label { border-left: 1px solid var(--rule); }
-.gf-tab { position: relative; display: grid; gap: .125rem; height: 100%; align-content: start; padding: 1rem .75rem; font-size: .9375rem; line-height: 1.35; color: var(--muted); border-top: 3px solid transparent; }
-.gf-letter { font-family: var(--serif); font-size: 2.5rem; line-height: 1; color: var(--ink); }
-.gf-plans input:checked + .gf-tab { background: var(--marble); border-top-color: var(--blue); color: var(--ink); }
-@media (min-width: 768px) { .gf-tab { grid-template-columns: auto 1fr auto; align-items: baseline; gap: 1rem; padding: 1rem 1.25rem; } }
+/* The A/B/C tabs and buttons follow the site's card and button system (style.css tokens). */
+.gf-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5rem, 1.6vw, 1rem); }
+.gf-tab {
+  position: relative; display: grid; gap: .375rem; height: 100%; align-content: start; justify-items: start; padding: .875rem .75rem;
+  border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--sh-1);
+  font-size: .9375rem; line-height: 1.35; color: var(--muted); transition: border-color .15s ease, box-shadow .2s ease, background-color .15s ease;
+}
+.gf-plans label:hover .gf-tab { border-color: var(--line-h); box-shadow: var(--sh-2); }
+.gf-letter { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: var(--r-sm); background: var(--tint); font-family: var(--serif); font-size: 1.375rem; line-height: 1; color: var(--blue-deep); transition: background-color .15s ease, color .15s ease; }
+.gf-plans input:checked + .gf-tab { border-color: var(--blue); background: #F5F9FE; box-shadow: inset 0 0 0 1px var(--blue), var(--sh-2); color: var(--ink); }
+.gf-plans input:checked + .gf-tab .gf-letter { background: var(--blue); color: #fff; }
+.gf-tab .num { font-weight: 600; color: var(--ink); }
+@media (min-width: 768px) { .gf-tab { grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: 1rem 1.25rem; } }
 
 .gf-scene { border-bottom: 1px solid var(--rule); }
 .gf-scene canvas { display: block; width: calc(100% + 2 * var(--gutter)); height: 430px; margin-inline: calc(-1 * var(--gutter)); cursor: grab; touch-action: pan-y pinch-zoom; } /* page-wide: room for the shadow */
@@ -39,11 +46,11 @@
 .gf-steps { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.25rem; }
 .gf-steps button, .gf-chip {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .625rem 1rem;
-  border: 1px solid var(--rule-strong); border-radius: 2px; background: #fff; color: var(--ink);
-  font-size: .9375rem; font-weight: 500; line-height: 1.25; cursor: pointer;
+  border: 1px solid var(--rule-strong); border-radius: var(--r-sm); background: #fff; color: var(--ink);
+  font-size: .9375rem; font-weight: 600; line-height: 1.25; cursor: pointer; transition: border-color .15s ease, background-color .15s ease;
 }
-.gf-steps button:hover, .gf-markers label:hover .gf-chip { border-color: var(--ink); }
-.gf-markers { margin-top: 1.5rem; padding: 1.25rem; background: var(--marble); }
+.gf-steps button:hover, .gf-markers label:hover .gf-chip { border-color: var(--ink); background: var(--tint); }
+.gf-markers { margin-top: 1.5rem; padding: 1.25rem 1.5rem; border-radius: var(--r-lg); background: var(--marble); }
 .gf-markers legend { float: left; width: 100%; margin-bottom: .75rem; padding: 0; font-family: var(--serif); font-size: 1.375rem; line-height: 1.3; }
 .gf-markers label { clear: left; display: inline-block; margin-right: .5rem; }
 .gf-markers legend + label { clear: both; }
@@ -103,11 +110,21 @@ html[data-light="closed-night"] .shop { --room: .46; --off: .44; --dusk: .42; }
 .shop-world .shop-right { left: auto; width: var(--d); background: #B1A9BC; transform-origin: right; transform: rotateY(-90deg); }
 .shop-sign i::after { content: ""; position: absolute; inset: 0; background: #16202B; opacity: var(--off); }
 .shop-world .shop-halo { inset: -22% -7%; transform: translateZ(1px); opacity: calc(var(--glow) * .45); background: radial-gradient(closest-side, rgba(232, 222, 255, .55), transparent); }
-/* Only said while it is true: not over the plain photo, and not before main.js knows the hours. */
-.shop-note { visibility: hidden; margin-top: .75rem; padding-inline: var(--gutter); font-size: .875rem; color: var(--muted); }
+/* Only said while it is true: not over the plain photo, and not before main.js knows the hours.
+   Framed like every photo on the site; the note is a small caption chip over its corner. */
+.shop { border-radius: var(--r-xl, 20px); box-shadow: var(--sh-3); isolation: isolate; }
+.shop-fig { position: relative; }
+.shop-note { visibility: hidden; display: flex; align-items: flex-start; gap: .5rem; margin-top: .75rem; font-size: .875rem; line-height: 1.45; color: var(--muted); }
+.shop-note .i { width: 1.125rem; height: 1.125rem; color: var(--accent); }
 html[data-light] .is-lit + .shop-note { visibility: visible; }
+@media (min-width: 600px) {
+  .shop-note {
+    position: absolute; left: 1rem; bottom: 1rem; z-index: 1; max-width: min(26rem, calc(100% - 2rem)); margin: 0; padding: .5rem .875rem .5rem .75rem;
+    border-radius: 12px; background: rgba(255, 255, 255, .94); color: #0E2A47; font-size: .8125rem; box-shadow: 0 6px 18px -8px rgba(6, 15, 26, .45);
+    pointer-events: none;
+  }
+  .shop-note .i { color: #1F5FAE; }
+}
 @media (min-width: 960px) {
-  .shop-fig { display: grid; grid-template-rows: 1fr auto; }
-  .shop { aspect-ratio: auto; min-height: 36rem; }
-  .shop-note { padding-inline: 0; }
+  .shop { aspect-ratio: auto; min-height: 36rem; height: 100%; }
 }

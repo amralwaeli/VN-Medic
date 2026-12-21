@@ -26,6 +26,7 @@
 <main id="main" tabindex="-1">
   <section class="page-head lead" aria-labelledby="address-title">
     <div class="wrap grid">
+      <p class="eyebrow"><span lang="en">Klinik VN Medic</span><span lang="ms">Klinik VN Medic</span></p>
       <h1><span lang="en">Location and opening hours</span><span lang="ms">Lokasi dan waktu operasi</span></h1>
       <div class="lead-left">
         <h2 id="address-title" class="sr-only"><span lang="en">Address</span><span lang="ms">Alamat</span></h2>
@@ -35,7 +36,7 @@
         </address>
         <div class="actions mt-m">
           <a class="btn btn-lg" href="https://www.google.com/maps/search/?api=1&amp;query=Klinik+VN+Medic+No+57+Jalan+Flora+1%2F9+Taman+Pulai+Flora+81300+Skudai+Johor" target="_blank" rel="noopener"><span data-icon="pin"></span><span lang="en">Get directions on Google Maps</span><span lang="ms">Tunjuk arah di Google Maps</span></a>
-          <a class="link" href="tel:+6074702230"><span lang="en">Call</span><span lang="ms">Telefon</span> <span class="num">07-470 2230</span></a>
+          <a class="btn btn-lg btn-outline" href="tel:+6074702230"><span data-icon="phone"></span><span lang="en">Call</span><span lang="ms">Telefon</span> <span class="num">07-470 2230</span></a>
         </div>
       </div>
       <figure class="photo lead-photo" style="--pos: 50% 54%">
@@ -50,7 +51,8 @@
 
   <section class="band" id="hours" aria-labelledby="hours-title">
     <div class="wrap grid">
-      <h2 id="hours-title" class="t-32"><span lang="en">Opening hours</span><span lang="ms">Waktu operasi</span></h2>
+      <p class="eyebrow"><span lang="en">Opening hours</span><span lang="ms">Waktu operasi</span></p>
+      <h2 id="hours-title" class="sr-only"><span lang="en">Opening hours</span><span lang="ms">Waktu operasi</span></h2>
       <p class="t-64 num band-line"><span lang="en">Open daily 9&nbsp;AM – 10&nbsp;PM. Break 2&nbsp;–&nbsp;3&nbsp;PM.</span><span lang="ms">Buka setiap hari 9&nbsp;pagi – 10&nbsp;malam. Rehat 2&nbsp;–&nbsp;3&nbsp;petang.</span></p>
       <div class="left gap">
         <p class="t-24"><span class="status" data-clinic-status></span></p>
@@ -58,19 +60,20 @@
         <p class="mt-m"><span lang="en">Follow our social media for any changes</span><span lang="ms">Ikuti media sosial kami untuk sebarang perubahan</span></p>
         <div data-socials></div>
       </div>
-      <div class="right gap" data-hours></div>
+      <div class="right gap card hours-card" data-hours></div>
     </div>
   </section>
 
   <section class="sec" aria-labelledby="entrance-title">
     <div class="wrap grid">
       <div class="left">
+        <p class="eyebrow"><span lang="en">Location</span><span lang="ms">Lokasi</span></p>
         <h2 id="entrance-title" class="t-64"><span lang="en">Look for our signboard</span><span lang="ms">Cari papan tanda kami</span></h2>
         <p class="mt-m"><span lang="en">Our clinic entrance is on the ground floor, with easy access for children, adults and seniors.</span><span lang="ms">Pintu masuk klinik kami terletak di tingkat bawah, mudah diakses oleh kanak-kanak, orang dewasa dan warga emas.</span></p>
-        <a class="link" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span lang="en">WhatsApp us for help finding us</span><span lang="ms">WhatsApp kami jika sukar mencari klinik</span></a>
+        <p class="mt-m"><a class="btn btn-wa" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span lang="en">WhatsApp us for help finding us</span><span lang="ms">WhatsApp kami jika sukar mencari klinik</span></a></p>
       </div>
       <div class="right map">
-        <div><button type="button" class="btn" data-show-map><span lang="en">Show map</span><span lang="ms">Papar peta</span></button></div>
+        <div><button type="button" class="btn" data-show-map><span data-icon="pin"></span><span lang="en">Show map</span><span lang="ms">Papar peta</span></button></div>
         <iframe hidden data-src="https://www.google.com/maps?q=No+57+Jalan+Flora+1%2F9+Taman+Pulai+Flora+81300+Skudai+Johor&amp;output=embed"
                 title="Peta lokasi Klinik VN Medic, Taman Pulai Flora, Skudai"
                 data-en-title="Map showing Klinik VN Medic, Taman Pulai Flora, Skudai"

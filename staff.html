@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ms" class="lang-ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title data-en="Staff: bookings | Klinik VN Medic" data-ms="Staf: tempahan | Klinik VN Medic">Staf: tempahan | Klinik VN Medic</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>(function(d,l){try{l=/[?&]lang=(ms|en)\b/.exec(location.search);l=l&&l[1];if(l)localStorage.setItem('vnLang',l);else l=localStorage.getItem('vnLang')}catch(e){}if(l==='en'){d.classList.remove('lang-ms');d.lang='en'}})(document.documentElement)</script>
+<script src="assets/js/status.js" defer></script>
+<script src="assets/js/booking-config.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/staff.js" defer></script>
+</head>
+<body>
+<header id="site-header"></header>
+
+<main id="main" tabindex="-1">
+  <div class="page-head tinted">
+    <div class="wrap">
+      <p class="eyebrow"><span lang="en">Clinic staff only</span><span lang="ms">Untuk kakitangan klinik sahaja</span></p>
+      <h1><span lang="en">Bookings</span><span lang="ms">Tempahan</span></h1>
+    </div>
+  </div>
+
+  <section class="sec form-sec" aria-label="Tempahan" data-en-aria-label="Bookings" data-ms-aria-label="Tempahan">
+    <div class="wrap">
+      <noscript><p class="note">Halaman ini memerlukan JavaScript.<br><span lang="en-MY">This page needs JavaScript.</span></p></noscript>
+
+      <form id="staff-login" class="form-card staff-narrow" novalidate hidden>
+        <h2 class="list-h"><span lang="en">Sign in</span><span lang="ms">Log masuk</span></h2>
+        <div class="field">
+          <label for="staff-email"><span lang="en">Email</span><span lang="ms">E-mel</span></label>
+          <input type="email" id="staff-email" name="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="staff-pass"><span lang="en">Password</span><span lang="ms">Kata laluan</span></label>
+          <input type="password" id="staff-pass" name="password" autocomplete="current-password" required>
+        </div>
+        <p class="field-error" id="staff-login-error" role="alert"></p>
+        <div class="form-actions"><button type="submit" class="btn"><span lang="en">Sign in</span><span lang="ms">Log masuk</span></button></div>
+      </form>
+
+      <div id="staff-app" hidden>
+        <div class="staff-bar">
+          <p class="small"><span lang="en">Signed in as</span><span lang="ms">Log masuk sebagai</span> <strong id="staff-who"></strong></p>
+          <button type="button" class="btn btn-sm btn-outline" id="staff-out"><span lang="en">Sign out</span><span lang="ms">Log keluar</span></button>
+        </div>
+
+        <div class="form-card">
+          <div class="field staff-day">
+            <label for="staff-date"><span lang="en">Date</span><span lang="ms">Tarikh</span></label>
+            <input type="date" id="staff-date" required>
+          </div>
+          <p id="staff-msg" class="small" role="status"></p>
+          <div class="staff-scroll">
+            <table class="staff-grid">
+              <caption class="sr-only"><span lang="en">Times and doctors for the chosen date</span><span lang="ms">Masa dan doktor bagi tarikh yang dipilih</span></caption>
+              <thead><tr><th scope="col"><span lang="en">Time</span><span lang="ms">Masa</span></th><th scope="col">Dr. Vinothan</th><th scope="col">Dr. Neesshalini</th></tr></thead>
+              <tbody id="staff-slots"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="form-card staff-closed">
+          <h2 class="list-h"><span lang="en">Closed dates</span><span lang="ms">Tarikh tutup</span></h2>
+          <p class="hint"><span lang="en">Patients cannot book online on these dates.</span><span lang="ms">Pesakit tidak boleh menempah dalam talian pada tarikh ini.</span></p>
+          <ul class="ruled" id="staff-closed-list" role="list"></ul>
+          <form id="staff-closed-add" class="staff-row" novalidate>
+            <label for="staff-closed-day" class="sr-only"><span lang="en">Date to close</span><span lang="ms">Tarikh untuk ditutup</span></label>
+            <input type="date" id="staff-closed-day" required>
+            <button type="submit" class="btn btn-sm"><span lang="en">Add closed date</span><span lang="ms">Tambah tarikh tutup</span></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="staff-dlg" id="staff-dlg" aria-labelledby="staff-dlg-title">
+  <form class="form-card" id="staff-dlg-form" novalidate>
+    <h2 class="list-h" id="staff-dlg-title"></h2>
+    <p id="staff-dlg-who"></p>
+    <div data-for="add">
+      <div class="field">
+        <label for="staff-dlg-name"><span lang="en">Patient name</span><span lang="ms">Nama pesakit</span></label>
+        <input type="text" id="staff-dlg-name" autocomplete="off" required>
+      </div>
+      <div class="field">
+        <label for="staff-dlg-phone"><span lang="en">Phone number</span><span lang="ms">Nombor telefon</span></label>
+        <input type="tel" id="staff-dlg-phone" autocomplete="off" required>
+      </div>
+    </div>
+    <div data-for="move">
+      <div class="field">
+        <label for="staff-dlg-date"><span lang="en">New date</span><span lang="ms">Tarikh baharu</span></label>
+        <input type="date" id="staff-dlg-date" required>
+      </div>
+      <div class="field">
+        <label for="staff-dlg-time"><span lang="en">New time</span><span lang="ms">Masa baharu</span></label>
+        <select id="staff-dlg-time" required></select>
+      </div>
+      <div class="field">
+        <label for="staff-dlg-doctor"><span lang="en">Doctor</span><span lang="ms">Doktor</span></label>
+        <select id="staff-dlg-doctor" required>
+          <option value="vinothan">Dr. Vinothan Krishnamoorthy</option>
+          <option value="neesshalini">Dr. Neesshalini Bala Raj</option>
+        </select>
+      </div>
+    </div>
+    <p class="field-error" id="staff-dlg-error" role="alert"></p>
+    <div class="form-actions">
+      <button type="submit" class="btn" id="staff-dlg-ok"></button>
+      <button type="button" class="btn btn-outline" id="staff-dlg-close"><span lang="en">Close</span><span lang="ms">Tutup</span></button>
+    </div>
+  </form>
+</dialog>
+
+<footer id="site-footer"></footer>
+</body>
+</html>

@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <script>(function(d,l){try{l=/[?&]lang=(ms|en)\b/.exec(location.search);l=l&&l[1];if(l)localStorage.setItem('vnLang',l);else l=localStorage.getItem('vnLang')}catch(e){}if(l==='en'){d.classList.remove('lang-ms');d.lang='en'}})(document.documentElement)</script>
 <script src="assets/js/status.js" defer></script>
+<script src="assets/js/booking-config.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 </head>
 <body>
@@ -26,6 +27,7 @@
 <main id="main" tabindex="-1">
   <div class="page-head">
     <div class="wrap grid">
+      <p class="eyebrow most"><span lang="en">Klinik VN Medic</span><span lang="ms">Klinik VN Medic</span></p>
       <h1 class="t-64 most"><span lang="en">Privacy notice</span><span lang="ms">Notis privasi</span></h1>
       <p class="intro most"><span lang="en">Personal Data Protection Notice under the Personal Data Protection Act 2010 (Act 709).</span><span lang="ms">Notis Perlindungan Data Peribadi di bawah Akta Perlindungan Data Peribadi 2010 (Akta 709).</span></p>
     </div>
@@ -103,8 +105,9 @@
       <h2 id="website-title" class="left"><span lang="en">What happens on this website</span><span lang="ms">Apa yang berlaku di laman web ini</span></h2>
       <div class="right prose">
         <ul class="ruled" role="list">
-          <li><span lang="en">This website does not store your form details. When you press the button, your details are passed to WhatsApp or to your own email app, ready for you to send.</span><span lang="ms">Laman web ini tidak menyimpan butiran borang anda. Apabila anda menekan butang, butiran anda diserahkan kepada WhatsApp atau aplikasi e‑mel anda sendiri, sedia untuk anda hantar.</span></li>
-          <li><span lang="en">The website sets no cookies of its own. It remembers one thing in your browser: your language, after you choose one.</span><span lang="ms">Laman web ini tidak menggunakan kuki sendiri. Ia hanya mengingati satu perkara dalam pelayar anda: bahasa, selepas anda memilihnya.</span></li>
+          <li data-booking="off"><span lang="en">This website does not store your form details. When you press the button, your details are passed to WhatsApp or to your own email app, ready for you to send.</span><span lang="ms">Laman web ini tidak menyimpan butiran borang anda. Apabila anda menekan butang, butiran anda diserahkan kepada WhatsApp atau aplikasi e‑mel anda sendiri, sedia untuk anda hantar.</span></li>
+          <li data-booking="on"><span lang="en">When you book a time, this website keeps your name, phone number, date, time and doctor on Supabase servers in Singapore, to hold the time and stop double bookings. Only clinic staff can see them, and they are deleted 30 days after the appointment date. Your other form details are not stored: they are passed to WhatsApp or to your own email app, ready for you to send.</span><span lang="ms">Apabila anda menempah masa, laman web ini menyimpan nama, nombor telefon, tarikh, masa dan doktor anda di pelayan Supabase di Singapura, supaya masa itu dikhaskan untuk anda dan tiada tempahan bertindih. Hanya kakitangan klinik boleh melihatnya, dan butiran ini dipadam 30 hari selepas tarikh janji temu. Butiran borang yang lain tidak disimpan: ia diserahkan kepada WhatsApp atau aplikasi e‑mel anda sendiri, sedia untuk anda hantar.</span></li>
+          <li><span lang="en">The website sets no cookies of its own. It remembers one thing in your browser: your language, after you choose one or open a link in that language.</span><span lang="ms">Laman web ini tidak menggunakan kuki sendiri. Ia hanya mengingati satu perkara dalam pelayar anda: bahasa, selepas anda memilihnya atau membuka pautan dalam bahasa itu.</span></li>
           <li><span lang="en">The map loads from Google only after you tap “Show map”. The fonts are stored on this website, so nothing is sent to Google to show the text.</span><span lang="ms">Peta dimuatkan daripada Google hanya selepas anda menekan “Papar peta”. Fon disimpan di laman web ini, jadi tiada apa-apa dihantar kepada Google untuk memaparkan teks.</span></li>
           <li><span lang="en">Links to WhatsApp, Google Maps, Instagram, Facebook and TikTok open those services. Their own privacy policies then apply.</span><span lang="ms">Pautan ke WhatsApp, Google Maps, Instagram, Facebook dan TikTok membuka perkhidmatan tersebut. Dasar privasi mereka sendiri akan terpakai.</span></li>
           <li><span lang="en">The company hosting this website may keep technical logs such as IP addresses. <mark>[CLINIC: name the host and how long it keeps logs]</mark></span><span lang="ms">Syarikat pengehosan laman web ini mungkin menyimpan log teknikal seperti alamat IP. <mark>[KLINIK: nyatakan nama syarikat pengehosan dan tempoh simpanan log]</mark></span></li>
@@ -122,6 +125,7 @@
         <ul class="ruled mt-m" role="list">
           <li><span lang="en">Our doctors and clinic staff</span><span lang="ms">Doktor dan kakitangan klinik kami</span></li>
           <li><span lang="en">WhatsApp, which carries the messages, and our email provider <mark>[CLINIC: name]</mark></span><span lang="ms">WhatsApp, yang menghantar mesej, dan penyedia e‑mel kami <mark>[KLINIK: nama]</mark></span></li>
+          <li data-booking="on"><span lang="en">Supabase, which stores the booked times on servers in Singapore</span><span lang="ms">Supabase, yang menyimpan tempahan masa di pelayan di Singapura</span></li>
           <li><span lang="en"><mark>[CLINIC: laboratories, by name]</mark></span><span lang="ms"><mark>[KLINIK: nama makmal]</mark></span></li>
           <li><span lang="en"><mark>[CLINIC: panel administrators, insurers or employers, for panel patients]</mark></span><span lang="ms"><mark>[KLINIK: pentadbir panel, syarikat insurans atau majikan, bagi pesakit panel]</mark></span></li>
           <li><span lang="en"><mark>[CLINIC: clinic software and other suppliers, by name]</mark></span><span lang="ms"><mark>[KLINIK: nama pembekal perisian klinik dan pembekal lain]</mark></span></li>
@@ -140,6 +144,8 @@
       <div class="right prose">
         <p lang="en">WhatsApp may process messages in other countries, including the United States. <mark>[CLINIC: say whether your email, clinic software or backups are stored outside Malaysia, and whether details of Singapore panel patients are sent to Singapore]</mark></p>
         <p lang="ms">WhatsApp mungkin memproses mesej di negara lain, termasuk Amerika Syarikat. <mark>[KLINIK: nyatakan sama ada e‑mel, perisian klinik atau salinan sandaran disimpan di luar Malaysia, dan sama ada butiran pesakit panel Singapura dihantar ke Singapura]</mark></p>
+        <p class="mt-m" lang="en" data-booking="on">Booked times (name, phone number, date, time and doctor) are stored by Supabase in Singapore.</p>
+        <p class="mt-m" lang="ms" data-booking="on">Tempahan masa (nama, nombor telefon, tarikh, masa dan doktor) disimpan oleh Supabase di Singapura.</p>
       </div>
     </div>
   </section>
@@ -160,6 +166,7 @@
       <div class="right prose">
         <ul class="ruled" role="list">
           <li><span lang="en">Appointment messages that do not lead to a visit: <mark>[CLINIC: period]</mark>, then deleted.</span><span lang="ms">Mesej janji temu yang tidak diikuti dengan rawatan di klinik: <mark>[KLINIK: tempoh]</mark>, kemudian dipadam.</span></li>
+          <li data-booking="on"><span lang="en">Online bookings (name, phone number, date, time and doctor): deleted 30 days after the appointment date.</span><span lang="ms">Tempahan dalam talian (nama, nombor telefon, tarikh, masa dan doktor): dipadam 30 hari selepas tarikh janji temu.</span></li>
           <li><span lang="en">Medical records: <mark>[CLINIC: period, confirmed by the lawyer]</mark></span><span lang="ms">Rekod perubatan: <mark>[KLINIK: tempoh, disahkan oleh peguam]</mark></span></li>
           <li><span lang="en">Partnership enquiries: <mark>[CLINIC: period]</mark></span><span lang="ms">Pertanyaan kerjasama: <mark>[KLINIK: tempoh]</mark></span></li>
         </ul>

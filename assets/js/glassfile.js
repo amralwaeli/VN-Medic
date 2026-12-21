@@ -1,5 +1,5 @@
 /* "The glass file" (services.html): one glass plate for every test in a screening package, in a dark base.
-   It sways slowly by itself. Drag to turn it, tap a plate to lift it and read about the test.
+   It sways slowly by itself. Drag to turn it. Tap a plate and it comes out, facing you, with what the test looks for.
    All wording lives in the HTML list; the canvas only draws it. Plain WebGL2, no library.
    Slow frames lower the sharpness first, then stop the sway. Without WebGL2 the full list shows instead. */
 (function () {
@@ -12,7 +12,7 @@
   var canvas = $('canvas');
   var status = $('[data-gf-status]');
   var near = false, seen = false, shown = false;
-  var plan = 'a', sel = 0, list = [], scene = null;
+  var plan = 'a', sel = -1, list = [], scene = null; // sel: the plate that is out, -1 for none
 
   function text(el) {
     var lang = doc.classList.contains('lang-ms') ? 'ms' : 'en';
@@ -23,12 +23,11 @@
   function pick(i, silent) {
     sel = i;
     items.forEach(function (li) { li.classList.toggle('is-up', li === list[i]); });
-    if (!silent) status.textContent = text(list[i]);
+    if (!silent && i !== -1) status.textContent = text(list[i]);
     if (scene) scene.kick();
   }
 
   function rebuild(silent) {
-    var before = list;
     plan = $('[name="gf-plan"]:checked').value;
     var key = plan === 'c' ? 'c' + $('[name="gf-sex"]:checked').value : plan;
     list = items.filter(function (li) {
@@ -39,47 +38,57 @@
     root.querySelectorAll('[data-gf-letter]').forEach(function (el) { el.textContent = plan.toUpperCase(); });
     $('[data-gf-book]').href = 'appointment.html?type=screening' + plan;
     root.setAttribute('data-plan', key);
-    // Show the first plate this package adds.
-    var first = list.findIndex(function (li) { return before.length && before.indexOf(li) === -1; });
-    pick(first === -1 ? Math.min(sel, list.length - 1) : first, silent);
+    pick(-1, silent);
     if (scene) scene.fill();
   }
 
   root.addEventListener('change', function () { rebuild(); });
   root.addEventListener('click', function (e) {
     var b = e.target.closest('[data-gf-step]');
-    if (b) pick((sel + Number(b.getAttribute('data-gf-step')) + list.length) % list.length);
+    var step = b && Number(b.getAttribute('data-gf-step'));
+    if (b) pick(sel === -1 ? (step > 0 ? 0 : list.length - 1) : (sel + step + list.length) % list.length);
   });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sel !== -1) pick(-1); });
 
   /* ---------- Scene. The plates stand along z and the rack turns about y. The camera looks along -z. ---------- */
   var HEAD = `#version 300 es
   precision highp float; precision highp int;
   uniform vec4 P[${items.length}];                 // each plate: place, height, opacity, strength of its name
   uniform float K[${items.length}];                // and its number in the list
+  uniform float O[${items.length}];                // and how far it is out of the rack: 0 in its slot, 1 in front of the viewer
   uniform vec4 cam, lens;                          // sin and cos of the tilt, distance, sin of the turn; scale x, y, shift y, cos of the turn
-  uniform vec3 size, row; uniform int mode;        // row: gap between the slots, place of the first one, how many`;
+  uniform vec3 size, row, front; uniform int mode; // row: gap between the slots, place of the first one, how many; front: where a plate floats`;
 
   var VS = HEAD + `
   layout(location=0) in vec3 p; layout(location=1) in vec3 n;
-  out vec3 w, l, nn, eye; out vec2 uv; flat out float k; flat out vec3 st;
+  out vec3 w, l, nn, eye; out vec2 uv; flat out float k, fly; flat out vec3 st;
   vec3 turned(vec3 v) { return vec3(v.x * lens.w + v.z * cam.w, v.y, v.z * lens.w - v.x * cam.w); }
+  vec3 spin(vec3 v, float a, float f) {            // lean back by f, then turn by a
+    v = vec3(v.x, v.y * cos(f) - v.z * sin(f), v.y * sin(f) + v.z * cos(f));
+    return vec3(v.x * cos(a) + v.z * sin(a), v.y, v.z * cos(a) - v.x * sin(a));
+  }
   void main() {
     vec4 o = P[gl_InstanceID];
-    k = K[gl_InstanceID]; st = vec3(o.zw, n.z); uv = p.xy * .5 + .5;
+    k = K[gl_InstanceID]; fly = O[gl_InstanceID]; st = vec3(o.zw, n.z); uv = p.xy * .5 + .5;
     l = p * size;
-    if (mode == 2) l += vec3(0., size.y + o.y, o.x); else l.y -= size.y;
+    if (mode != 2) l.y -= size.y;
     if (mode == 0) l.y = -.34;
-    w = turned(l); nn = turned(n); eye = vec3(0., 1. + cam.z * cam.x, cam.z * cam.y);
+    w = turned(l); nn = turned(n);
+    if (mode == 2) {                               // on its way out it stops turning with the rack and faces the camera
+      float a = atan(cam.w, lens.w) * (1. - fly), f = -atan(cam.x, cam.y) * fly;
+      w = spin(l, a, f) + mix(turned(vec3(0., size.y + o.y, o.x)), front, fly); nn = spin(n, a, f);
+    }
+    eye = vec3(0., 1. + cam.z * cam.x, cam.z * cam.y);
     vec3 q = w - vec3(0., 1., 0.);
     float d = cam.z - q.y * cam.x - q.z * cam.y;
-    gl_Position = vec4(q.x * lens.x, (q.y * cam.y - q.z * cam.x) * lens.y + lens.z * d, (d - cam.z) * .08 * d, d);
+    gl_Position = vec4(q.x * lens.x, (q.y * cam.y - q.z * cam.x) * lens.y + lens.z * d, (d - cam.z) * .04 * d, d);
     // Glass holds its box twice: first the faces turned away, then the ones turned to us.
     if (mode == 2 && (dot(nn, eye - w) < 0.) != (gl_VertexID < 132)) gl_Position = vec4(0.);
   }`;
 
   var FS = HEAD + `
-  in vec3 w, l, nn, eye; in vec2 uv; flat in float k; flat in vec3 st; out vec4 o;
-  uniform vec3 base; uniform sampler2D T;
+  in vec3 w, l, nn, eye; in vec2 uv; flat in float k, fly; flat in vec3 st; out vec4 o;
+  uniform vec3 base; uniform float pick; uniform sampler2D T, C;
   const vec3 INK = vec3(.055, .165, .278), TEAL = vec3(.055, .478, .420);
 
   float pane(vec2 d, vec2 b, float s) { vec2 q = abs(d) - b; return smoothstep(s, -s, max(q.x, q.y)); }
@@ -134,14 +143,16 @@
     vec3 c = tint * ab + min(env, 1.) * F + hi;
     float a = clamp(ab + F + hi.g * .8, 0., 1.);
 
-    if (st.z > 0.) {                               // frosted band with the name, never mirrored
-      float v = (uv.y - .7) / .3, x = min(uv.x, 1. - uv.x) - .005 - fwidth(uv.x);
-      float on = smoothstep(0., fwidth(v), v) * smoothstep(0., fwidth(uv.x), x);
+    if (st.z > 0.) {                               // frosted band with the name, never mirrored; out of the rack the whole plate frosts over
+      float v = (uv.y - .7) / .3, x = min(uv.x, 1. - uv.x) - .005 - fwidth(uv.x), u = back ? 1. - uv.x : uv.x;
+      float on = smoothstep(0., fwidth(uv.y), uv.y - mix(.7, .012, fly)) * smoothstep(0., fwidth(uv.x), x);
       vec2 cell = vec2(mod(k, 2.), floor(k / 2.));
-      vec4 t = texture(T, (cell + vec2(back ? 1. - uv.x : uv.x, 1. - clamp(v, 0., 1.))) / vec2(2., 12.), -.5);
+      vec4 t = texture(T, (cell + vec2(u, 1. - clamp(v, 0., 1.))) / vec2(2., 12.), -.5) * step(0., v);
       t *= max(st.y, step(v, .12));                // the colour bar always shows
+      if (abs(k - pick) < .5) t = mix(t, texture(C, vec2(u, 1. - uv.y)), smoothstep(.5, .9, fly)); // name and description, printed at screen size
       vec3 frost = vec3(.965, .976, .976) * (.95 + .05 * dot(n, normalize(vec3(-.3, .5, .8)))) + max(env - .95, 0.) * .05;
-      c = mix(c, (frost * (1. - t.a) + t.rgb) * .96, on); a = mix(a, .96, on);
+      float op = mix(.96, 1., fly);                // out of the rack nothing shows through
+      c = mix(c, (frost * (1. - t.a) + t.rgb) * op, on); a = mix(a, op, on);
     }
     o = vec4(c, a) * st.x;
   }`;
@@ -159,7 +170,7 @@
     if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
     gl.useProgram(prog);
     var U = {};
-    ['P', 'K', 'cam', 'lens', 'size', 'row', 'mode', 'base'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
+    ['P', 'K', 'O', 'cam', 'lens', 'size', 'row', 'front', 'mode', 'base', 'pick', 'C'].forEach(function (n) { U[n] = gl.getUniformLocation(prog, n); });
 
     /* Box with bevelled edges: 44 triangles, corners at ±1. h: half sizes, b: bevel. */
     function box(h, b) {
@@ -234,6 +245,52 @@
       kick();
     }
 
+    /* ---- the plate that is out: its name and what the test looks for, printed 1:1 for its size on screen ---- */
+    var board = document.createElement('canvas'), pen = board.getContext('2d'), face = gl.createTexture(), printed = '';
+    gl.uniform1i(U.C, 1);
+    function lines(words, font, room) {
+      pen.font = font;
+      return words.reduce(function (a, w) {
+        var l = a.length - 1;
+        if (l >= 0 && pen.measureText(a[l] + ' ' + w).width <= room) a[l] += ' ' + w; else a.push(w);
+        return a;
+      }, []);
+    }
+    function card(li, pw, ph) {
+      var r = Math.min(devicePixelRatio || 1, 2, 2048 / pw), pad = Math.max(12, pw * .05), room = pw - 2 * pad, band = ph * .3;
+      var sans = getComputedStyle(root).fontFamily, ns = Math.max(15, pw / 22), ds = Math.max(13.5, pw / 36);
+      var name = text(li.querySelector('b')), note = li.querySelector('.gf-if');
+      var body = (note ? text(note) + '. ' : '') + text(li.querySelector('.gf-what')), n, d;
+      for (;;) {                                   // the largest type that fits
+        n = lines(name.split(' '), '400 ' + ns + 'px Newsreader, Georgia, serif', room);
+        d = lines(body.split(' '), '400 ' + ds + 'px ' + sans, room);
+        if ((n.length * ns * 1.15 < band * .86 && d.length * ds * 1.4 < ph - band - pad * 1.3) || ds < 11) break;
+        ns *= .94; ds *= .94;
+      }
+      var m = pw * .08, top = band + pad * .6;     // then the largest description, up to .7 of the name, that fits with 8% margins, centred under the rule
+      for (var z = Math.max(ns * .7, ds); ; z = Math.max(ds, z * .96)) {
+        var t = lines(body.split(' '), '400 ' + z + 'px ' + sans, pw - 2 * m);
+        if (t.length * z * 1.4 <= ph - band - 2 * m) { ds = z; d = t; pad = m; top = band + (ph - band - t.length * z * 1.4) / 2 + z * .2; break; }
+        if (z === ds) break;
+      }
+      board.width = Math.round(pw * r); board.height = Math.round(ph * r);
+      pen.setTransform(r, 0, 0, r, 0, 0);
+      pen.fillStyle = { a: '#0E2A47', b: '#1F5FAE', c: '#C8202F' }[li.getAttribute('data-group')];
+      pen.fillRect(0, band - band * .076, pw, band * .076);
+      pen.fillStyle = '#0E2A47'; pen.textAlign = 'center'; pen.textBaseline = 'middle';
+      pen.font = '400 ' + ns + 'px Newsreader, Georgia, serif';
+      n.forEach(function (l, i) { pen.fillText(l, pw / 2, band * .46 + (i - (n.length - 1) / 2) * ns * 1.15); });
+      pen.textAlign = 'left'; pen.textBaseline = 'top';
+      pen.font = '400 ' + ds + 'px ' + sans;
+      d.forEach(function (l, i) { pen.fillText(l, pad, top + i * ds * 1.4); });
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, face);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, board);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      ['S', 'T'].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_WRAP_' + k], gl.CLAMP_TO_EDGE); });
+      gl.activeTexture(gl.TEXTURE0);
+    }
+
     /* ---- camera ---- */
     var view, W, H, ratio, sharp = 2, sin, cos, s, c;
     function pixels(most) {
@@ -251,18 +308,23 @@
       kick();
     }
     function look(a) { sin = Math.sin(a); cos = Math.cos(a); s = Math.sin(tilt.x); c = Math.cos(tilt.x); }
-    function flat(x, y, z) {                       // the same sums as the vertex shader, before scaling
-      var q = z * cos - x * sin, d = DIST - (y - 1) * s - q * c;
-      return [(x * cos + z * sin) / d, ((y - 1) * c - q * s) / d];
+    function turned(x, y, z) { return [x * cos + z * sin, y, z * cos - x * sin]; }
+    function depth(v) { return DIST - (v[1] - 1) * s - v[2] * c; }
+    function flat(v) { var d = depth(v); return [v[0] / d, ((v[1] - 1) * c - v[2] * s) / d]; } // the same sums as the vertex shader, before scaling
+    function project(v) { var p = flat(v); return [W / 2 + p[0] * zoom.x * W, (shift.x - p[1] * zoom.x * W / H) * H]; }
+    /* A point of a plate (x, y from its centre), in the room: in its slot, out in front of the camera, or on its way. */
+    function pose(p, x, y) {
+      var t = p.out.x, a = Math.atan2(sin, cos) * (1 - t), f = -tilt.x * t, h = 1 + p.y.x - SINK, o = z(p);
+      var l = y * Math.sin(f); y *= Math.cos(f);
+      return [x * Math.cos(a) + l * Math.sin(a) + o * sin * (1 - t) + front[0] * t, y + h * (1 - t) + front[1] * t, l * Math.cos(a) - x * Math.sin(a) + o * cos * (1 - t) + front[2] * t];
     }
-    function project(x, y, z) { var p = flat(x, y, z); return [W / 2 + p[0] * zoom.x * W, (shift.x - p[1] * zoom.x * W / H) * H]; }
-    /* The scale and height that show the whole package, with a plate up, through the whole sway. */
+    /* The scale and height that show the whole package through the whole sway. */
     function frameAll() {
       var x = 0, lo = 9, hi = -9, half = long();
       [-SWAY, SWAY].forEach(function (a) {
         look(turn.x + a);
-        [-1, 1].forEach(function (i) { [[-.7, half], [-.7, -half], [1.9, half], [1.9, -half], [2 + UP, first() - sel * gap.x]].forEach(function (q) {
-          var p = flat(i * 1.95, q[0], q[1]);
+        [-1, 1].forEach(function (i) { [[-.7, half], [-.7, -half], [1.9, half], [1.9, -half]].forEach(function (q) {
+          var p = flat(turned(i * 1.95, q[0], q[1]));
           x = Math.max(x, Math.abs(p[0])); lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]);
         }); });
       });
@@ -272,10 +334,10 @@
 
     /* ---- movement: springs, a slow sway, and frames only while something moves ---- */
     var raf = 0, last = 0, frames = -3, late = 0, stuck = 0, running = false, rest, wake, swaying = true, tired = false, order = [], mouse = null;
-    var P = new Float32Array(items.length * 4), K = new Float32Array(items.length);
+    var P = new Float32Array(items.length * 4), K = new Float32Array(items.length), O = new Float32Array(items.length), front = [0, 0, 0];
     function spring() { return { x: 0, v: 0 }; }
     var turn = spring(), goal = 0, tilt = spring(), gap = spring(), count = spring(), zoom = spring(), shift = spring(), sway = spring(), phase = 0;
-    var plates = items.map(function (li, i) { return { i: i, slot: spring(), y: spring(), a: spring(), name: spring(), wait: 0, on: false }; });
+    var plates = items.map(function (li, i) { return { i: i, slot: spring(), y: spring(), a: spring(), name: spring(), out: spring(), wait: 0, on: false }; });
     count.x = list.length;
 
     function first() { return (count.x - 1) / 2 * gap.x; }
@@ -311,17 +373,23 @@
       var want = frameAll();
       to(zoom, want[0], 5); to(shift, want[1], 5);
       look(turn.x + sway.x * Math.sin(phase));
+      // The plate that is out floats square to the camera, in the middle of the canvas, as large as the canvas allows.
+      var pw = Math.min(W * .9, 240 + W * .25, H * .78 * 1.75), d = zoom.x * W * 3.5 / pw, m = DIST - d, up = (shift.x - .5) * H * 3.5 / pw;
+      front = [0, 1 + m * s + up * c, m * c - up * s];
+      var key = [sel, pw, H, doc.className, fonts].join();
+      if (sel !== -1 && key !== printed) { card(list[sel], pw, pw / 1.75); printed = key; }
       var under = mouse ? hit(mouse[0], mouse[1]) : -1;
       canvas.style.cursor = held ? 'grabbing' : under === -1 ? '' : 'pointer';
       // How much of a name the plate in front leaves free.
       var free = gap.x * s / Math.max(Math.abs(cos), .2) / (view.px * .85 * .6 / CH * c), peek = Math.max(0, Math.min(1, (free - .8) / .2));
-      var front = list[cos > 0 ? 0 : list.length - 1];
+      var lead = list[cos > 0 ? 0 : list.length - 1];
       plates.forEach(function (p) {
-        var at = list.indexOf(items[p.i]), up = at === sel;
+        var at = list.indexOf(items[p.i]), out = p.on && at === sel;
         if (p.on && now < p.wait) { busy = true; return; }
         if (p.on) to(p.slot, at, 8);
-        to(p.y, !p.on ? HIGH : up ? UP : at === under ? .16 : 0, p.on ? 13 : 9); to(p.a, p.on ? 1 : 0, 14);
-        to(p.name, up || items[p.i] === front ? 1 : peek, 12);
+        to(p.out, out ? 1 : 0, 9);
+        to(p.y, !p.on ? HIGH : out || p.out.x > .2 ? UP : 0, p.on ? 13 : 9); to(p.a, p.on ? 1 : 0, 14); // up out of the slot first, and back down last
+        to(p.name, out || p.out.x > .01 || items[p.i] === lead ? 1 : peek, 12);
       });
       draw();
       running = busy = busy || (swaying && shown);
@@ -342,11 +410,13 @@
     function draw() {
       var base = [1.95, .17, long()];
       order = plates.filter(function (p) { return p.a.x > .004; });
-      order.sort(function (a, b) { return (z(a) - z(b)) * cos; }); // far to near
-      order.forEach(function (p, i) { P.set([z(p), p.y.x - SINK, p.a.x, p.name.x], i * 4); K[i] = p.i; });
+      order.forEach(function (p) { p.d = depth(pose(p, 0, 0)); });
+      order.sort(function (a, b) { return b.d - a.d; }); // far to near
+      order.forEach(function (p, i) { P.set([z(p), p.y.x - SINK, p.a.x, p.name.x], i * 4); K[i] = p.i; O[i] = p.out.x; });
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.DEPTH_TEST);
-      gl.uniform4fv(U.P, P); gl.uniform1fv(U.K, K);
+      gl.uniform4fv(U.P, P); gl.uniform1fv(U.K, K); gl.uniform1fv(U.O, O); gl.uniform3fv(U.front, front);
+      gl.uniform1f(U.pick, sel === -1 ? -9 : items.indexOf(list[sel]));
       gl.uniform4f(U.cam, s, c, DIST, sin);
       gl.uniform4f(U.lens, 2 * zoom.x, 2 * zoom.x * W / H, 1 - 2 * shift.x, cos);
       gl.uniform3f(U.row, gap.x, first(), count.x); gl.uniform3fv(U.base, base);
@@ -362,8 +432,8 @@
     /* Which plate is drawn at this point? Near to far. */
     function hit(x, y) {
       for (var i = order.length - 1; i >= 0; i--) {
-        var p = order[i], at = list.indexOf(items[p.i]), side = 0, low = p.y.x - SINK;
-        if (at !== -1 && [[-1, 0], [1, 0], [1, 2], [-1, 2]].map(function (q) { return project(q[0] * PLATE[0], low + q[1], z(p)); }).every(function (a, k, q) {
+        var p = order[i], at = list.indexOf(items[p.i]), side = 0;
+        if (at !== -1 && [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (q) { return project(pose(p, q[0] * PLATE[0], q[1])); }).every(function (a, k, q) {
           var b = q[(k + 1) % 4], t = (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]);
           if (side && t * side < 0) return false;
           side = t || side;
@@ -438,9 +508,10 @@
     var h = held, p = spot(e), i;
     held = null;
     if (!scene) return;
-    i = e.type === 'pointerup' && h.far < 8 ? scene.hit(p[0], p[1]) : -1;
     scene.let(h.far >= 8 && e.timeStamp - h.time < 60 ? h.v : 0);
-    if (i !== -1) pick(i);
+    if (e.type !== 'pointerup' || h.far >= 8) return;
+    i = scene.hit(p[0], p[1]);                     // the plate that is out goes back; another one swaps with it; empty space puts it back
+    pick(i === sel ? -1 : i);
   }
   canvas.addEventListener('pointerup', release);
   canvas.addEventListener('pointercancel', release);

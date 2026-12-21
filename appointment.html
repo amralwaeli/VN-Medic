@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <script>(function(d,l){try{l=/[?&]lang=(ms|en)\b/.exec(location.search);l=l&&l[1];if(l)localStorage.setItem('vnLang',l);else l=localStorage.getItem('vnLang')}catch(e){}if(l==='en'){d.classList.remove('lang-ms');d.lang='en'}})(document.documentElement)</script>
 <script src="assets/js/status.js" defer></script>
+<script src="assets/js/booking-config.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/forms.js" defer></script>
 </head>
@@ -25,8 +26,9 @@
 <header id="site-header"></header>
 
 <main id="main" tabindex="-1">
-  <div class="page-head">
+  <div class="page-head tinted">
     <div class="wrap">
+      <p class="eyebrow"><span lang="en">Klinik VN Medic</span><span lang="ms">Klinik VN Medic</span></p>
       <h1><span lang="en">Book an appointment</span><span lang="ms">Buat janji temu</span></h1>
       <p class="intro"><span lang="en">Schedule your visit with us.</span><span lang="ms">Pilih masa untuk berjumpa doktor kami.</span></p>
       <div class="form-lines">
@@ -40,13 +42,14 @@
     </div>
   </div>
 
-  <section class="sec" aria-label="Permohonan janji temu" data-en-aria-label="Appointment request" data-ms-aria-label="Permohonan janji temu">
+  <section class="sec form-sec" aria-label="Permohonan janji temu" data-en-aria-label="Appointment request" data-ms-aria-label="Permohonan janji temu">
     <div class="wrap grid">
       <div class="form-main">
         <div class="form-success" id="appt-success" tabindex="-1" hidden>
           <h2><span lang="en">Almost done</span><span lang="ms">Hampir selesai</span></h2>
           <p><span lang="en">WhatsApp has opened with your appointment request. Please press <strong>Send</strong> in WhatsApp. Our clinic team will contact you to confirm your booking.</span>
             <span lang="ms">WhatsApp telah dibuka dengan permohonan janji temu anda. Sila tekan <strong>Hantar</strong> di WhatsApp. Kakitangan klinik akan menghubungi anda untuk mengesahkan janji temu.</span></p>
+          <p id="appt-ref" hidden><span lang="en">Booking reference:</span><span lang="ms">Rujukan tempahan:</span> <strong class="num"></strong></p>
           <div class="actions"><a class="link" id="appt-wa-link" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span lang="en">WhatsApp didn’t open? Open it here</span><span lang="ms">WhatsApp tidak dibuka? Buka di sini</span></a></div>
         </div>
 
@@ -129,7 +132,7 @@
             <div class="field" data-head="0">
               <label for="appt-date"><span lang="en">Preferred appointment date</span><span lang="ms">Tarikh janji temu yang anda mahu</span><span class="req" aria-hidden="true">*</span></label>
               <p class="hint" id="appt-date-hint"><span lang="en">Open every day, including public holidays. Closed only on Deepavali (2 days).</span><span lang="ms">Buka setiap hari termasuk cuti umum. Tutup pada Hari Deepavali sahaja (2 hari).</span></p>
-              <input type="date" id="appt-date" name="date" max="9999-12-31" required aria-describedby="appt-date-hint">
+              <input type="date" id="appt-date" name="date" required aria-describedby="appt-date-hint">
               <p class="field-error" id="appt-date-error"></p>
             </div>
 
@@ -175,7 +178,7 @@
             <p class="hint" id="appt-privacy"><span lang="en">We collect these details to arrange your visit. Without the fields marked * we cannot arrange it. You can call 07-470 2230 instead. Read our <a href="privacy.html" target="_blank">Privacy notice</a>.</span><span lang="ms">Kami mengumpul butiran ini untuk menguruskan lawatan anda. Tanpa ruangan bertanda *, kami tidak dapat menguruskannya. Anda juga boleh menelefon 07-470 2230. Baca <a href="privacy.html" target="_blank">Notis privasi</a> kami.</span></p>
             <fieldset class="field">
               <legend><span lang="en">Consent</span><span lang="ms">Persetujuan</span><span class="req" aria-hidden="true">*</span><span class="sr-only"><span lang="en"> (required)</span><span lang="ms"> (wajib)</span></span></legend>
-              <div class="choices"><label class="choice"><input type="checkbox" name="consent" value="yes" required aria-describedby="appt-privacy"><span class="choice-label"><span lang="en">I agree that Klinik VN Medic may use these details, including health information, to arrange this appointment, and that they are sent through WhatsApp, which may process them outside Malaysia. If the patient is under 18, I am the parent or guardian.</span><span lang="ms">Saya bersetuju Klinik VN Medic menggunakan butiran ini, termasuk maklumat kesihatan, untuk menguruskan janji temu ini, dan butiran ini dihantar melalui WhatsApp yang mungkin memprosesnya di luar Malaysia. Jika pesakit berumur bawah 18 tahun, saya ialah ibu bapa atau penjaganya.</span></span></label></div>
+              <div class="choices"><label class="choice"><input type="checkbox" name="consent" value="yes" required aria-describedby="appt-privacy"><span class="choice-label"><span lang="en" data-booking="off">I agree that Klinik VN Medic may use these details, including health information, to arrange this appointment, and that they are sent through WhatsApp, which may process them outside Malaysia. If the patient is under 18, I am the parent or guardian.</span><span lang="ms" data-booking="off">Saya bersetuju Klinik VN Medic menggunakan butiran ini, termasuk maklumat kesihatan, untuk menguruskan janji temu ini, dan butiran ini dihantar melalui WhatsApp yang mungkin memprosesnya di luar Malaysia. Jika pesakit berumur bawah 18 tahun, saya ialah ibu bapa atau penjaganya.</span><span lang="en" data-booking="on">I agree that Klinik VN Medic may use these details, including health information, to arrange this appointment, and that they are sent through WhatsApp, which may process them outside Malaysia. My name, phone number, date, time and doctor are also kept on Supabase servers in Singapore until 30 days after the appointment. If the patient is under 18, I am the parent or guardian.</span><span lang="ms" data-booking="on">Saya bersetuju Klinik VN Medic menggunakan butiran ini, termasuk maklumat kesihatan, untuk menguruskan janji temu ini, dan butiran ini dihantar melalui WhatsApp yang mungkin memprosesnya di luar Malaysia. Nama, nombor telefon, tarikh, masa dan doktor saya juga disimpan di pelayan Supabase di Singapura sehingga 30 hari selepas janji temu. Jika pesakit berumur bawah 18 tahun, saya ialah ibu bapa atau penjaganya.</span></span></label></div>
               <p class="field-error" id="appt-consent-error"></p>
             </fieldset>
           </div>
@@ -193,11 +196,14 @@
           <div class="form-actions">
             <button type="submit" class="btn btn-lg"><span data-icon="whatsapp"></span><span lang="en">Send request via WhatsApp</span><span lang="ms">Hantar permohonan melalui WhatsApp</span></button>
           </div>
-          <p class="form-foot"><span lang="en">Pressing the button passes your details to WhatsApp, ready to send. This website keeps no copy.</span><span lang="ms">Apabila butang ditekan, butiran anda diserahkan kepada WhatsApp, sedia untuk dihantar. Laman web ini tidak menyimpan salinan.</span></p>
+          <p class="field-error" id="appt-book-error" role="alert"></p>
+          <p class="form-foot" data-booking="off"><span lang="en">Pressing the button passes your details to WhatsApp, ready to send. This website keeps no copy.</span><span lang="ms">Apabila butang ditekan, butiran anda diserahkan kepada WhatsApp, sedia untuk dihantar. Laman web ini tidak menyimpan salinan.</span></p>
+          <p class="form-foot" data-booking="on"><span lang="en">Pressing the button saves your name, phone number, date, time and doctor to hold the time, then passes your details to WhatsApp, ready to send.</span><span lang="ms">Apabila butang ditekan, nama, nombor telefon, tarikh, masa dan doktor anda disimpan untuk mengkhaskan masa itu, kemudian butiran anda diserahkan kepada WhatsApp, sedia untuk dihantar.</span></p>
         </form>
 
       </div>
       <div class="form-aside sticky">
+        <div class="card aside-card">
         <div class="prose">
           <p lang="en">We are committed to providing accessible and quality healthcare for you and your family. Complete the appointment request form, and our clinic team will contact you to confirm your booking.</p>
           <p lang="ms">Kami komited untuk menyediakan penjagaan kesihatan yang mudah diakses dan berkualiti untuk anda dan keluarga. Isi borang ini, dan kakitangan klinik akan menghubungi anda untuk mengesahkan janji temu.</p>
@@ -207,6 +213,7 @@
           <span lang="en">Mon–Sun, 9.00&nbsp;am&nbsp;–&nbsp;9.45&nbsp;pm.</span><span lang="ms">Isnin–Ahad, 9.00&nbsp;pagi&nbsp;–&nbsp;9.45&nbsp;malam.</span></p>
         <p class="note"><strong><span lang="en">To change or cancel,</span><span lang="ms">Untuk menukar atau membatalkan,</span></strong>
           <span lang="en">WhatsApp or call with your name and appointment date.</span><span lang="ms">WhatsApp atau telefon dengan nama dan tarikh janji temu anda.</span></p>
+        </div>
       </div>
     </div>
   </section>

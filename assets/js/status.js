@@ -57,6 +57,22 @@ function slotPassed(date, slot, now) {
   return date === now.slice(0, 10) && slot <= now.slice(11);
 }
 
+/* Appointment start times: every 30 minutes from 9:00 AM to 9:30 PM, skipping the 2-3 PM break.
+   supabase/setup.sql checks the same rule. */
+var SLOTS = (function (list) {
+  for (var t = 9 * 60; t <= 21 * 60 + 30; t += 30) {
+    if (t < 14 * 60 || t >= 15 * 60) list.push((t < 600 ? '0' : '') + Math.floor(t / 60) + ':' + (t % 60 ? '30' : '00'));
+  }
+  return list;
+})([]);
+
+/* '13:30' -> ['1:30 PM', '1.30 tengah hari'] */
+function slotLabel(slot) {
+  var h = Number(slot.slice(0, 2)), mm = slot.slice(3), h12 = h % 12 || 12;
+  return [h12 + ':' + mm + (h < 12 ? ' AM' : ' PM'),
+    h12 + '.' + mm + (h < 12 ? ' pagi' : h < 14 ? ' tengah hari' : h < 19 ? ' petang' : ' malam')];
+}
+
 if (typeof module !== 'undefined') {
-  module.exports = { CLOSED_DATES: CLOSED_DATES, malaysiaNow: malaysiaNow, clinicStatus: clinicStatus, clinicNow: clinicNow, slotPassed: slotPassed };
+  module.exports = { CLOSED_DATES: CLOSED_DATES, malaysiaNow: malaysiaNow, clinicStatus: clinicStatus, clinicNow: clinicNow, slotPassed: slotPassed, SLOTS: SLOTS, slotLabel: slotLabel };
 }

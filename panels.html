@@ -27,6 +27,7 @@
   <section class="page-head lead" aria-labelledby="directory-title">
     <div class="wrap grid">
       <div>
+        <p class="eyebrow"><span lang="en">Panel &amp; insurance directory</span><span lang="ms">Direktori panel &amp; insurans</span></p>
         <h1><span lang="en">Our panels</span><span lang="ms">Panel kami</span></h1>
         <p class="intro"><span lang="en">We accept the following corporate panels and Third-Party Administrators (TPAs).</span><span lang="ms">Kami menerima panel korporat dan Pentadbir Pihak Ketiga (TPA) berikut.</span></p>
       </div>
@@ -34,6 +35,7 @@
       <div class="search mt-m">
         <label for="panel-search" class="label"><span lang="en">Search panels</span><span lang="ms">Cari panel</span></label>
         <div class="search-row">
+          <span data-icon="search"></span>
           <input type="search" id="panel-search" autocomplete="off" placeholder="cth. PM Care" data-en-placeholder="e.g. PM Care" data-ms-placeholder="cth. PM Care" aria-describedby="panel-count">
           <p id="panel-count" class="label" aria-live="polite"></p>
         </div>
@@ -41,21 +43,21 @@
 
       <div class="panel-group panel-my gap" data-panel-group>
         <h3 class="list-h"><span lang="en">Malaysia panels</span><span lang="ms">Panel Malaysia</span></h3>
-        <ul class="ruled" role="list">
-          <li data-panel="emas eximius malaysia"><span class="pl-name">Emas Care Plus</span><span class="pl-note">Eximius Medical Administration Solutions</span></li>
-          <li data-panel="healthconnect mediexpress malaysia"><span class="pl-name">Health Connect – MediExpress</span><span class="pl-note"><span lang="en">Third-Party Administrator (TPA)</span><span lang="ms">Pentadbir Pihak Ketiga (TPA)</span></span></li>
-          <li data-panel="mednefits malaysia"><span class="pl-name">Mednefits</span></li>
-          <li data-panel="redalert malaysia"><span class="pl-name">Red Alert</span></li>
-          <li data-panel="healthmetrics malaysia"><span class="pl-name">Healthmetrics</span></li>
-          <li data-panel="pmcare malaysia"><span class="pl-name">PM Care</span><span class="pl-note"><span lang="en">Third-Party Administrator (TPA)</span><span lang="ms">Pentadbir Pihak Ketiga (TPA)</span></span></li>
+        <ul class="panel-grid" role="list">
+          <li class="card panel-card" data-panel="emas eximius malaysia"><span class="ico ico-sm"><span data-icon="shield"></span></span><span><span class="pl-name">Emas Care Plus</span><span class="pl-note">Eximius Medical Administration Solutions</span></span></li>
+          <li class="card panel-card" data-panel="healthconnect mediexpress malaysia"><span class="ico ico-sm"><span data-icon="shield"></span></span><span><span class="pl-name">Health Connect – MediExpress</span><span class="pl-note"><span lang="en">Third-Party Administrator (TPA)</span><span lang="ms">Pentadbir Pihak Ketiga (TPA)</span></span></span></li>
+          <li class="card panel-card" data-panel="mednefits malaysia"><span class="ico ico-sm"><span data-icon="shield"></span></span><span><span class="pl-name">Mednefits</span></span></li>
+          <li class="card panel-card" data-panel="redalert malaysia"><span class="ico ico-sm"><span data-icon="shield"></span></span><span><span class="pl-name">Red Alert</span></span></li>
+          <li class="card panel-card" data-panel="healthmetrics malaysia"><span class="ico ico-sm"><span data-icon="shield"></span></span><span><span class="pl-name">Healthmetrics</span></span></li>
+          <li class="card panel-card" data-panel="pmcare malaysia"><span class="ico ico-sm"><span data-icon="shield"></span></span><span><span class="pl-name">PM Care</span><span class="pl-note"><span lang="en">Third-Party Administrator (TPA)</span><span lang="ms">Pentadbir Pihak Ketiga (TPA)</span></span></span></li>
         </ul>
       </div>
 
       <div class="panel-group panel-sg gap" data-panel-group>
         <h3 class="list-h"><span lang="en">Singapore panels</span><span lang="ms">Panel Singapura</span></h3>
-        <ul class="ruled" role="list">
-          <li data-panel="ixchange singapore singapura"><span class="pl-name">iXchange</span></li>
-          <li data-panel="raffles rmg singapore singapura"><span class="pl-name">Raffles Medical Group</span></li>
+        <ul class="panel-grid" role="list">
+          <li class="card panel-card" data-panel="ixchange singapore singapura"><span class="ico ico-sm"><span data-icon="shield"></span></span><span><span class="pl-name">iXchange</span></span></li>
+          <li class="card panel-card" data-panel="raffles rmg singapore singapura"><span class="ico ico-sm"><span data-icon="shield"></span></span><span><span class="pl-name">Raffles Medical Group</span></span></li>
         </ul>
       </div>
 
@@ -63,7 +65,7 @@
         <div id="panel-empty" class="gap" hidden>
           <p class="t-64"><span lang="en">No matching panel found.</span><span lang="ms">Tiada panel yang sepadan.</span></p>
           <p class="mt-m"><span lang="en">Your panel may still be accepted. Please WhatsApp us to check before your visit.</span><span lang="ms">Panel anda mungkin masih diterima. Sila WhatsApp kami untuk menyemak sebelum datang.</span></p>
-          <a class="link" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span lang="en">Ask on WhatsApp</span><span lang="ms">Tanya di WhatsApp</span></a>
+          <p class="mt-m"><a class="btn btn-wa" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span lang="en">Ask on WhatsApp</span><span lang="ms">Tanya di WhatsApp</span></a></p>
         </div>
       </div>
     </div>
@@ -79,21 +81,25 @@
         <figcaption><span lang="en">Registration counter</span><span lang="ms">Kaunter pendaftaran</span></figcaption>
       </figure>
       <div class="right end">
+        <p class="eyebrow"><span lang="en">Our panels</span><span lang="ms">Panel kami</span></p>
         <h2 id="bring-title" class="t-64"><span lang="en">Panel patients</span><span lang="ms">Pesakit panel</span></h2>
         <p class="t-32 mt-m"><span lang="en">Please bring your panel card and IC when you visit. Not sure if your panel is accepted? WhatsApp us before your visit.</span><span lang="ms">Sila bawa kad panel dan kad pengenalan (IC) anda semasa berkunjung. Tidak pasti sama ada panel anda diterima? WhatsApp kami sebelum datang.</span></p>
-        <a class="link mt-m" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span lang="en">Check on WhatsApp</span><span lang="ms">Semak di WhatsApp</span></a>
+        <p class="mt-m"><a class="btn btn-lg btn-wa" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span lang="en">Check on WhatsApp</span><span lang="ms">Semak di WhatsApp</span></a></p>
       </div>
     </div>
   </section>
 
   <section class="band" aria-labelledby="partner-title">
     <div class="wrap grid">
-      <h2 id="partner-title" class="t-64 most"><span lang="en">Are you an employer, insurer or TPA?</span><span lang="ms">Anda majikan, syarikat insurans atau TPA?</span></h2>
+      <div class="most">
+      <p class="eyebrow"><span lang="en">For companies</span><span lang="ms">Untuk syarikat</span></p>
+      <h2 id="partner-title" class="t-64"><span lang="en">Are you an employer, insurer or TPA?</span><span lang="ms">Anda majikan, syarikat insurans atau TPA?</span></h2>
+      </div>
       <div class="left gap">
         <p class="t-24"><span lang="en">Register your company as a corporate panel or arrange employee health screening and pre-employment medical examinations with us.</span><span lang="ms">Daftarkan syarikat anda sebagai panel korporat atau aturkan saringan kesihatan pekerja dan pemeriksaan perubatan prapekerjaan bersama kami.</span></p>
-        <p class="mt-m"><a class="btn btn-lg" href="partner.html"><span lang="en">Partner with us</span><span lang="ms">Jalin kerjasama dengan kami</span></a></p>
+        <p class="mt-m"><a class="btn btn-lg" href="partner.html"><span data-icon="building"></span><span lang="en">Partner with us</span><span lang="ms">Jalin kerjasama dengan kami</span></a></p>
       </div>
-      <ul class="ruled right gap t-32" role="list">
+      <ul class="checks card right gap" role="list">
         <li><span lang="en">Corporate panel registration</span><span lang="ms">Pendaftaran panel korporat</span></li>
         <li><span lang="en">Employee health screening</span><span lang="ms">Saringan kesihatan pekerja</span></li>
         <li><span lang="en">Pre-employment and foreign worker medical check-ups</span><span lang="ms">Pemeriksaan perubatan prapekerjaan dan pekerja asing</span></li>
