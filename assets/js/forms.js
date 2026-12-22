@@ -1,5 +1,6 @@
-/* Klinik VN Medic - appointment and partner forms. Messages go out via WhatsApp or email.
-   When assets/js/booking-config.js is filled in, the appointment form also books the slot on Supabase first. */
+/* Klinik VN Medic - appointment and partner forms.
+   The appointment form books the time on Supabase (book_slot in supabase/setup.sql), which also emails the clinic a short notice.
+   The partner form goes out via the visitor's own email app or WhatsApp. */
 (function () {
   'use strict';
 
@@ -36,14 +37,19 @@
     taken: ['Sorry, that time has just been booked. Please choose another time.', 'Maaf, masa itu baru sahaja ditempah. Sila pilih masa lain.'],
     past: ['That time has passed. Please choose a later time.', 'Masa itu sudah berlalu. Sila pilih masa yang lebih lewat.'],
     name: ['Please enter the full name (2 to 80 characters).', 'Sila masukkan nama penuh (2 hingga 80 aksara).'],
-    tooMany: ['This phone number already has 2 upcoming bookings. To change one, call or WhatsApp 07-470 2230.', 'Nombor telefon ini sudah ada 2 janji temu akan datang. Untuk menukarnya, telefon atau WhatsApp 07-470 2230.'],
-    offline: ['We could not reach the booking system, so nothing was booked. Please call or WhatsApp 07-470 2230 to book.', 'Sistem tempahan tidak dapat dihubungi, jadi tiada tempahan dibuat. Sila telefon atau WhatsApp 07-470 2230 untuk membuat janji temu.']
+    detail: ['Please write a few words (up to 200 characters).', 'Sila tulis beberapa perkataan (sehingga 200 aksara).'],
+    busy: ['Online booking is busy right now, so nothing was booked. Please call 07-470 2230 to book.', 'Tempahan dalam talian sedang sibuk, jadi tiada tempahan dibuat. Sila telefon 07-470 2230 untuk membuat janji temu.'],
+    tooMany: ['This phone number already has 2 upcoming bookings. To change one, call 07-470 2230.', 'Nombor telefon ini sudah ada 2 janji temu akan datang. Untuk menukarnya, telefon 07-470 2230.'],
+    offline: ['We could not reach the booking system, so nothing was booked. Please call 07-470 2230 to book.', 'Sistem tempahan tidak dapat dihubungi, jadi tiada tempahan dibuat. Sila telefon 07-470 2230 untuk membuat janji temu.']
   };
-  // Which field shows each book_slot error. Anything else gets MSG.offline under the Send button.
+  // Which field shows each book_slot error (null: under the Book button). Anything else gets MSG.offline there.
   var BOOK_ERR = {
     taken: ['#appt-time', MSG.taken], past: ['#appt-time', MSG.past], bad_time: ['#appt-time', MSG.choose],
     closed: ['#appt-date', MSG.closed], bad_date: ['#appt-date', MSG.late],
-    bad_name: ['#appt-name', MSG.name], bad_phone: ['#appt-phone', MSG.tel], too_many: ['#appt-phone', MSG.tooMany]
+    bad_name: ['#appt-name', MSG.name], bad_phone: ['#appt-phone', MSG.tel], too_many: ['#appt-phone', MSG.tooMany],
+    no_consent: ['input[name="consent"]', MSG.consent], busy: [null, MSG.busy],
+    bad_status: ['input[name="patient-status"]', MSG.choose], bad_type: ['#appt-type', MSG.choose],
+    bad_scan: ['input[name="scan"]', MSG.choose], bad_detail: ['#appt-other', MSG.detail], bad_payment: ['#appt-pay', MSG.choose]
   };
 
   function controlsOf(field) {
@@ -120,10 +126,9 @@
     return (s || el).textContent.replace(/\s+/g, ' ').trim();
   }
 
-  /* Every filled-in field in the current language: "Label: value" lines, plus the fields marked
-     data-head (date, time, name) joined in that order, so the clinic can scan its chat list. */
+  /* Every filled-in field in the current language, as "Label: value" lines. */
   function summary(form) {
-    var head = [], lines = [];
+    var lines = [];
     form.querySelectorAll('.field').forEach(function (f) {
       if (f.hidden) return;
       var ctrls = controlsOf(f);
@@ -140,15 +145,14 @@
         }
       });
       if (!values.length) return;
-      if (f.hasAttribute('data-head')) head[f.getAttribute('data-head')] = values[0];
-      else lines.push(textOf(f.querySelector('legend, label')) + ': ' + values.join(', '));
+      lines.push(textOf(f.querySelector('legend, label')) + ': ' + values.join(', '));
     });
-    return { head: head.filter(Boolean).join(', '), lines: lines };
+    return { lines: lines };
   }
 
-  function formatDate(iso) {
+  function formatDate(iso, lang) {
     var d = new Date(iso + 'T00:00:00Z');
-    return new Intl.DateTimeFormat(V.lang() === 'ms' ? 'ms-MY' : 'en-GB', {
+    return new Intl.DateTimeFormat((lang || V.lang()) === 'ms' ? 'ms-MY' : 'en-GB', {
       weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
     }).format(d);
   }
@@ -169,7 +173,16 @@
 
     // 30-minute slots from 9:00 AM to 9:30 PM, skipping the 2-3 PM break (SLOTS in status.js).
     var timeSel = appt.querySelector('#appt-time');
+    // A disabled line where the 2-3 PM break is: it shows the rest time and can never be chosen or sent.
+    var REST = ['2:00 – 3:00 PM: Rest time, no bookings', '2.00 – 3.00 petang: Waktu rehat, tiada tempahan'];
     SLOTS.forEach(function (slot) {
+      if (slot === '15:00') {
+        var rest = new Option(V.lang() === 'ms' ? REST[1] : REST[0], '');
+        rest.disabled = true;
+        rest.setAttribute('data-en', REST[0]);
+        rest.setAttribute('data-ms', REST[1]);
+        timeSel.add(rest);
+      }
       var label = slotLabel(slot);
       var opt = new Option(V.lang() === 'ms' ? label[1] : label[0], slot);
       opt.setAttribute('data-en', label[0]);
@@ -260,43 +273,26 @@
     });
     syncDoctor();
 
-    // The slot this form has booked: { key, ref }. Same details again = same booking, so a second press does not book twice.
-    var held = null;
-    var bookingKey = function () {
-      return ['#appt-date', '#appt-time', '#appt-name', '#appt-phone'].map(function (s) { return appt.querySelector(s).value.trim(); })
-        .concat(doctorOf()).join('|');
-    };
-
-    var message = function () {
-      var s = summary(appt);
-      var intro = V.lang() === 'ms'
-        ? 'Hai Klinik VN Medic, saya ingin memohon janji temu.'
-        : 'Hello Klinik VN Medic, I would like to request an appointment.';
-      var ref = held && held.key === bookingKey() ? ['', (V.lang() === 'ms' ? 'Rujukan tempahan: ' : 'Booking reference: ') + held.ref] : [];
-      return [s.head, intro, ''].concat(s.lines, ref).join('\n').trim();
-    };
-
-    // "Your message": the same text WhatsApp will receive, updated while the patient fills in the form.
-    var slip = document.getElementById('appt-slip');
-    var syncSlip = function () { var m = message(); slip.textContent = m; document.getElementById('appt-wa-link').href = waLink(m); };
-    appt.addEventListener('input', syncSlip);
-    appt.addEventListener('change', syncSlip);
-    document.addEventListener('langchange', syncSlip);
-    syncSlip();
     // After Back the browser refills the fields without firing events.
-    window.addEventListener('pageshow', function () { syncDate(); syncType(); syncDoctor(); syncSlip(); refreshTaken(); });
-    // Beside the form on wide screens, just above the Send button on phones.
-    var slipBox = slip.closest('.slip'), wide = window.matchMedia('(min-width: 960px)');
-    var placeSlip = function () {
-      if (wide.matches) document.querySelector('.form-aside').appendChild(slipBox);
-      else appt.querySelector('.form-actions').before(slipBox);
-    };
-    wide.onchange = placeSlip; // addEventListener is missing here on iOS 13 and older
-    placeSlip();
+    window.addEventListener('pageshow', function () {
+      if (appt.hidden) return; // already booked
+      syncDate(); syncType(); syncDoctor(); refreshTaken();
+    });
 
-    var send = function () {
-      var url = waLink(message());
-      window.open(url, '_blank', 'noopener');
+    // "Your time is held": date, time and doctor in both languages, the reference; the form goes away so it cannot book twice.
+    var showBooked = function (r) {
+      var held = document.getElementById('appt-held'), time = slotLabel(r.time);
+      var doctor = appt.querySelector('input[name="doctor"][value="' + r.doctor + '"]').closest('label').querySelector('.choice-label').textContent.trim();
+      held.textContent = '';
+      ['en', 'ms'].forEach(function (l, i) {
+        var line = document.createElement('span');
+        line.lang = l;
+        line.textContent = formatDate(dateInput.value, l) + ' · ' + time[i] + ' · ' + doctor;
+        held.appendChild(line);
+      });
+      document.querySelector('#appt-ref strong').textContent = r.ref;
+      appt.hidden = true;
+      document.getElementById('appt-doctor').hidden = true;
       showSuccess(document.getElementById('appt-success'));
     };
 
@@ -305,38 +301,29 @@
     // Shows a book_slot answer on its field, like the form's own checks do.
     var showBookError = function (err) {
       var hit = BOOK_ERR[err && err.code === 'P0001' && err.message];
-      if (!hit) { bookErr.innerHTML = V.bi.apply(null, MSG.offline); return; }
+      if (!hit || !hit[0]) { bookErr.innerHTML = V.bi.apply(null, hit ? hit[1] : MSG.offline); return; }
       var ctrl = appt.querySelector(hit[0]), field = ctrl.closest('.field');
       field.classList.add('has-error');
       ctrl.setAttribute('aria-invalid', 'true');
       field.querySelector('.field-error').innerHTML = V.bi.apply(null, hit[1]);
       ctrl.focus();
     };
+    var valueOf = function (sel) { var c = appt.querySelector(sel); return c && !c.disabled ? c.value : null; };
 
     appt.addEventListener('submit', function (e) {
       e.preventDefault();
       syncDate();
-      var ok = validate(appt);
-      syncSlip();
-      if (!ok) return;
-      if (!booking) return send();
-      // Book the slot first; WhatsApp opens only once it is held.
-      var key = bookingKey();
-      if (held && held.key === key) return send();
-      if (busy) return;
-      busy = true;
+      if (appt.hidden || !validate(appt) || busy) return; // hidden: already booked
       bookErr.innerHTML = '';
+      if (!booking) { bookErr.innerHTML = V.bi.apply(null, MSG.offline); return; }
+      busy = true;
       rpc('book_slot', {
         p_date: dateInput.value, p_time: timeSel.value, p_doctor: doctorOf() === 'none' ? 'any' : doctorOf(),
-        p_name: appt.querySelector('#appt-name').value, p_phone: appt.querySelector('#appt-phone').value
-      }).then(function (r) {
-        held = { key: key, ref: r.ref };
-        var refBox = document.getElementById('appt-ref');
-        refBox.querySelector('strong').textContent = r.ref;
-        refBox.hidden = false;
-        syncSlip();
-        send();
-      }, function (err) {
+        p_name: valueOf('#appt-name'), p_phone: valueOf('#appt-phone'),
+        p_consent: appt.querySelector('input[name="consent"]').checked, // book_slot refuses without it and records when
+        p_status: valueOf('input[name="patient-status"]:checked'), p_type: typeSel.value,
+        p_detail: valueOf('#appt-other'), p_scan: valueOf('input[name="scan"]:checked'), p_payment: valueOf('#appt-pay') || null
+      }).then(showBooked, function (err) {
         showBookError(err);
         if (err && err.message === 'taken') refreshTaken();
       }).then(function () { busy = false; });

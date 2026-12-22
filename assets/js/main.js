@@ -213,7 +213,8 @@
         col('Follow', 'Ikuti kami',
           '<ul class="foot-list">' + SOCIAL.map(function (s) { return item(ext(SITE.social[s[0]]), icon(s[0]) + s[1]); }).join('') + '</ul>') +
       '</div>' +
-      '<div class="wrap foot-base"><p>&copy; ' + new Date().getFullYear() + ' VN Medic Sdn. Bhd. · SSM 202501054035 (1655441-U)' +
+      '<div class="wrap foot-base"><p>' + bi('Information on this website is general and is not medical advice. In an emergency, call <a class="num" href="tel:999">999</a>.',
+        'Maklumat di laman web ini adalah umum dan bukan nasihat perubatan. Dalam kecemasan, hubungi <a class="num" href="tel:999">999</a>.') + '</p><p>&copy; ' + new Date().getFullYear() + ' VN Medic Sdn. Bhd. · SSM 202501054035 (1655441-U)' +
         (SITE.kkliu ? ' · KKLIU ' + SITE.kkliu : '') + ' · <a href="staff.html">' + bi('Staff login', 'Log masuk staf') + '</a></p></div>';
   }
 

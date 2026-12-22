@@ -50,12 +50,18 @@
           <button type="button" class="btn btn-sm btn-outline" id="staff-out"><span lang="en">Sign out</span><span lang="ms">Log keluar</span></button>
         </div>
 
+        <div class="staff-tabs" role="tablist" aria-label="Paparan tempahan" data-en-aria-label="Booking views" data-ms-aria-label="Paparan tempahan">
+          <button type="button" role="tab" id="staff-tab-day" aria-controls="staff-panel-day" aria-selected="true"><span lang="en">Day</span><span lang="ms">Hari</span></button>
+          <button type="button" role="tab" id="staff-tab-list" aria-controls="staff-panel-list" aria-selected="false" tabindex="-1"><span lang="en">Bookings</span><span lang="ms">Tempahan</span></button>
+        </div>
+        <p id="staff-msg" class="small" role="status"></p>
+
+        <div id="staff-panel-day" role="tabpanel" aria-labelledby="staff-tab-day">
         <div class="form-card">
           <div class="field staff-day">
             <label for="staff-date"><span lang="en">Date</span><span lang="ms">Tarikh</span></label>
             <input type="date" id="staff-date" required>
           </div>
-          <p id="staff-msg" class="small" role="status"></p>
           <div class="staff-scroll">
             <table class="staff-grid">
               <caption class="sr-only"><span lang="en">Times and doctors for the chosen date</span><span lang="ms">Masa dan doktor bagi tarikh yang dipilih</span></caption>
@@ -75,6 +81,74 @@
             <button type="submit" class="btn btn-sm"><span lang="en">Add closed date</span><span lang="ms">Tambah tarikh tutup</span></button>
           </form>
         </div>
+        </div>
+
+        <div id="staff-panel-list" role="tabpanel" aria-labelledby="staff-tab-list" hidden>
+          <div class="form-card">
+            <form id="staff-find" class="field staff-find" role="search" novalidate>
+              <label for="staff-q"><span lang="en">Find by reference number, name or phone</span><span lang="ms">Cari dengan nombor rujukan, nama atau telefon</span></label>
+              <p class="hint" id="staff-q-hint"><span lang="en">Empty: every upcoming booking. A search also finds bookings from the last 30 days.</span><span lang="ms">Kosong: semua tempahan akan datang. Carian juga menemui tempahan 30 hari lepas.</span></p>
+              <input type="search" id="staff-q" autocomplete="off" spellcheck="false" aria-describedby="staff-q-hint">
+            </form>
+            <p id="staff-count" class="small" role="status"></p>
+            <div id="staff-tickets"></div>
+          </div>
+        </div>
+
+        <div class="form-card staff-card" id="staff-team" hidden>
+          <h2 class="list-h"><span lang="en">Staff</span><span lang="ms">Kakitangan</span></h2>
+          <p class="hint"><span lang="en">Only admins see this. Deactivate someone as soon as they leave: they lose access at once.</span><span lang="ms">Hanya pentadbir melihat bahagian ini. Nyahaktifkan seseorang sebaik sahaja mereka berhenti: akses mereka terus ditutup.</span></p>
+          <p id="staff-team-msg" class="small" role="status"></p>
+          <ul class="ruled" id="staff-team-list" role="list"></ul>
+
+          <div class="staff-shown" id="staff-shown" tabindex="-1" hidden>
+            <p><span lang="en">Temporary password for</span><span lang="ms">Kata laluan sementara untuk</span> <strong class="staff-email" id="staff-shown-email"></strong></p>
+            <p class="staff-pw" id="staff-shown-pw"></p>
+            <p class="small"><span lang="en">Give it to them privately (in person or by phone), never in a group chat. It is shown only this once. They should change it after signing in.</span><span lang="ms">Berikan secara peribadi (bersemuka atau melalui telefon), jangan dalam kumpulan sembang. Ia dipaparkan sekali ini sahaja. Mereka patut menukarnya selepas log masuk.</span></p>
+            <button type="button" class="btn btn-sm btn-outline" id="staff-shown-done"><span lang="en">Done, hide it</span><span lang="ms">Selesai, sembunyikan</span></button>
+          </div>
+
+          <form id="staff-add" class="staff-add" novalidate>
+            <h3 class="list-h"><span lang="en">Add staff</span><span lang="ms">Tambah kakitangan</span></h3>
+            <div class="field">
+              <label for="staff-add-email"><span lang="en">Email</span><span lang="ms">E-mel</span></label>
+              <input type="email" id="staff-add-email" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="staff-add-pass"><span lang="en">Temporary password</span><span lang="ms">Kata laluan sementara</span></label>
+              <p class="hint" id="staff-add-pass-hint"><span lang="en">10 to 72 characters. Press Generate for a strong one.</span><span lang="ms">10 hingga 72 aksara. Tekan Jana untuk kata laluan yang kukuh.</span></p>
+              <div class="staff-row">
+                <input type="text" id="staff-add-pass" autocomplete="off" spellcheck="false" maxlength="72" aria-describedby="staff-add-pass-hint" required>
+                <button type="button" class="btn btn-sm btn-outline" data-gen="staff-add-pass"><span lang="en">Generate</span><span lang="ms">Jana</span></button>
+              </div>
+            </div>
+            <fieldset class="field">
+              <legend><span lang="en">Role</span><span lang="ms">Peranan</span></legend>
+              <div class="choices choices-2">
+                <label class="choice"><input type="radio" name="staff-add-role" value="staff" checked><span class="choice-label"><span lang="en">Staff</span><span lang="ms">Kakitangan</span><small><span lang="en">Bookings and closed dates</span><span lang="ms">Tempahan dan tarikh tutup</span></small></span></label>
+                <label class="choice"><input type="radio" name="staff-add-role" value="admin"><span class="choice-label"><span lang="en">Admin</span><span lang="ms">Pentadbir</span><small><span lang="en">Also adds and deactivates staff</span><span lang="ms">Juga menambah dan menyahaktifkan kakitangan</span></small></span></label>
+              </div>
+            </fieldset>
+            <p class="field-error" id="staff-add-error" role="alert"></p>
+            <div class="form-actions"><button type="submit" class="btn"><span lang="en">Add staff</span><span lang="ms">Tambah kakitangan</span></button></div>
+          </form>
+        </div>
+
+        <form id="staff-pw" class="form-card staff-card staff-narrow" novalidate>
+          <h2 class="list-h"><span lang="en">Change my password</span><span lang="ms">Tukar kata laluan saya</span></h2>
+          <div class="field">
+            <label for="staff-pw-1"><span lang="en">New password</span><span lang="ms">Kata laluan baharu</span></label>
+            <p class="hint" id="staff-pw-hint"><span lang="en">10 to 72 characters.</span><span lang="ms">10 hingga 72 aksara.</span></p>
+            <input type="password" id="staff-pw-1" autocomplete="new-password" maxlength="72" aria-describedby="staff-pw-hint" required>
+          </div>
+          <div class="field">
+            <label for="staff-pw-2"><span lang="en">Type it again</span><span lang="ms">Taip sekali lagi</span></label>
+            <input type="password" id="staff-pw-2" autocomplete="new-password" maxlength="72" required>
+          </div>
+          <p class="field-error" id="staff-pw-error" role="alert"></p>
+          <p class="small" id="staff-pw-msg" role="status"></p>
+          <div class="form-actions"><button type="submit" class="btn"><span lang="en">Change password</span><span lang="ms">Tukar kata laluan</span></button></div>
+        </form>
       </div>
     </div>
   </section>
@@ -115,6 +189,26 @@
     <div class="form-actions">
       <button type="submit" class="btn" id="staff-dlg-ok"></button>
       <button type="button" class="btn btn-outline" id="staff-dlg-close"><span lang="en">Close</span><span lang="ms">Tutup</span></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="staff-dlg" id="team-dlg" aria-labelledby="team-dlg-title">
+  <form class="form-card" id="team-dlg-form" novalidate>
+    <h2 class="list-h" id="team-dlg-title"></h2>
+    <p><strong class="staff-email" id="team-dlg-who"></strong></p>
+    <p class="small" id="team-dlg-note"></p>
+    <div class="field" data-for="reset">
+      <label for="team-dlg-pass"><span lang="en">New temporary password</span><span lang="ms">Kata laluan sementara baharu</span></label>
+      <div class="staff-row">
+        <input type="text" id="team-dlg-pass" autocomplete="off" spellcheck="false" maxlength="72" required>
+        <button type="button" class="btn btn-sm btn-outline" data-gen="team-dlg-pass"><span lang="en">Generate</span><span lang="ms">Jana</span></button>
+      </div>
+    </div>
+    <p class="field-error" id="team-dlg-error" role="alert"></p>
+    <div class="form-actions">
+      <button type="submit" class="btn" id="team-dlg-ok"></button>
+      <button type="button" class="btn btn-outline" id="team-dlg-close"><span lang="en">Close</span><span lang="ms">Tutup</span></button>
     </div>
   </form>
 </dialog>
