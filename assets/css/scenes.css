@@ -110,21 +110,9 @@ html[data-light="closed-night"] .shop { --room: .46; --off: .44; --dusk: .42; }
 .shop-world .shop-right { left: auto; width: var(--d); background: #B1A9BC; transform-origin: right; transform: rotateY(-90deg); }
 .shop-sign i::after { content: ""; position: absolute; inset: 0; background: #16202B; opacity: var(--off); }
 .shop-world .shop-halo { inset: -22% -7%; transform: translateZ(1px); opacity: calc(var(--glow) * .45); background: radial-gradient(closest-side, rgba(232, 222, 255, .55), transparent); }
-/* Only said while it is true: not over the plain photo, and not before main.js knows the hours.
-   Framed like every photo on the site; the note is a small caption chip over its corner. */
+/* Framed like every photo on the site. */
 .shop { border-radius: var(--r-xl, 20px); box-shadow: var(--sh-3); isolation: isolate; }
 .shop-fig { position: relative; }
-.shop-note { visibility: hidden; display: flex; align-items: flex-start; gap: .5rem; margin-top: .75rem; font-size: .875rem; line-height: 1.45; color: var(--muted); }
-.shop-note .i { width: 1.125rem; height: 1.125rem; color: var(--accent); }
-html[data-light] .is-lit + .shop-note { visibility: visible; }
-@media (min-width: 600px) {
-  .shop-note {
-    position: absolute; left: 1rem; bottom: 1rem; z-index: 1; max-width: min(26rem, calc(100% - 2rem)); margin: 0; padding: .5rem .875rem .5rem .75rem;
-    border-radius: 12px; background: rgba(255, 255, 255, .94); color: #0E2A47; font-size: .8125rem; box-shadow: 0 6px 18px -8px rgba(6, 15, 26, .45);
-    pointer-events: none;
-  }
-  .shop-note .i { color: #1F5FAE; }
-}
 @media (min-width: 960px) {
   .shop { aspect-ratio: auto; min-height: 36rem; height: 100%; }
 }

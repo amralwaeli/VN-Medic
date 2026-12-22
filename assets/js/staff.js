@@ -46,6 +46,7 @@
     remove: ['Remove', 'Buang'], noClosed: ['No closed dates.', 'Tiada tarikh tutup.'],
     noUpcoming: ['No upcoming bookings.', 'Tiada tempahan akan datang.'], noMatch: ['No booking matches', 'Tiada tempahan yang sepadan dengan'],
     upcoming: [' upcoming bookings', ' tempahan akan datang'], found: [' found', ' ditemui'],
+    newTag: ['New', 'Baharu'], newCount: [' new bookings', ' tempahan baharu'],
     deactivated: ['This account has been deactivated. Ask the clinic admin.', 'Akaun ini telah dinyahaktifkan. Minta pentadbir klinik.'],
     // Staff card and password
     admin: ['Admin', 'Pentadbir'], staffRole: ['Staff', 'Kakitangan'], active: ['Active', 'Aktif'], inactive: ['Deactivated', 'Dinyahaktifkan'],
@@ -81,7 +82,7 @@
 
   /* ---------- Talking to Supabase ---------- */
   // Memory only, never sessionStorage or localStorage: nothing is left behind in the browser for the next person.
-  var session = null, refreshing = null, epoch = 0;
+  var session = null, refreshing = null, epoch = 0, timer = null;
   try { sessionStorage.removeItem('vnStaffSession'); } catch (e) { /* kept by an older version of this page */ }
 
   function keep(s) {
@@ -91,7 +92,7 @@
       email: (s.user && s.user.email) || (session && session.email) || ''
     };
   }
-  function drop() { session = null; epoch++; }
+  function drop() { session = null; epoch++; clearInterval(timer); timer = null; }
 
   // A reply that arrives after sign-out never settles, so nothing reappears behind the sign-in form.
   function stillIn(p) {
@@ -149,6 +150,10 @@
       byCell = {};
       tickets.textContent = '';
       ticketRows = [];
+      shown = '';
+      fresh = {};
+      seenAt = '';
+      showCount();
       $('staff-count').textContent = '';
       showTab(tabs[0]);
       teamList.textContent = '';
@@ -172,6 +177,7 @@
       loadDay();
       loadTickets();
       loadClosed();
+      timer = setInterval(refresh, window.VN_STAFF_REFRESH_MS || 60000); // shortcut: polling, not realtime; fine for a clinic
       $('staff-team').hidden = r[1] !== true;
       if (r[1] === true) loadTeam();
     }, fail);
@@ -200,6 +206,7 @@
     $('staff-login-error').innerHTML = '';
     call('POST', '/auth/v1/token?grant_type=password', null, { email: email, password: pass }).then(function (s) {
       keep(s);
+      seenAt = (s.user && s.user.user_metadata && s.user.user_metadata.bookings_seen_at) || '';
       $('staff-pass').value = '';
       return start();
     }, function (err) {
@@ -224,7 +231,7 @@
 
   /* ---------- One day: rows = times, columns = doctors ---------- */
   var dateEl = $('staff-date'), tbody = $('staff-slots'), byCell = {};
-  var COLS = 'id,slot_date,slot_time,doctor,kind,name,phone,ref,patient_status,appt_type,type_detail,scan,payment';
+  var COLS = 'id,slot_date,slot_time,doctor,kind,name,phone,ref,patient_status,appt_type,type_detail,scan,payment,consented_at,created_at';
 
   function msg(pair, isError) {
     var m = $('staff-msg');
@@ -407,7 +414,7 @@
     });
   }
   tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { showTab(t); if (i === 1) loadTickets(); });
+    t.addEventListener('click', function () { showTab(t); if (i === 1) { markSeen(); renderTickets(); loadTickets(); } showCount(); });
     t.addEventListener('keydown', function (e) {
       var j = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: tabs.length - 1 }[e.key];
       if (j === undefined) return;
@@ -419,13 +426,49 @@
   });
 
   /* ---------- Bookings tab: patient bookings as tickets, grouped by date, soonest first ---------- */
-  var tickets = $('staff-tickets'), ticketRows = [], query = $('staff-q');
+  var tickets = $('staff-tickets'), ticketRows = [], query = $('staff-q'), shown = '';
+  // "New" count: online bookings (consent ticked) still to come, made after this login last opened the Bookings tab.
+  // seenAt is the newest created_at seen, kept in this login's Supabase user metadata (a reminder only, never a permission).
+  var seenAt = '', fresh = {};
+  var listOpen = function () { return !$('staff-panel-list').hidden; };
+  function unseen() {
+    var today = malaysiaNow().slice(0, 10);
+    return ticketRows.filter(function (r) { return r.consented_at && r.slot_date >= today && (!seenAt || Date.parse(r.created_at) > Date.parse(seenAt)); });
+  }
+  function showCount() {
+    var n = listOpen() ? 0 : unseen().length, badge = $('staff-new');
+    badge.hidden = !n;
+    badge.innerHTML = n ? '<span aria-hidden="true">' + n + '</span><span class="sr-only">, ' + n + bi(T.newCount) + '</span>' : '';
+  }
+  // The Bookings tab is open: what is new now is seen. Tagged "New" for the rest of this visit.
+  function markSeen() {
+    var rows = unseen();
+    if (!rows.length) return;
+    rows.forEach(function (r) {
+      fresh[r.id] = 1;
+      if (!seenAt || Date.parse(r.created_at) > Date.parse(seenAt)) seenAt = r.created_at;
+    });
+    var at = seenAt;
+    stillIn(token().then(function (t) { return call('PUT', '/auth/v1/user', t, { data: { bookings_seen_at: at } }); }))
+      .catch(function () { /* not saved: the count comes back on the next sign-in, nothing else breaks */ });
+  }
+  // Every minute while the page is visible: new count, new tickets. No redraw while the dialog is open; no error banner.
+  function refresh() {
+    if (!session || app.hidden || document.hidden) return;
+    loadTickets(true);
+  }
+  document.addEventListener('visibilitychange', refresh);
   var norm = function (v) { return String(v || '').toLowerCase().replace(/[\s()+-]/g, ''); };
 
   // From 30 days back (all the database keeps), so a search finds recent past bookings too.
-  function loadTickets() {
+  function loadTickets(quiet) {
     api('GET', 'bookings?select=' + COLS + '&state=eq.booked&kind=eq.patient&slot_date=gte.' + malaysiaNow(-30).slice(0, 10) + '&order=slot_date,slot_time')
-      .then(function (rows) { ticketRows = rows; renderTickets(); }, fail);
+      .then(function (rows) {
+        ticketRows = rows;
+        if (listOpen()) markSeen();
+        showCount();
+        if (JSON.stringify(rows) !== shown && !dlg.open) renderTickets(); // unchanged: leave the tickets (and focus) alone
+      }, function (e) { if (!quiet || (e && (e.status === 401 || e.status === 403))) fail(e); });
   }
 
   function dayLabel(iso, lang) {
@@ -434,6 +477,9 @@
 
   function renderTickets() {
     var q = norm(query.value), today = malaysiaNow().slice(0, 10), count = $('staff-count');
+    var focused = tickets.contains(document.activeElement) && document.activeElement;
+    var focusSel = focused && '[data-act="' + focused.getAttribute('data-act') + '"][data-key="' + focused.getAttribute('data-key') + '"]';
+    shown = JSON.stringify(ticketRows);
     var rows = ticketRows.filter(function (r) {
       return q ? [r.ref, r.name, r.phone].some(function (v) { return norm(v).indexOf(q) !== -1; }) : r.slot_date >= today;
     });
@@ -461,7 +507,7 @@
       var li = document.createElement('li'), when = document.createElement('p'), name = document.createElement('p'), line = document.createElement('p');
       var tel = document.createElement('a'), ref = document.createElement('span');
       li.className = 'staff-ticket';
-      when.innerHTML = '<strong>' + V.bi(label[0], label[1]) + '</strong> · ' + doc;
+      when.innerHTML = '<strong>' + V.bi(label[0], label[1]) + '</strong> · ' + doc + (fresh[r.id] ? ' <span class="badge staff-new-tag">' + bi(T.newTag) + '</span>' : '');
       name.className = 'staff-ticket-name';
       name.textContent = r.name;
       tel.href = 'tel:' + r.phone.replace(/[^\d+]/g, '');
@@ -480,6 +526,8 @@
     var again = current && current.btn && !current.btn.isConnected && document.activeElement === document.body &&
       tickets.querySelector('[data-act="move"][data-key="' + current.btn.getAttribute('data-key') + '"]');
     if (again) again.focus();
+    var back = focusSel && tickets.querySelector(focusSel);
+    if (back) back.focus();
   }
 
   query.addEventListener('input', renderTickets);
