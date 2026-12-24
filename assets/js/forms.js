@@ -1,5 +1,5 @@
 /* Klinik VN Medic - appointment and partner forms.
-   The appointment form books the time on Supabase (book_slot in supabase/setup.sql), which also emails the clinic a short notice.
+   The appointment form books the time on Supabase through booking.js (book_slot in supabase/setup.sql), which also emails the clinic a short notice.
    The partner form goes out via the visitor's own email app or WhatsApp. */
 (function () {
   'use strict';
@@ -7,21 +7,8 @@
   var V = window.VNMedic;
   if (!V) return;
 
-  var BK = window.VN_BOOKING || {};
-  var booking = !!(BK.url && BK.anonKey);
-
-  /* Calls a function in supabase/setup.sql. Rejects with the PostgREST error ({code, message}) or a network error. */
-  function rpc(fn, args) {
-    var h = { apikey: BK.anonKey, 'Content-Type': 'application/json' };
-    if (/^eyJ/.test(BK.anonKey)) h.Authorization = 'Bearer ' + BK.anonKey; // legacy anon key (a JWT); publishable keys go in apikey only
-    return fetch(BK.url.replace(/\/+$/, '') + '/rest/v1/rpc/' + fn, { method: 'POST', headers: h, body: JSON.stringify(args) })
-      .then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (j) {
-          if (!r.ok) throw j;
-          return j;
-        });
-      });
-  }
+  var B = window.VNBooking || {}; // booking.js; not loaded with the partner form
+  var booking = !!B.on, rpc = B.rpc;
 
   var MSG = {
     required: ['Please fill in this field.', 'Sila isi ruangan ini.'],
@@ -84,7 +71,28 @@
     });
     field.classList.toggle('has-error', !!bad);
     if (err) err.innerHTML = bad ? V.bi.apply(null, messageFor(bad)) : '';
+    if (bad) unfold(field);
     return bad;
+  }
+
+  /* A question in a folded part (#appt-when) that needs an answer opens that part. */
+  function unfold(field) {
+    var part = field.closest('.form-section');
+    if (part && part.hidden) { part.hidden = false; document.getElementById('appt-change').hidden = true; }
+  }
+
+  /* The times are buttons that set a hidden <select>: focus goes to the first free one. */
+  function focusOn(c) {
+    (c.hidden && c.parentNode.querySelector('.slot:not(:disabled):not([hidden])') || c).focus();
+  }
+
+  /* Shows one of MSG on a control's field, like checkField does. */
+  function showFieldError(ctrl, msg) {
+    var field = ctrl.closest('.field');
+    field.classList.add('has-error');
+    ctrl.setAttribute('aria-invalid', 'true');
+    field.querySelector('.field-error').innerHTML = V.bi.apply(null, msg);
+    unfold(field);
   }
 
   function validate(form) {
@@ -95,7 +103,7 @@
       var bad = checkField(f);
       if (bad && !first) first = bad;
     });
-    if (first) first.focus();
+    if (first) focusOn(first);
     return !first;
   }
 
@@ -112,10 +120,10 @@
         c.setAttribute('aria-invalid', 'false');
       });
     });
-    // After the first submit attempt, re-check fields as the user fixes them.
+    // After the first submit attempt, or on a field that shows an error, re-check as the user fixes it.
     form.addEventListener('change', function (e) {
       var f = e.target.closest('.field');
-      if (f && form.hasAttribute('data-tried')) checkField(f);
+      if (f && (form.hasAttribute('data-tried') || f.classList.contains('has-error'))) checkField(f);
     });
   }
 
@@ -173,29 +181,45 @@
 
     // 30-minute slots from 9:00 AM to 9:30 PM, skipping the 2-3 PM break (SLOTS in status.js).
     var timeSel = appt.querySelector('#appt-time');
-    // A disabled line where the 2-3 PM break is: it shows the rest time and can never be chosen or sent.
-    var REST = ['2:00 – 3:00 PM: Rest time, no bookings', '2.00 – 3.00 petang: Waktu rehat, tiada tempahan'];
+    // The select holds the value; what people press are the same time buttons as on the home page (#appt-times).
+    var times = document.getElementById('appt-times');
+    timeSel.hidden = true;
     SLOTS.forEach(function (slot) {
-      if (slot === '15:00') {
-        var rest = new Option(V.lang() === 'ms' ? REST[1] : REST[0], '');
-        rest.disabled = true;
-        rest.setAttribute('data-en', REST[0]);
-        rest.setAttribute('data-ms', REST[1]);
-        timeSel.add(rest);
-      }
       var label = slotLabel(slot);
       var opt = new Option(V.lang() === 'ms' ? label[1] : label[0], slot);
       opt.setAttribute('data-en', label[0]);
       opt.setAttribute('data-ms', label[1]);
       timeSel.add(opt);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'slot num';
+      b.value = slot;
+      b.innerHTML = V.bi(twoLines(label[0]), twoLines(label[1])) + '<span class="sr-only slot-full">' + V.bi(', taken', ', penuh') + '</span>';
+      times.appendChild(b);
     });
+    times.addEventListener('click', function (e) {
+      var b = e.target.closest('.slot');
+      if (!b) return;
+      timeSel.value = b.value;
+      timeSel.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    var drawTimes = function () {
+      var now = malaysiaNow();
+      Array.prototype.forEach.call(times.children, function (b) {
+        var o = timeSel.querySelector('option[value="' + b.value + '"]');
+        b.disabled = o.disabled;
+        b.hidden = slotPassed(dateInput.value, b.value, now); // gone for today: leave only what can still be booked
+        b.classList.toggle('is-full', o.disabled);
+        b.setAttribute('aria-pressed', String(timeSel.value === b.value));
+      });
+    };
 
-    // Times booked online for the chosen date: { '10:00vinothan': 1 }. Empty while booking is off.
-    var taken = {}, takenFor = '';
+    // Times booked online, from B.takenSlots. Empty while booking is off.
+    var taken = {};
     var doctorOf = function () { return appt.querySelector('input[name="doctor"]:checked').value; };
     var isTaken = function (slot) {
-      var d = doctorOf();
-      return d === 'none' ? !!(taken[slot + 'vinothan'] && taken[slot + 'neesshalini']) : !!taken[slot + d];
+      var d = doctorOf(), at = dateInput.value + ' ' + slot + ' ';
+      return d === 'none' ? !!(taken[at + 'vinothan'] && taken[at + 'neesshalini']) : !!taken[at + d];
     };
 
     // Past times today and times already booked cannot be chosen; closed dates and dates over 60 days ahead are refused.
@@ -206,10 +230,10 @@
       var max = malaysiaNow(60).slice(0, 10); // book_slot in supabase/setup.sql takes up to today + 60 days
       if (dateInput.min !== min) dateInput.min = min; // rewriting it makes Chrome drop a half-typed date
       if (dateInput.max !== max) dateInput.max = max;
-      dateInput.setCustomValidity(CLOSED_DATES.indexOf(chosen) === -1 ? '' : 'closed');
+      dateInput.setCustomValidity(CLOSED_DATES.indexOf(chosen) !== -1 || taken[chosen] ? 'closed' : '');
       Array.prototype.forEach.call(timeSel.options, function (o) {
         if (!o.value) return;
-        var full = booking && chosen === takenFor && isTaken(o.value);
+        var full = booking && isTaken(o.value);
         o.disabled = full || slotPassed(chosen, o.value, now);
         if (!booking) return;
         var label = slotLabel(o.value);
@@ -218,6 +242,7 @@
         o.textContent = o.getAttribute('data-' + V.lang());
       });
       if (timeSel.options[timeSel.selectedIndex].disabled) timeSel.value = '';
+      drawTimes();
       var field = dateInput.closest('.field');
       if (dateInput.validity.customError || field.classList.contains('has-error')) checkField(field);
     };
@@ -225,16 +250,25 @@
     var refreshTaken = function () {
       var d = dateInput.value;
       if (!booking || !d) return Promise.resolve();
-      if (d !== takenFor) { taken = {}; takenFor = d; }
-      return rpc('taken_slots', { p_from: d, p_to: d }).then(function (rows) {
+      return B.takenSlots(d, d).then(function (gone) {
         if (dateInput.value !== d) return; // the date changed while we waited
-        taken = {};
-        rows.forEach(function (r) { taken[r.slot_time.slice(0, 5) + r.doctor] = 1; });
+        taken = gone;
+        var had = timeSel.value;
         syncDate();
+        if (had && !timeSel.value) showFieldError(timeSel, MSG.taken); // say why the chosen time disappeared
+        syncDoctor();
       }, function () {});
     };
     dateInput.addEventListener('change', function () { syncDate(); refreshTaken(); });
+    // A time tapped on the home page: ?doctor=vinothan&date=2027-01-15&time=15:30. syncDate clears it if it has passed.
+    var params = new URLSearchParams(location.search);
+    if (/^\d{4}-\d\d-\d\d$/.test(params.get('date') || '')) {
+      dateInput.value = params.get('date');
+      if (SLOTS.indexOf(params.get('time')) !== -1) timeSel.value = params.get('time');
+    }
+    var asked = timeSel.value;
     syncDate();
+    if (asked && !timeSel.value) showFieldError(timeSel, MSG.past); // the page was opened after the tapped time
 
     // Questions that belong to some appointment types only, e.g. data-types="vaccination others"
     var typeSel = appt.querySelector('#appt-type');
@@ -245,33 +279,52 @@
       });
     };
     // Pre-select the type from ?type=screeninga (any option value works)
-    var params = new URLSearchParams(location.search);
     var preType = (params.get('type') || '').replace(/[^a-z]/g, '');
     if (preType && typeSel.querySelector('option[value="' + preType + '"]')) typeSel.value = preType;
     typeSel.addEventListener('change', syncType);
     syncType();
 
-    // Pre-select the doctor from ?doctor=vinothan|neesshalini and say so above the form
+    // Pre-select the doctor from ?doctor=vinothan|neesshalini
     var doc = params.get('doctor');
     var docInput = doc && appt.querySelector('input[name="doctor"][value="' + doc.replace(/[^a-z]/g, '') + '"]');
     if (docInput) docInput.checked = true;
+    // What has been chosen so far: on the slip, and again above the Book button.
+    var slip = document.getElementById('appt-doctor'), recap = document.getElementById('appt-recap');
     var syncDoctor = function () {
       var picked = appt.querySelector('input[name="doctor"]:checked');
       // Dr. Neesshalini sees patients by appointment only, so no walk-in hint for her.
       document.getElementById('appt-walkin').hidden = picked.value === 'neesshalini';
-      if (!docInput) return;
-      var label = picked.closest('label'), detail = label.querySelector('small');
-      var box = document.getElementById('appt-doctor');
-      box.hidden = picked.value === 'none';
-      box.innerHTML = '<strong>' + V.bi('Booking with ', 'Janji temu dengan ') + label.querySelector('.choice-label').innerHTML + '</strong>' +
-        (detail ? ' · ' + detail.innerHTML : '');
+      var label = picked.closest('label'), detail = label.querySelector('small'), d = dateInput.value;
+      var time = timeSel.value && slotLabel(timeSel.value);
+      var html = (time ? '<p class="slip-time num">' + V.bi(twoLines(time[0]), twoLines(time[1])) + '</p>' : '') +
+        (d ? '<p class="slip-date num">' + V.bi(formatDate(d, 'en'), formatDate(d, 'ms')) + '</p>' : '') +
+        (picked.value === 'none' && !time && !d
+          ? '<p>' + V.bi('Choose a doctor, a date and a time.', 'Pilih doktor, tarikh dan masa.') + '</p>'
+          : '<p class="slip-doctor">' + label.querySelector('.choice-label').innerHTML + (detail ? '<small>' + detail.innerHTML + '</small>' : '') + '</p>');
+      if (slip.drawn === html) return;
+      slip.drawn = html;
+      slip.innerHTML = html;
+      recap.hidden = !(time && d);
+      recap.innerHTML = html;
     };
     appt.addEventListener('change', function (e) {
+      if (e.target === timeSel) drawTimes();
+      if (e.target === dateInput || e.target === timeSel) syncDoctor();
       if (e.target.name !== 'doctor') return;
       syncDoctor();
       if (booking) { syncDate(); refreshTaken(); }
     });
     syncDoctor();
+
+    // Arriving with a choice: phones show the slip too, and a complete choice folds its questions away behind "Change".
+    if (docInput || dateInput.value) document.getElementById('appt-chosen').classList.add('has-choice');
+    var when = document.getElementById('appt-when'), change = document.getElementById('appt-change');
+    if (docInput && timeSel.value && dateInput.checkValidity()) { when.hidden = true; change.hidden = false; }
+    change.addEventListener('click', function () {
+      when.hidden = false;
+      change.hidden = true;
+      appt.querySelector('input[name="doctor"]:checked').focus();
+    });
 
     // After Back the browser refills the fields without firing events.
     window.addEventListener('pageshow', function () {
@@ -292,7 +345,7 @@
       });
       document.querySelector('#appt-ref strong').textContent = r.ref;
       appt.hidden = true;
-      document.getElementById('appt-doctor').hidden = true;
+      document.getElementById('appt-chosen').hidden = true;
       showSuccess(document.getElementById('appt-success'));
     };
 
@@ -302,11 +355,9 @@
     var showBookError = function (err) {
       var hit = BOOK_ERR[err && err.code === 'P0001' && err.message];
       if (!hit || !hit[0]) { bookErr.innerHTML = V.bi.apply(null, hit ? hit[1] : MSG.offline); return; }
-      var ctrl = appt.querySelector(hit[0]), field = ctrl.closest('.field');
-      field.classList.add('has-error');
-      ctrl.setAttribute('aria-invalid', 'true');
-      field.querySelector('.field-error').innerHTML = V.bi.apply(null, hit[1]);
-      ctrl.focus();
+      var ctrl = appt.querySelector(hit[0]);
+      showFieldError(ctrl, hit[1]);
+      focusOn(ctrl);
     };
     var valueOf = function (sel) { var c = appt.querySelector(sel); return c && !c.disabled ? c.value : null; };
 

@@ -1,6 +1,6 @@
 // Run with: node tests/status.test.js
 const assert = require('assert');
-const { CLOSED_DATES, malaysiaNow, clinicStatus, clinicNow, slotPassed, SLOTS, slotLabel } = require('../assets/js/status.js');
+const { CLOSED_DATES, malaysiaNow, clinicStatus, clinicNow, slotPassed, SLOTS, slotLabel, nextFree } = require('../assets/js/status.js');
 
 const cases = [
   [8, 59, 'closed'],
@@ -73,4 +73,12 @@ assert.deepStrictEqual([SLOTS[0], SLOTS[9], SLOTS[10], SLOTS.at(-1)], ['09:00', 
 assert.deepStrictEqual(slotLabel('09:00'), ['9:00 AM', '9.00 pagi']);
 assert.deepStrictEqual(slotLabel('13:30'), ['1:30 PM', '1.30 tengah hari']);
 assert.deepStrictEqual(slotLabel('19:00'), ['7:00 PM', '7.00 malam']);
+// The home page's next free times: skips passed, taken and closed ones, and runs on to the next open day.
+const gone = { '2029-12-31 20:30 vinothan': 1, '2029-12-31 21:30 neesshalini': 1 };
+assert.deepStrictEqual(nextFree('vinothan', gone, '2029-12-31T20:10', 7, 3, closed),
+  [{ date: '2029-12-31', slots: ['21:00', '21:30'] }, { date: '2030-01-03', slots: ['09:00'] }]);
+assert.deepStrictEqual(nextFree('neesshalini', gone, '2029-12-31T21:00', 3, 3, closed), []);
+assert.deepStrictEqual(nextFree('vinothan', {}, '2029-12-30T13:40', 1, 2, closed), [{ date: '2029-12-30', slots: ['15:00', '15:30'] }]);
+// a date the staff closed (booking.js) is skipped like the fixed closed dates
+assert.deepStrictEqual(nextFree('vinothan', { '2029-12-30': 1 }, '2029-12-30T13:40', 1, 2, closed), []);
 console.log('All status, closed-date, past-time and slot tests passed.');

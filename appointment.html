@@ -14,11 +14,13 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/figtree-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
 <script>(function(d,l){try{l=/[?&]lang=(ms|en)\b/.exec(location.search);l=l&&l[1];if(l)localStorage.setItem('vnLang',l);else l=localStorage.getItem('vnLang')}catch(e){}if(l==='en'){d.classList.remove('lang-ms');d.lang='en'}})(document.documentElement)</script>
 <script src="assets/js/status.js" defer></script>
 <script src="assets/js/booking-config.js" defer></script>
+<script src="assets/js/booking.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/forms.js" defer></script>
 </head>
@@ -26,13 +28,14 @@
 <header id="site-header"></header>
 
 <main id="main" tabindex="-1">
-  <div class="page-head tinted">
+  <div class="page-head">
     <div class="wrap">
-      <p class="eyebrow"><span lang="en">Klinik VN Medic</span><span lang="ms">Klinik VN Medic</span></p>
-      <h1><span lang="en">Book an appointment</span><span lang="ms">Buat janji temu</span></h1>
-      <p class="intro"><span lang="en">Schedule your visit with us.</span><span lang="ms">Pilih masa untuk berjumpa doktor kami.</span></p>
-      <div class="form-lines">
-        <p class="urgent"><strong><span lang="en">Emergency? <a href="tel:999">Call 999</a> now.</span><span lang="ms">Kecemasan? <a href="tel:999">Hubungi 999</a> sekarang.</span></strong>
+      <div>
+        <h1><span lang="en">Book an appointment</span><span lang="ms">Buat janji temu</span></h1>
+        <p><span lang="en">Schedule your visit with us.</span><span lang="ms">Pilih masa untuk berjumpa doktor kami.</span></p>
+      </div>
+      <div class="head-side">
+        <p><strong><span lang="en">Emergency? <a href="tel:999">Call 999</a> now.</span><span lang="ms">Kecemasan? <a href="tel:999">Hubungi 999</a> sekarang.</span></strong>
           <span lang="en">Chest pain, trouble breathing, stroke signs, heavy bleeding or fainting: do not wait for an appointment.</span>
           <span lang="ms">Sakit dada, sukar bernafas, tanda strok, pendarahan teruk atau pengsan: jangan tunggu janji temu.</span></p>
         <p id="appt-walkin"><strong><span lang="en">Need care today?</span><span lang="ms">Perlukan rawatan hari ini?</span></strong>
@@ -42,49 +45,56 @@
     </div>
   </div>
 
-  <section class="sec form-sec" aria-label="Permohonan janji temu" data-en-aria-label="Appointment request" data-ms-aria-label="Permohonan janji temu">
-    <div class="wrap grid">
-      <div class="form-main">
-        <div class="form-success" id="appt-success" tabindex="-1" hidden>
+  <section class="wrap book" aria-label="Permohonan janji temu" data-en-aria-label="Appointment request" data-ms-aria-label="Permohonan janji temu">
+    <div class="form-success navy" id="appt-success" tabindex="-1" hidden>
           <h2><span lang="en">Your time is held</span><span lang="ms">Masa anda telah dikhaskan</span></h2>
-          <p class="num" id="appt-held"></p>
           <p id="appt-ref"><span lang="en">Booking reference:</span><span lang="ms">Rujukan tempahan:</span> <strong class="num"></strong></p>
+          <p class="num" id="appt-held"></p>
           <p><span lang="en">The clinic will contact you to confirm. Your appointment is confirmed only after the clinic confirms it.</span>
             <span lang="ms">Klinik akan menghubungi anda untuk mengesahkannya. Janji temu anda hanya sah selepas klinik mengesahkannya.</span></p>
           <p><span lang="en">Questions, or need to change it? Call</span><span lang="ms">Ada pertanyaan atau perlu menukarnya? Telefon</span> <a class="num" href="tel:+6074702230">07-470 2230</a>.</p>
         </div>
 
-        <p class="form-req" id="appt-doctor" hidden></p>
+    <section class="slip navy" id="appt-chosen" aria-labelledby="slip-title">
+      <h2 id="slip-title"><span lang="en">Your appointment</span><span lang="ms">Janji temu anda</span></h2>
+      <div id="appt-doctor" aria-live="polite"></div>
+      <button type="button" class="btn btn-line" id="appt-change" hidden><span lang="en">Change time or doctor</span><span lang="ms">Tukar masa atau doktor</span></button>
+    </section>
 
-        <noscript><p class="note">Borang ini memerlukan JavaScript. Sila telefon atau WhatsApp 07-470 2230.<br><span lang="en-MY">This form needs JavaScript. Please call or WhatsApp 07-470 2230.</span></p></noscript>
-        <form id="appointment-form" class="form-card" action="#" method="post">
+    <div class="book-form">
+      <noscript><p class="note">Borang ini memerlukan JavaScript. Sila telefon atau WhatsApp 07-470 2230.<br><span lang="en-MY">This form needs JavaScript. Please call or WhatsApp 07-470 2230.</span></p></noscript>
+      <form id="appointment-form" class="form" action="#" method="post">
           <p class="form-req"><span lang="en">Fields marked</span><span lang="ms">Ruangan bertanda</span> <span class="req">*</span> <span lang="en">are required.</span><span lang="ms">wajib diisi.</span></p>
 
-          <fieldset class="form-section">
-            <legend><span lang="en">Patient information</span><span lang="ms">Maklumat pesakit</span></legend>
-
-            <div class="cols">
-            <div class="field">
-              <label for="appt-name"><span lang="en">Full name</span><span lang="ms">Nama penuh</span><span class="req" aria-hidden="true">*</span></label>
-              <input type="text" id="appt-name" name="name" autocomplete="name" required>
-              <p class="field-error" id="appt-name-error"></p>
-            </div>
-
-            <div class="field">
-              <label for="appt-phone"><span lang="en">Contact number</span><span lang="ms">Nombor telefon</span><span class="req" aria-hidden="true">*</span></label>
-              <input type="tel" id="appt-phone" name="phone" autocomplete="tel" inputmode="tel" required
-                     pattern="\+?[0-9\s\-\(\)]{9,20}" placeholder="cth. 012-345 6789" data-en-placeholder="e.g. 012-345 6789" data-ms-placeholder="cth. 012-345 6789">
-              <p class="field-error" id="appt-phone-error"></p>
-            </div>
-            </div>
+          <fieldset class="form-section" id="appt-when">
+            <legend><span lang="en">Doctor and time</span><span lang="ms">Doktor dan masa</span></legend>
 
             <fieldset class="field">
-              <legend><span lang="en">Patient status</span><span lang="ms">Status pesakit</span><span class="req" aria-hidden="true">*</span><span class="sr-only"><span lang="en"> (required)</span><span lang="ms"> (wajib)</span></span></legend>
-              <div class="choices choices-2">
-                <label class="choice"><input type="radio" name="patient-status" value="new" required><span class="choice-label"><span lang="en">New patient</span><span lang="ms">Pesakit baharu</span></span></label>
-                <label class="choice"><input type="radio" name="patient-status" value="existing" required><span class="choice-label"><span lang="en">Existing patient</span><span lang="ms">Pesakit sedia ada</span></span></label>
+              <legend><span lang="en">Preferred doctor</span><span lang="ms">Doktor pilihan</span></legend>
+              <div class="choices choices-3">
+                <label class="choice"><input type="radio" name="doctor" value="vinothan"><span><span class="choice-label">Dr. Vinothan Krishnamoorthy</span></span></label>
+                <label class="choice"><input type="radio" name="doctor" value="neesshalini"><span><span class="choice-label">Dr. Neesshalini Bala Raj</span><small><span lang="en">Female doctor · by appointment only</span><span lang="ms">Doktor wanita · dengan janji temu sahaja</span></small></span></label>
+                <label class="choice"><input type="radio" name="doctor" value="none" checked><span class="choice-label"><span lang="en">No preference</span><span lang="ms">Mana-mana doktor</span></span></label>
               </div>
-              <p class="field-error" id="appt-status-error"></p>
+            </fieldset>
+
+            <div class="field">
+              <label for="appt-date"><span lang="en">Preferred appointment date</span><span lang="ms">Tarikh janji temu yang anda mahu</span><span class="req" aria-hidden="true">*</span></label>
+              <p class="hint" id="appt-date-hint"><span lang="en">Open every day, including public holidays. Closed only on Deepavali (2 days).</span><span lang="ms">Buka setiap hari termasuk cuti umum. Tutup pada Hari Deepavali sahaja (2 hari).</span></p>
+              <input type="date" id="appt-date" name="date" required aria-describedby="appt-date-hint">
+              <p class="field-error" id="appt-date-error"></p>
+            </div>
+
+            <fieldset class="field" aria-describedby="appt-time-hint appt-time-error">
+              <legend><span lang="en">Preferred time</span><span lang="ms">Masa yang anda mahu</span><span class="req" aria-hidden="true">*</span><span class="sr-only"><span lang="en"> (required)</span><span lang="ms"> (wajib)</span></span></legend>
+              <p class="hint" id="appt-time-hint"><span lang="en">9:00 AM – 9:30 PM. Break time (2:00 PM – 3:00 PM) is not available.</span><span lang="ms">9.00 pagi – 9.30 malam. Klinik rehat pada 2.00 – 3.00 petang.</span></p>
+              <p class="field-error" id="appt-time-error"></p>
+              <!-- forms.js fills both: people press the buttons, the select carries the value -->
+              <div class="times" id="appt-times"></div>
+              <p class="hint times-key"><span lang="en">Crossed-out times are taken.</span><span lang="ms">Masa yang dipotong sudah penuh.</span></p>
+              <select id="appt-time" name="time" required aria-label="Masa yang anda mahu" data-en-aria-label="Preferred time" data-ms-aria-label="Masa yang anda mahu">
+                <option value="" data-en="Select a time" data-ms="Pilih masa">Pilih masa</option>
+              </select>
             </fieldset>
           </fieldset>
 
@@ -129,33 +139,6 @@
               <p class="field-error" id="appt-other-error"></p>
             </div>
 
-            <div class="cols">
-            <div class="field">
-              <label for="appt-date"><span lang="en">Preferred appointment date</span><span lang="ms">Tarikh janji temu yang anda mahu</span><span class="req" aria-hidden="true">*</span></label>
-              <p class="hint" id="appt-date-hint"><span lang="en">Open every day, including public holidays. Closed only on Deepavali (2 days).</span><span lang="ms">Buka setiap hari termasuk cuti umum. Tutup pada Hari Deepavali sahaja (2 hari).</span></p>
-              <input type="date" id="appt-date" name="date" required aria-describedby="appt-date-hint">
-              <p class="field-error" id="appt-date-error"></p>
-            </div>
-
-            <div class="field">
-              <label for="appt-time"><span lang="en">Preferred time</span><span lang="ms">Masa yang anda mahu</span><span class="req" aria-hidden="true">*</span></label>
-              <p class="hint" id="appt-time-hint"><span lang="en">9:00 AM – 9:30 PM. Break time (2:00 PM – 3:00 PM) is not available.</span><span lang="ms">9.00 pagi – 9.30 malam. Klinik rehat pada 2.00 – 3.00 petang.</span></p>
-              <select id="appt-time" name="time" required aria-describedby="appt-time-hint">
-                <option value="" data-en="Select a time" data-ms="Pilih masa">Pilih masa</option>
-              </select>
-              <p class="field-error" id="appt-time-error"></p>
-            </div>
-            </div>
-
-            <fieldset class="field">
-              <legend><span lang="en">Preferred doctor</span><span lang="ms">Doktor pilihan</span></legend>
-              <div class="choices">
-                <label class="choice"><input type="radio" name="doctor" value="vinothan"><span><span class="choice-label">Dr. Vinothan Krishnamoorthy</span></span></label>
-                <label class="choice"><input type="radio" name="doctor" value="neesshalini"><span><span class="choice-label">Dr. Neesshalini Bala Raj</span><small><span lang="en">Female doctor · by appointment only</span><span lang="ms">Doktor wanita · dengan janji temu sahaja</span></small></span></label>
-                <label class="choice"><input type="radio" name="doctor" value="none" checked><span class="choice-label"><span lang="en">No preference</span><span lang="ms">Mana-mana doktor</span></span></label>
-              </div>
-            </fieldset>
-
             <div class="field">
               <label for="appt-pay"><span lang="en">Payment</span><span lang="ms">Bayaran</span> <span class="optional"><span lang="en">(optional)</span><span lang="ms">(tidak wajib)</span></span></label>
               <!-- Keep the panels in step with panels.html -->
@@ -175,6 +158,34 @@
             </div>
           </fieldset>
 
+          <fieldset class="form-section">
+            <legend><span lang="en">Patient information</span><span lang="ms">Maklumat pesakit</span></legend>
+
+            <div class="cols">
+            <div class="field">
+              <label for="appt-name"><span lang="en">Full name</span><span lang="ms">Nama penuh</span><span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="appt-name" name="name" autocomplete="name" required>
+              <p class="field-error" id="appt-name-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="appt-phone"><span lang="en">Contact number</span><span lang="ms">Nombor telefon</span><span class="req" aria-hidden="true">*</span></label>
+              <input type="tel" id="appt-phone" name="phone" autocomplete="tel" inputmode="tel" required
+                     pattern="\+?[0-9\s\-\(\)]{9,20}" placeholder="cth. 012-345 6789" data-en-placeholder="e.g. 012-345 6789" data-ms-placeholder="cth. 012-345 6789">
+              <p class="field-error" id="appt-phone-error"></p>
+            </div>
+            </div>
+
+            <fieldset class="field">
+              <legend><span lang="en">Patient status</span><span lang="ms">Status pesakit</span><span class="req" aria-hidden="true">*</span><span class="sr-only"><span lang="en"> (required)</span><span lang="ms"> (wajib)</span></span></legend>
+              <div class="choices choices-2">
+                <label class="choice"><input type="radio" name="patient-status" value="new" required><span class="choice-label"><span lang="en">New patient</span><span lang="ms">Pesakit baharu</span></span></label>
+                <label class="choice"><input type="radio" name="patient-status" value="existing" required><span class="choice-label"><span lang="en">Existing patient</span><span lang="ms">Pesakit sedia ada</span></span></label>
+              </div>
+              <p class="field-error" id="appt-status-error"></p>
+            </fieldset>
+          </fieldset>
+
           <div class="form-section">
             <p class="hint" id="appt-privacy"><span lang="en">We collect these details to arrange your visit. Without the fields marked * we cannot arrange it. You can call 07-470 2230 instead. Read our <a href="privacy.html" target="_blank">Privacy notice</a>.</span><span lang="ms">Kami mengumpul butiran ini untuk menguruskan lawatan anda. Tanpa ruangan bertanda *, kami tidak dapat menguruskannya. Anda juga boleh menelefon 07-470 2230. Baca <a href="privacy.html" target="_blank">Notis privasi</a> kami.</span></p>
             <fieldset class="field">
@@ -184,30 +195,30 @@
             </fieldset>
           </div>
 
-          <p class="note form-note"><strong><span lang="en">Please note:</span><span lang="ms">Sila ambil perhatian:</span></strong>
+          <p class="form-note"><strong><span lang="en">Please note:</span><span lang="ms">Sila ambil perhatian:</span></strong>
           <span lang="en">submitting this form does not guarantee an appointment. Your appointment is confirmed only after receiving confirmation from our clinic.</span>
           <span lang="ms">menghantar borang ini belum bermakna janji temu anda disahkan. Janji temu hanya sah selepas anda menerima pengesahan daripada klinik kami.</span></p>
 
+          <div class="recap" id="appt-recap" hidden></div>
           <div class="form-actions">
             <button type="submit" class="btn btn-lg"><span data-icon="calendar"></span><span lang="en">Book this time</span><span lang="ms">Tempah masa ini</span></button>
           </div>
           <p class="field-error" id="appt-book-error" role="alert"></p>
           <p class="form-foot"><span lang="en">Pressing the button holds the time and saves your details for the clinic team. The clinic also gets an email saying a time was booked (date, time, doctor and reference only, not your details).</span><span lang="ms">Apabila butang ditekan, masa itu dikhaskan dan butiran anda disimpan untuk kakitangan klinik. Klinik juga menerima e-mel bahawa satu masa telah ditempah (tarikh, masa, doktor dan rujukan sahaja, bukan butiran anda).</span></p>
         </form>
+    </div>
 
-      </div>
-      <div class="form-aside sticky">
-        <div class="card aside-card">
-        <div class="prose">
+    <div class="book-foot">
+      <div class="prose">
           <p lang="en">We are committed to providing accessible and quality healthcare for you and your family. Complete the appointment request form, and our clinic team will contact you to confirm your booking.</p>
           <p lang="ms">Kami komited untuk menyediakan penjagaan kesihatan yang mudah diakses dan berkualiti untuk anda dan keluarga. Isi borang ini, dan kakitangan klinik akan menghubungi anda untuk mengesahkan janji temu.</p>
         </div>
-        <p class="note"><strong><span lang="en">Prefer to talk?</span><span lang="ms">Mahu bercakap terus dengan kami?</span></strong>
+      <div class="book-help">
+        <p><strong><span lang="en">Prefer to talk?</span><span lang="ms">Mahu bercakap terus dengan kami?</span></strong>
           <span lang="en">Call or WhatsApp</span><span lang="ms">Telefon atau WhatsApp</span> <a class="num" href="tel:+6074702230">07-470 2230</a>,
           <span lang="en">Mon–Sun, 9.00&nbsp;am&nbsp;–&nbsp;9.45&nbsp;pm.</span><span lang="ms">Isnin–Ahad, 9.00&nbsp;pagi&nbsp;–&nbsp;9.45&nbsp;malam.</span></p>
-        <p class="note"><strong><span lang="en">To change or cancel,</span><span lang="ms">Untuk menukar atau membatalkan,</span></strong>
+        <p><strong><span lang="en">To change or cancel,</span><span lang="ms">Untuk menukar atau membatalkan,</span></strong>
           <span lang="en">WhatsApp or call with your name and appointment date.</span><span lang="ms">WhatsApp atau telefon dengan nama dan tarikh janji temu anda.</span></p>
-        </div>
       </div>
     </div>
   </section>

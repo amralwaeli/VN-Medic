@@ -66,6 +66,21 @@ var SLOTS = (function (list) {
   return list;
 })([]);
 
+/* One doctor's next free start times, soonest first, by date: [{ date, slots: ['15:30', '16:00'] }, ...].
+   taken: { '2027-01-15 10:00 vinothan': 1, '2027-01-16': 1 (closed) } (booking.js). Looks `days` ahead, today included, and stops at `count` times. */
+function nextFree(doctor, taken, now, days, count, closedDates) {
+  closedDates = closedDates || CLOSED_DATES;
+  var out = [];
+  for (var d = 0; d < days && count > 0; d++) {
+    var date = new Date(Date.parse(now.slice(0, 10)) + d * 86400000).toISOString().slice(0, 10);
+    if (closedDates.indexOf(date) !== -1 || taken[date]) continue;
+    var slots = SLOTS.filter(function (s) { return !slotPassed(date, s, now) && !taken[date + ' ' + s + ' ' + doctor]; }).slice(0, count);
+    count -= slots.length;
+    if (slots.length) out.push({ date: date, slots: slots });
+  }
+  return out;
+}
+
 /* '13:30' -> ['1:30 PM', '1.30 tengah hari'] */
 function slotLabel(slot) {
   var h = Number(slot.slice(0, 2)), mm = slot.slice(3), h12 = h % 12 || 12;
@@ -73,6 +88,12 @@ function slotLabel(slot) {
     h12 + '.' + mm + (h < 12 ? ' pagi' : h < 14 ? ' tengah hari' : h < 19 ? ' petang' : ' malam')];
 }
 
+/* '3.30 petang' -> the time large, the part of the day under it (the .slot buttons on the home page and the appointment form) */
+function twoLines(label) {
+  var i = label.indexOf(' ');
+  return '<b>' + label.slice(0, i) + '</b> <small>' + label.slice(i + 1) + '</small>';
+}
+
 if (typeof module !== 'undefined') {
-  module.exports = { CLOSED_DATES: CLOSED_DATES, malaysiaNow: malaysiaNow, clinicStatus: clinicStatus, clinicNow: clinicNow, slotPassed: slotPassed, SLOTS: SLOTS, slotLabel: slotLabel };
+  module.exports = { CLOSED_DATES: CLOSED_DATES, malaysiaNow: malaysiaNow, clinicStatus: clinicStatus, clinicNow: clinicNow, slotPassed: slotPassed, SLOTS: SLOTS, slotLabel: slotLabel, nextFree: nextFree };
 }

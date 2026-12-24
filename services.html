@@ -14,9 +14,11 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/figtree-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/scenes.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/content.css">
 <script>(function(d,l){try{l=/[?&]lang=(ms|en)\b/.exec(location.search);l=l&&l[1];if(l)localStorage.setItem('vnLang',l);else l=localStorage.getItem('vnLang')}catch(e){}if(l==='en'){d.classList.remove('lang-ms');d.lang='en'}})(document.documentElement)</script>
 <script src="assets/js/status.js" defer></script>
 <script src="assets/js/main.js" defer></script>
@@ -26,222 +28,173 @@
 <header id="site-header"></header>
 
 <main id="main" tabindex="-1">
-  <section class="band services-lead" aria-labelledby="services-h1">
-    <div class="wrap grid">
-      <div class="lead-text">
-        <p class="eyebrow"><span lang="en">Klinik VN Medic</span><span lang="ms">Klinik VN Medic</span></p>
-        <h1 id="services-h1" class="t-64"><span lang="en">Our services</span><span lang="ms">Perkhidmatan kami</span></h1>
-        <p class="t-24 mt-m"><span lang="en">Primary care for the whole family, plus health screening and corporate medical services.</span><span lang="ms">Penjagaan primer untuk seluruh keluarga, serta saringan kesihatan dan perkhidmatan perubatan korporat.</span></p>
-        <h2 class="t-24 gap"><span lang="en">Health screening packages</span><span lang="ms">Pakej saringan kesihatan</span></h2>
-        <div class="lead-prices">
-          <a href="#packages"><span><span lang="en">A · Basic<span class="hide-sm"> plan</span></span><span lang="ms">A · Asas</span></span> <b>RM 79</b></a>
-          <a href="#packages"><span><span lang="en">B · Standard<span class="hide-sm"> plan</span></span><span lang="ms">B · Standard</span></span> <b>RM 150</b></a>
-          <a href="#packages"><span><span lang="en">C · Premium<span class="hide-sm"> plan</span></span><span lang="ms">C · Premium</span></span> <b>RM 250</b></a>
-        </div>
-      </div>
-      <figure class="photo">
-        <img src="assets/img/gallery/medication-dispensary-720.webp" srcset="assets/img/gallery/medication-dispensary-720.webp 720w, assets/img/gallery/medication-dispensary.webp 900w" sizes="(min-width: 960px) 38vw, (min-width: 600px) 92vw, 50vw" width="900" height="1200" fetchpriority="high"
-             alt="Rak kayu berisi ubat-ubatan yang tersusun kemas"
-             data-en-alt="Wooden shelves stocked with neatly organised medicines"
-             data-ms-alt="Rak kayu berisi ubat-ubatan yang tersusun kemas">
-        <figcaption><span lang="en">Medication dispensary</span><span lang="ms">Dispensari ubat</span></figcaption>
-      </figure>
+  <section class="sv-top" aria-labelledby="services-h1">
+    <div>
+      <div class="page-head"><div class="wrap">
+        <h1 id="services-h1"><span lang="en">Our services</span><span lang="ms">Perkhidmatan kami</span></h1>
+        <p><span lang="en">Primary care for the whole family, plus health screening and corporate medical services.</span><span lang="ms">Penjagaan primer untuk seluruh keluarga, serta saringan kesihatan dan perkhidmatan perubatan korporat.</span></p>
+      </div></div>
+      <nav class="sv-prices" aria-labelledby="prices-title">
+        <p id="prices-title"><span lang="en">Health screening packages</span><span lang="ms">Pakej saringan kesihatan</span></p>
+        <ul role="list">
+          <li><a href="#packages" data-gf-pick="a"><span class="plan">A<span class="sr-only">, </span> <span class="plan-name"><span lang="en">Basic</span><span lang="ms">Asas</span></span></span> <span class="price num"><small>RM</small>79</span> <span class="go"><span lang="en">See tests</span><span lang="ms">Lihat ujian</span></span></a></li>
+          <li><a href="#packages" data-gf-pick="b"><span class="plan">B<span class="sr-only">, </span> <span class="plan-name"><span lang="en">Standard</span><span lang="ms">Standard</span></span></span> <span class="price num"><small>RM</small>150</span> <span class="go"><span lang="en">See tests</span><span lang="ms">Lihat ujian</span></span></a></li>
+          <li><a href="#packages" data-gf-pick="c"><span class="plan">C<span class="sr-only">, </span> <span class="plan-name"><span lang="en">Premium</span><span lang="ms">Premium</span></span></span> <span class="price num"><small>RM</small>250</span> <span class="go"><span lang="en">See tests</span><span lang="ms">Lihat ujian</span></span></a></li>
+        </ul>
+      </nav>
     </div>
+    <figure class="cap-photo">
+      <img src="assets/img/gallery/medication-dispensary-720.webp" srcset="assets/img/gallery/medication-dispensary-720.webp 720w, assets/img/gallery/medication-dispensary.webp 900w" sizes="(min-width: 960px) 38vw, 100vw" width="900" height="1200" fetchpriority="high" style="object-position: 50% 58%"
+           alt="Rak kayu berisi ubat-ubatan yang tersusun kemas"
+           data-en-alt="Wooden shelves stocked with neatly organised medicines"
+           data-ms-alt="Rak kayu berisi ubat-ubatan yang tersusun kemas">
+      <figcaption><span lang="en">Medication dispensary</span><span lang="ms">Dispensari ubat</span></figcaption>
+    </figure>
   </section>
 
-  <section class="sec first services-list" aria-labelledby="index-title">
-    <div class="wrap grid">
-      <div class="left sticky">
-        <h2 id="index-title" class="t-24"><span lang="en">Fourteen services, seven areas of care</span><span lang="ms">Empat belas perkhidmatan, tujuh bidang penjagaan</span></h2>
+  <section class="sec" aria-labelledby="index-title">
+    <div class="wrap">
+      <div class="sv-index">
+        <h2 id="index-title"><span lang="en">What we treat and check</span><span lang="ms">Apa yang kami rawat dan periksa</span></h2>
         <nav aria-label="Kategori perkhidmatan" data-en-aria-label="Service categories" data-ms-aria-label="Kategori perkhidmatan">
-          <ul class="jump card jump-card">
-            <li><a href="#acute"><span data-icon="thermometer"></span><span lang="en">Acute &amp; general care</span><span lang="ms">Rawatan akut &amp; am</span></a></li>
-            <li><a href="#chronic"><span data-icon="heartpulse"></span><span lang="en">Chronic disease</span><span lang="ms">Penyakit kronik</span></a></li>
-            <li><a href="#women"><span data-icon="baby"></span><span lang="en">Women’s &amp; maternal health</span><span lang="ms">Kesihatan wanita &amp; ibu</span></a></li>
-            <li><a href="#screening"><span data-icon="flask"></span><span lang="en">Screening &amp; diagnostics</span><span lang="ms">Saringan &amp; diagnostik</span></a></li>
-            <li><a href="#vaccinations"><span data-icon="syringe"></span><span lang="en">Vaccinations</span><span lang="ms">Vaksinasi</span></a></li>
-            <li><a href="#procedures"><span data-icon="bandage"></span><span lang="en">Minor procedures &amp; wound care</span><span lang="ms">Prosedur kecil &amp; rawatan luka</span></a></li>
-            <li><a href="#corporate"><span data-icon="briefcase"></span><span lang="en">Corporate &amp; pre-employment</span><span lang="ms">Korporat &amp; prapekerjaan</span></a></li>
-            <li><a href="#packages"><span data-icon="calendar"></span><span lang="en">Health screening packages</span><span lang="ms">Pakej saringan kesihatan</span></a></li>
+          <ul role="list">
+            <li><a href="#acute"><span lang="en">Acute &amp; general care</span><span lang="ms">Rawatan akut &amp; am</span></a></li>
+            <li><a href="#chronic"><span lang="en">Chronic disease</span><span lang="ms">Penyakit kronik</span></a></li>
+            <li><a href="#women"><span lang="en">Women’s &amp; maternal health</span><span lang="ms">Kesihatan wanita &amp; ibu</span></a></li>
+            <li><a href="#screening"><span lang="en">Screening &amp; diagnostics</span><span lang="ms">Saringan &amp; diagnostik</span></a></li>
+            <li><a href="#vaccinations"><span lang="en">Vaccinations</span><span lang="ms">Vaksinasi</span></a></li>
+            <li><a href="#procedures"><span lang="en">Minor procedures &amp; wound care</span><span lang="ms">Prosedur kecil &amp; rawatan luka</span></a></li>
+            <li><a href="#corporate"><span lang="en">Corporate &amp; pre-employment</span><span lang="ms">Korporat &amp; prapekerjaan</span></a></li>
           </ul>
         </nav>
       </div>
 
-      <div class="right">
-        <section class="card svc-group" id="acute" aria-labelledby="acute-title">
-          <h3 id="acute-title" class="group-h"><span class="ico"><span data-icon="thermometer"></span></span><span lang="en">Acute &amp; general care</span><span lang="ms">Rawatan akut &amp; am</span></h3>
-          <ul class="svc-list" role="list">
-            <li class="svc"><details><summary class="svc-grid">
-              <span class="svc-name"><span lang="en">General consultation</span><span lang="ms">Konsultasi am</span></span>
-              <span class="svc-line"><span lang="en">Everyday illnesses, for patients of all ages.</span><span lang="ms">Penyakit biasa, untuk semua peringkat umur.</span></span>
-              <span class="svc-chev"><span data-icon="down"></span></span>
-            </summary><div class="svc-more">
-              <p><span lang="en">Assessment and treatment of everyday illnesses for patients of all ages, from childhood fevers to adult health concerns.</span><span lang="ms">Pemeriksaan dan rawatan penyakit biasa untuk semua peringkat umur, daripada demam kanak-kanak hingga masalah kesihatan orang dewasa.</span></p>
-            </div></details></li>
-            <li class="svc"><div class="svc-grid">
-              <span class="svc-name"><span lang="en">Dengue test</span><span lang="ms">Ujian denggi</span></span>
-              <span class="svc-line"><span lang="en">Dengue test if you have a fever. A negative test does not always rule out dengue. If the fever continues, see a doctor again. Go to hospital for severe stomach pain, repeated vomiting, bleeding gums or nose, or drowsiness, even after the fever drops.</span><span lang="ms">Ujian denggi jika anda demam. Keputusan negatif tidak semestinya menolak denggi. Jika demam berterusan, berjumpa doktor semula. Pergi ke hospital jika sakit perut teruk, muntah berulang, gusi atau hidung berdarah, atau terlalu mengantuk, walaupun demam sudah reda.</span></span>
-            </div></li>
-          </ul>
-          <p class="mt-m"><a class="link" href="appointment.html?type=general"><span lang="en">Book a general consultation</span><span lang="ms">Buat janji temu konsultasi am</span></a></p>
-        </section>
+      <section class="area" id="acute" aria-labelledby="acute-title">
+        <h3 id="acute-title"><span lang="en">Acute &amp; general care</span><span lang="ms">Rawatan akut &amp; am</span></h3>
+        <dl>
+          <div><dt><span lang="en">General consultation</span><span lang="ms">Konsultasi am</span></dt>
+            <dd><span lang="en">Assessment and treatment of everyday illnesses for patients of all ages, from childhood fevers to adult health concerns.</span><span lang="ms">Pemeriksaan dan rawatan penyakit biasa untuk semua peringkat umur, daripada demam kanak-kanak hingga masalah kesihatan orang dewasa.</span></dd></div>
+          <div><dt><span lang="en">Dengue test</span><span lang="ms">Ujian denggi</span></dt>
+            <dd><span lang="en">Dengue test if you have a fever. A negative test does not always rule out dengue. If the fever continues, see a doctor again.</span><span lang="ms">Ujian denggi jika anda demam. Keputusan negatif tidak semestinya menolak denggi. Jika demam berterusan, berjumpa doktor semula.</span></dd>
+            <dd class="act"><span lang="en">Go to hospital for severe stomach pain, repeated vomiting, bleeding gums or nose, or drowsiness, even after the fever drops.</span><span lang="ms">Pergi ke hospital jika sakit perut teruk, muntah berulang, gusi atau hidung berdarah, atau terlalu mengantuk, walaupun demam sudah reda.</span></dd></div>
+        </dl>
+        <a class="link" href="appointment.html?type=general"><span lang="en">Book a general consultation</span><span lang="ms">Buat janji temu konsultasi am</span></a>
+      </section>
 
-        <section class="card svc-group" id="chronic" aria-labelledby="chronic-title">
-          <h3 id="chronic-title" class="group-h"><span class="ico"><span data-icon="heartpulse"></span></span><span lang="en">Chronic disease management</span><span lang="ms">Pengurusan penyakit kronik</span></h3>
-          <ul class="svc-list" role="list">
-            <li class="svc"><details><summary class="svc-grid">
-              <span class="svc-name"><span lang="en">Chronic illness management</span><span lang="ms">Pengurusan penyakit kronik</span></span>
-              <span class="svc-line"><span lang="en">Hypertension, diabetes, hyperlipidaemia and asthma.</span><span lang="ms">Darah tinggi, kencing manis, kolesterol tinggi dan asma.</span></span>
-              <span class="svc-chev"><span data-icon="down"></span></span>
-            </summary><div class="svc-more">
-              <p><span lang="en">Continuous, structured monitoring and personalised care plans for conditions such as hypertension, diabetes, hyperlipidaemia, and asthma.</span><span lang="ms">Pemantauan berterusan dan berstruktur serta pelan rawatan yang disesuaikan dengan setiap pesakit untuk penyakit seperti darah tinggi (hipertensi), kencing manis (diabetes), kolesterol tinggi (hiperlipidemia) dan asma.</span></p>
-            </div></details></li>
-          </ul>
-          <p class="mt-m"><a class="link" href="appointment.html?type=chronic"><span lang="en">Book a chronic disease follow-up</span><span lang="ms">Buat janji temu susulan penyakit kronik</span></a></p>
-        </section>
+      <section class="area" id="chronic" aria-labelledby="chronic-title">
+        <h3 id="chronic-title"><span lang="en">Chronic disease management</span><span lang="ms">Pengurusan penyakit kronik</span></h3>
+        <dl>
+          <div><dt><span lang="en">Hypertension, diabetes, hyperlipidaemia and asthma</span><span lang="ms">Darah tinggi, kencing manis, kolesterol tinggi dan asma</span></dt>
+            <dd><span lang="en">Continuous, structured monitoring and personalised care plans for conditions such as hypertension, diabetes, hyperlipidaemia, and asthma.</span><span lang="ms">Pemantauan berterusan dan berstruktur serta pelan rawatan yang disesuaikan dengan setiap pesakit untuk penyakit seperti darah tinggi (hipertensi), kencing manis (diabetes), kolesterol tinggi (hiperlipidemia) dan asma.</span></dd></div>
+        </dl>
+        <a class="link" href="appointment.html?type=chronic"><span lang="en">Book a chronic disease follow-up</span><span lang="ms">Buat janji temu susulan penyakit kronik</span></a>
+      </section>
 
-        <section class="card svc-group" id="women" aria-labelledby="women-title">
-          <h3 id="women-title" class="group-h"><span class="ico"><span data-icon="baby"></span></span><span lang="en">Women’s &amp; maternal health</span><span lang="ms">Kesihatan wanita &amp; ibu</span></h3>
-          <ul class="svc-list" role="list">
-            <li class="svc"><details><summary class="svc-grid">
-              <span class="svc-name"><span lang="en">Antenatal and postnatal care</span><span lang="ms">Penjagaan ibu mengandung dan selepas bersalin (antenatal dan postnatal)</span></span>
-              <span class="svc-line"><span lang="en">Pregnancy monitoring and care after delivery.</span><span lang="ms">Pemantauan kehamilan dan penjagaan selepas bersalin.</span></span>
-              <span class="svc-chev"><span data-icon="down"></span></span>
-            </summary><div class="svc-more">
-              <p><span lang="en">Comprehensive maternal health consultations, physical examinations, routine pregnancy monitoring, and post-delivery care for mother and child.</span><span lang="ms">Konsultasi kesihatan ibu yang menyeluruh, pemeriksaan fizikal, pemantauan kehamilan secara rutin serta penjagaan selepas bersalin untuk ibu dan anak.</span></p>
-            </div></details></li>
-            <li class="svc"><details><summary class="svc-grid">
-              <span class="svc-name"><span lang="en">Pap smear screening</span><span lang="ms">Saringan Pap smear</span></span>
-              <span class="svc-line"><span lang="en">Cervical screening for abnormal cells.</span><span lang="ms">Saringan pangkal rahim (serviks) untuk mengesan sel yang tidak normal.</span></span>
-              <span class="svc-chev"><span data-icon="down"></span></span>
-            </summary><div class="svc-more">
-              <p><span lang="en">Screening for abnormal cells on the cervix, before they become cancer. An abnormal result needs follow-up tests.</span><span lang="ms">Saringan sel tidak normal pada serviks, sebelum menjadi kanser. Keputusan tidak normal memerlukan ujian susulan.</span></p>
-            </div></details></li>
-            <li class="svc"><div class="svc-grid">
-              <span class="svc-name"><span lang="en">Urine pregnancy test</span><span lang="ms">Ujian kehamilan (air kencing)</span></span>
-              <span class="svc-line"><span lang="en">To confirm pregnancy.</span><span lang="ms">Untuk mengesahkan kehamilan.</span></span>
-            </div></li>
-            <li class="svc"><details><summary class="svc-grid">
-              <span class="svc-name"><span lang="en">Family planning</span><span lang="ms">Perancang keluarga</span></span>
-              <span class="svc-line"><span lang="en">Contraception, fertility and pre-pregnancy advice.</span><span lang="ms">Nasihat tentang pencegahan kehamilan, kesuburan dan persediaan sebelum hamil.</span></span>
-              <span class="svc-chev"><span data-icon="down"></span></span>
-            </summary><div class="svc-more">
-              <p><span lang="en">Advice on contraception methods, fertility methods and pre-pregnancy care.</span><span lang="ms">Nasihat tentang kaedah mencegah kehamilan (kontraseptif), kesuburan dan persediaan sebelum hamil.</span></p>
-            </div></details></li>
-          </ul>
-          <p class="mt-m"><a class="link" href="appointment.html?type=maternity"><span lang="en">Book a maternity appointment</span><span lang="ms">Buat janji temu ibu mengandung</span></a></p>
-        </section>
+      <section class="area" id="women" aria-labelledby="women-title">
+        <h3 id="women-title"><span lang="en">Women’s &amp; maternal health</span><span lang="ms">Kesihatan wanita &amp; ibu</span></h3>
+        <dl>
+          <div><dt><span lang="en">Antenatal and postnatal care</span><span lang="ms">Penjagaan ibu mengandung dan selepas bersalin (antenatal dan postnatal)</span></dt>
+            <dd><span lang="en">Comprehensive maternal health consultations, physical examinations, routine pregnancy monitoring, and post-delivery care for mother and child.</span><span lang="ms">Konsultasi kesihatan ibu yang menyeluruh, pemeriksaan fizikal, pemantauan kehamilan secara rutin serta penjagaan selepas bersalin untuk ibu dan anak.</span></dd></div>
+          <div><dt><span lang="en">Pap smear screening</span><span lang="ms">Saringan Pap smear</span></dt>
+            <dd><span lang="en">Screening for abnormal cells on the cervix, before they become cancer. An abnormal result needs follow-up tests.</span><span lang="ms">Saringan sel tidak normal pada pangkal rahim (serviks), sebelum menjadi kanser. Keputusan tidak normal memerlukan ujian susulan.</span></dd></div>
+          <div><dt><span lang="en">Urine pregnancy test</span><span lang="ms">Ujian kehamilan (air kencing)</span></dt>
+            <dd><span lang="en">To confirm pregnancy.</span><span lang="ms">Untuk mengesahkan kehamilan.</span></dd></div>
+          <div><dt><span lang="en">Family planning</span><span lang="ms">Perancang keluarga</span></dt>
+            <dd><span lang="en">Advice on contraception methods, fertility methods and pre-pregnancy care.</span><span lang="ms">Nasihat tentang kaedah mencegah kehamilan (kontraseptif), kesuburan dan persediaan sebelum hamil.</span></dd></div>
+        </dl>
+        <a class="link" href="appointment.html?type=maternity"><span lang="en">Book a maternity appointment</span><span lang="ms">Buat janji temu ibu mengandung</span></a>
+      </section>
 
-        <section class="card svc-group" id="screening" aria-labelledby="screening-title">
-          <h3 id="screening-title" class="group-h"><span class="ico"><span data-icon="flask"></span></span><span lang="en">Screening &amp; diagnostics</span><span lang="ms">Saringan &amp; diagnostik</span></h3>
-          <ul class="svc-list" role="list">
-            <li class="svc"><details><summary class="svc-grid">
-              <span class="svc-name"><span lang="en">General health screening programme</span><span lang="ms">Program saringan kesihatan am</span></span>
-              <span class="svc-line"><span lang="en">Packages for individuals and corporate teams.</span><span lang="ms">Pakej untuk individu dan pekerja syarikat.</span></span>
-              <span class="svc-chev"><span data-icon="down"></span></span>
-            </summary><div class="svc-more">
-              <p><span lang="en">Health screening for individuals and corporate teams, with blood and urine tests. Ask us about a physical exam and health risk assessment.</span><span lang="ms">Saringan kesihatan untuk individu dan pekerja syarikat, dengan ujian darah dan air kencing. Tanya kami tentang pemeriksaan fizikal dan penilaian risiko kesihatan.</span></p>
-              <a class="link link-down" href="#packages"><span lang="en">What each package includes</span><span lang="ms">Kandungan setiap pakej</span></a>
-            </div></details></li>
-            <li class="svc"><details><summary class="svc-grid">
-              <span class="svc-name"><span lang="en">Blood investigation and urine test</span><span lang="ms">Ujian darah dan air kencing</span></span>
-              <span class="svc-line"><span lang="en">Blood chemistry, haematology and urinalysis.</span><span lang="ms">Kimia darah, hematologi dan urinalisis.</span></span>
-              <span class="svc-chev"><span data-icon="down"></span></span>
-            </summary><div class="svc-more">
-              <p><span lang="en">Laboratory testing for blood chemistry, haematology and urinalysis.</span><span lang="ms">Ujian makmal untuk kimia darah, hematologi dan urinalisis.</span></p>
-            </div></details></li>
-            <li class="svc"><details><summary class="svc-grid">
-              <span class="svc-name">ECG</span>
-              <span class="svc-line"><span lang="en">Resting electrocardiogram, done at the clinic. Chest pain now? Call 999.</span><span lang="ms">Elektrokardiogram semasa rehat, dilakukan di klinik. Sakit dada sekarang? Hubungi 999.</span></span>
-              <span class="svc-chev"><span data-icon="down"></span></span>
-            </summary><div class="svc-more">
-              <p><span lang="en">A resting ECG records your heart’s electrical activity during a health check or when our doctor advises it. A normal result does not rule out heart disease. If chest pain does not go away, spreads, or comes with sweating or breathlessness, call 999. Do not come to the clinic.</span><span lang="ms">ECG semasa rehat merekodkan aktiviti elektrik jantung semasa pemeriksaan kesihatan atau apabila doktor kami menasihatkannya. Keputusan normal tidak menolak kemungkinan penyakit jantung. Jika sakit dada berterusan, merebak, atau disertai peluh atau sesak nafas, hubungi 999. Jangan datang ke klinik.</span></p>
-            </div></details></li>
-            <li class="svc"><details><summary class="svc-grid">
-              <span class="svc-name"><span lang="en">Ultrasound (USG)</span><span lang="ms">Ultrabunyi (USG)</span></span>
-              <span class="svc-line"><span lang="en">Ultrasound scan, done at the clinic.</span><span lang="ms">Imbasan ultrabunyi, dilakukan di klinik.</span></span>
-              <span class="svc-chev"><span data-icon="down"></span></span>
-            </summary><div class="svc-more">
-              <p><span lang="en">Package B includes an ECG or a USG. Package C includes both.</span><span lang="ms">Pakej B termasuk ECG atau USG. Pakej C termasuk kedua-duanya.</span></p>
-            </div></details></li>
-          </ul>
-          <p class="mt-m"><a class="link" href="appointment.html?type=screening"><span lang="en">Book a health screening</span><span lang="ms">Buat janji temu saringan kesihatan</span></a></p>
-        </section>
+      <section class="area" id="screening" aria-labelledby="screening-title">
+        <h3 id="screening-title"><span lang="en">Screening &amp; diagnostics</span><span lang="ms">Saringan &amp; diagnostik</span></h3>
+        <figure class="cap-photo">
+          <img src="assets/img/gallery/consultation-room-crop.webp" width="630" height="787" loading="lazy" style="object-position: 50% 45%"
+               alt="Mesin ultrabunyi di sebelah katil pemeriksaan dalam bilik konsultasi"
+               data-en-alt="Ultrasound machine beside the examination bed in the consultation room"
+               data-ms-alt="Mesin ultrabunyi di sebelah katil pemeriksaan dalam bilik konsultasi">
+          <figcaption><span lang="en">Ultrasound, in the consultation room</span><span lang="ms">Ultrabunyi, di bilik konsultasi</span></figcaption>
+        </figure>
+        <dl>
+          <div><dt><span lang="en">General health screening programme</span><span lang="ms">Program saringan kesihatan am</span></dt>
+            <dd><span lang="en">Health screening for individuals and corporate teams, with blood and urine tests. Ask us about a physical exam and health risk assessment.</span><span lang="ms">Saringan kesihatan untuk individu dan pekerja syarikat, dengan ujian darah dan air kencing. Tanya kami tentang pemeriksaan fizikal dan penilaian risiko kesihatan.</span></dd>
+            <dd><a class="link" href="#packages"><span lang="en">What each package includes</span><span lang="ms">Kandungan setiap pakej</span></a></dd></div>
+          <div><dt><span lang="en">Blood investigation and urine test</span><span lang="ms">Ujian darah dan air kencing</span></dt>
+            <dd><span lang="en">Laboratory testing for blood chemistry, haematology and urinalysis.</span><span lang="ms">Ujian makmal untuk kimia darah, hematologi dan urinalisis.</span></dd></div>
+          <div><dt>ECG</dt>
+            <dd><span lang="en">A resting electrocardiogram, done at the clinic. It records your heart’s electrical activity during a health check or when our doctor advises it. A normal result does not rule out heart disease.</span><span lang="ms">Elektrokardiogram semasa rehat, dilakukan di klinik. Ujian ini merekodkan aktiviti elektrik jantung semasa pemeriksaan kesihatan atau apabila doktor kami menasihatkannya. Keputusan normal tidak menolak kemungkinan penyakit jantung.</span></dd>
+            <dd class="act"><span lang="en">Chest pain now? If it does not go away, spreads, or comes with sweating or breathlessness, call <a class="num" href="tel:999">999</a>. Do not come to the clinic.</span><span lang="ms">Sakit dada sekarang? Jika berterusan, merebak, atau disertai peluh atau sesak nafas, hubungi <a class="num" href="tel:999">999</a>. Jangan datang ke klinik.</span></dd></div>
+          <div><dt><span lang="en">Ultrasound (USG)</span><span lang="ms">Ultrabunyi (USG)</span></dt>
+            <dd><span lang="en">Ultrasound scan, done at the clinic. Package B includes an ECG or a USG. Package C includes both.</span><span lang="ms">Imbasan ultrabunyi, dilakukan di klinik. Pakej B termasuk ECG atau USG. Pakej C termasuk kedua-duanya.</span></dd></div>
+        </dl>
+        <a class="link" href="appointment.html?type=screening"><span lang="en">Book a health screening</span><span lang="ms">Buat janji temu saringan kesihatan</span></a>
+      </section>
 
-        <section class="card svc-group" id="vaccinations" aria-labelledby="vaccinations-title">
-          <h3 id="vaccinations-title" class="group-h"><span class="ico"><span data-icon="syringe"></span></span><span lang="en">Vaccinations</span><span lang="ms">Vaksinasi</span></h3>
-          <ul class="svc-list" role="list">
-            <li class="svc"><details><summary class="svc-grid">
-              <span class="svc-name"><span lang="en">Immunisation and vaccination</span><span lang="ms">Imunisasi dan vaksinasi</span></span>
-              <span class="svc-line"><span lang="en">Travel, routine adult, flu and corporate drives.</span><span lang="ms">Perjalanan, rutin dewasa, influenza dan program korporat.</span></span>
-              <span class="svc-chev"><span data-icon="down"></span></span>
-            </summary><div class="svc-more">
-              <p><span lang="en">Travel vaccines, routine adult immunisations, seasonal flu shots, and corporate vaccination drives.</span><span lang="ms">Vaksin perjalanan, imunisasi rutin dewasa, suntikan influenza bermusim dan program vaksinasi korporat.</span></p>
-            </div></details></li>
-          </ul>
-          <p class="mt-m"><a class="link" href="appointment.html?type=vaccination"><span lang="en">Book a vaccination</span><span lang="ms">Buat janji temu vaksinasi</span></a></p>
-        </section>
+      <section class="area" id="vaccinations" aria-labelledby="vaccinations-title">
+        <h3 id="vaccinations-title"><span lang="en">Vaccinations</span><span lang="ms">Vaksinasi</span></h3>
+        <dl>
+          <div><dt><span lang="en">Immunisation and vaccination</span><span lang="ms">Imunisasi dan vaksinasi</span></dt>
+            <dd><span lang="en">Travel vaccines, routine adult immunisations, seasonal flu shots, and corporate vaccination drives.</span><span lang="ms">Vaksin perjalanan, imunisasi rutin dewasa, suntikan influenza bermusim dan program vaksinasi korporat.</span></dd></div>
+        </dl>
+        <a class="link" href="appointment.html?type=vaccination"><span lang="en">Book a vaccination</span><span lang="ms">Buat janji temu vaksinasi</span></a>
+      </section>
 
-        <section class="card svc-group" id="procedures" aria-labelledby="procedures-title">
-          <h3 id="procedures-title" class="group-h"><span class="ico"><span data-icon="bandage"></span></span><span lang="en">Minor procedures &amp; wound care</span><span lang="ms">Prosedur kecil &amp; rawatan luka</span></h3>
-          <figure class="photo" style="--pos: 50% 62%">
-            <img src="assets/img/gallery/treatment-room-720.webp" srcset="assets/img/gallery/treatment-room-720.webp 720w, assets/img/gallery/treatment-room.webp 810w" sizes="(min-width: 960px) 55vw, (min-width: 600px) 92vw, 50vw" width="810" height="1080" loading="lazy"
-                 alt="Bilik rawatan dengan katil pemeriksaan, tangga kecil dan peralatan perubatan"
-                 data-en-alt="Treatment room with an examination bed, step stool and medical equipment"
-                 data-ms-alt="Bilik rawatan dengan katil pemeriksaan, tangga kecil dan peralatan perubatan">
-            <figcaption><span lang="en">Treatment room</span><span lang="ms">Bilik rawatan</span></figcaption>
-          </figure>
-          <ul class="svc-list" role="list">
-            <li class="svc"><details><summary class="svc-grid">
-              <span class="svc-name"><span lang="en">Wound care</span><span lang="ms">Rawatan luka</span></span>
-              <span class="svc-line"><span lang="en">Cleaning, dressing and follow-up of wounds.</span><span lang="ms">Cuci dan balut luka, serta rawatan susulan.</span></span>
-              <span class="svc-chev"><span data-icon="down"></span></span>
-            </summary><div class="svc-more">
-              <p><span lang="en">Assessment, treatment, cleaning, dressing, monitoring and management of wounds to promote healing, prevent infection and reduce complications.</span><span lang="ms">Penilaian, rawatan, pembersihan, pembalutan, pemantauan dan pengurusan luka untuk membantu penyembuhan, mencegah jangkitan dan mengurangkan komplikasi.</span></p>
-            </div></details></li>
-          </ul>
-          <p class="mt-m"><a class="link" href="appointment.html?type=wound"><span lang="en">Book wound care</span><span lang="ms">Buat janji temu rawatan luka</span></a></p>
-          <p class="group-note"><span lang="en">Need a minor procedure? WhatsApp us to check whether it can be done at our clinic.</span><span lang="ms">Perlukan prosedur kecil? WhatsApp kami untuk menyemak sama ada ia boleh dilakukan di klinik kami.</span></p>
-          <p class="mt-m"><a class="btn btn-wa btn-sm" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span lang="en">Ask on WhatsApp</span><span lang="ms">Tanya di WhatsApp</span></a></p>
-        </section>
+      <section class="area" id="procedures" aria-labelledby="procedures-title">
+        <h3 id="procedures-title"><span lang="en">Minor procedures &amp; wound care</span><span lang="ms">Prosedur kecil &amp; rawatan luka</span></h3>
+        <figure class="cap-photo">
+          <img src="assets/img/gallery/treatment-room-720.webp" srcset="assets/img/gallery/treatment-room-720.webp 720w, assets/img/gallery/treatment-room.webp 810w" sizes="(min-width: 960px) 30vw, 100vw" width="810" height="1080" loading="lazy" style="object-position: 50% 62%"
+               alt="Bilik rawatan dengan katil pemeriksaan, tangga kecil dan peralatan perubatan"
+               data-en-alt="Treatment room with an examination bed, step stool and medical equipment"
+               data-ms-alt="Bilik rawatan dengan katil pemeriksaan, tangga kecil dan peralatan perubatan">
+          <figcaption><span lang="en">Treatment room</span><span lang="ms">Bilik rawatan</span></figcaption>
+        </figure>
+        <dl>
+          <div><dt><span lang="en">Wound care</span><span lang="ms">Rawatan luka</span></dt>
+            <dd><span lang="en">Assessment, treatment, cleaning, dressing, monitoring and management of wounds to promote healing, prevent infection and reduce complications.</span><span lang="ms">Penilaian, rawatan, pembersihan, pembalutan, pemantauan dan pengurusan luka untuk membantu penyembuhan, mencegah jangkitan dan mengurangkan komplikasi.</span></dd></div>
+          <div><dt><span lang="en">Minor procedures</span><span lang="ms">Prosedur kecil</span></dt>
+            <dd><span lang="en">Need a minor procedure? WhatsApp us to check whether it can be done at our clinic.</span><span lang="ms">Perlukan prosedur kecil? WhatsApp kami untuk menyemak sama ada ia boleh dilakukan di klinik kami.</span></dd>
+            <dd><a class="btn btn-line btn-sm" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span lang="en">Ask on WhatsApp</span><span lang="ms">Tanya di WhatsApp</span></a></dd></div>
+        </dl>
+        <a class="link" href="appointment.html?type=wound"><span lang="en">Book wound care</span><span lang="ms">Buat janji temu rawatan luka</span></a>
+      </section>
 
-        <section class="card svc-group" id="corporate" aria-labelledby="corporate-title">
-          <h3 id="corporate-title" class="group-h"><span class="ico"><span data-icon="briefcase"></span></span><span lang="en">Corporate &amp; pre-employment</span><span lang="ms">Korporat &amp; prapekerjaan</span></h3>
-          <ul class="svc-list" role="list">
-            <li class="svc"><details><summary class="svc-grid">
-              <span class="svc-name"><span lang="en">Pre-employment check-ups</span><span lang="ms">Pemeriksaan prapekerjaan</span></span>
-              <span class="svc-line"><span lang="en">Medical assessments for foreign workers.</span><span lang="ms">Penilaian perubatan untuk pekerja asing.</span></span>
-              <span class="svc-chev"><span data-icon="down"></span></span>
-            </summary><div class="svc-more">
-              <p><span lang="en">Offered to foreign workers who require general medical assessments before commencing employment, subject to the relevant employer and regulatory requirements.</span><span lang="ms">Ditawarkan kepada pekerja asing yang memerlukan penilaian perubatan am sebelum memulakan pekerjaan, tertakluk kepada keperluan majikan dan peraturan yang berkaitan.</span></p>
-            </div></details></li>
-          </ul>
-          <p class="mt-m"><a class="link" href="appointment.html?type=preemployment"><span lang="en">Book a pre-employment check-up</span><span lang="ms">Buat janji temu pemeriksaan prapekerjaan</span></a></p>
-          <p class="group-note"><span lang="en">For employers, insurers and TPAs: corporate panel registration, employee health screening and pre-employment medical examinations.</span><span lang="ms">Untuk majikan, syarikat insurans dan TPA: pendaftaran panel korporat, saringan kesihatan pekerja dan pemeriksaan perubatan prapekerjaan.</span></p>
-          <p class="mt-m"><a class="btn btn-outline btn-sm" href="partner.html"><span data-icon="building"></span><span lang="en">Partner with us</span><span lang="ms">Jalin kerjasama dengan kami</span></a></p>
-        </section>
-      </div>
+      <section class="area" id="corporate" aria-labelledby="corporate-title">
+        <h3 id="corporate-title"><span lang="en">Corporate &amp; pre-employment</span><span lang="ms">Korporat &amp; prapekerjaan</span></h3>
+        <dl>
+          <div><dt><span lang="en">Pre-employment check-ups</span><span lang="ms">Pemeriksaan prapekerjaan</span></dt>
+            <dd><span lang="en">Offered to foreign workers who require general medical assessments before commencing employment, subject to the relevant employer and regulatory requirements.</span><span lang="ms">Ditawarkan kepada pekerja asing yang memerlukan penilaian perubatan am sebelum memulakan pekerjaan, tertakluk kepada keperluan majikan dan peraturan yang berkaitan.</span></dd></div>
+          <div><dt><span lang="en">For employers, insurers and TPAs</span><span lang="ms">Untuk majikan, syarikat insurans dan TPA</span></dt>
+            <dd><span lang="en">Corporate panel registration, employee health screening and pre-employment medical examinations.</span><span lang="ms">Pendaftaran panel korporat, saringan kesihatan pekerja dan pemeriksaan perubatan prapekerjaan.</span></dd>
+            <dd><a class="btn btn-line btn-sm" href="partner.html"><span lang="en">Partner with us</span><span lang="ms">Jalin kerjasama dengan kami</span></a></dd></div>
+        </dl>
+        <a class="link" href="appointment.html?type=preemployment"><span lang="en">Book a pre-employment check-up</span><span lang="ms">Buat janji temu pemeriksaan prapekerjaan</span></a>
+      </section>
     </div>
   </section>
 
-  <section class="sec" id="packages" aria-labelledby="packages-title">
+  <section id="packages" aria-labelledby="packages-title">
     <div class="wrap">
-      <div class="sec-head">
-      <p class="eyebrow"><span lang="en">Health screening</span><span lang="ms">Saringan kesihatan</span></p>
-      <h2 id="packages-title" class="t-64"><span lang="en">Health screening packages</span><span lang="ms">Pakej saringan kesihatan</span></h2>
-      <p class="intro"><span lang="en">Three plans for individuals and corporate teams. Each plan includes everything in the plan before it.</span><span lang="ms">Tiga pakej untuk individu dan pekerja syarikat. Setiap pakej merangkumi semua ujian dalam pakej sebelumnya.</span></p>
+      <div class="sv-pack">
+        <h2 id="packages-title"><span lang="en">Health screening packages</span><span lang="ms">Pakej saringan kesihatan</span></h2>
+        <p><span lang="en">Three plans for individuals and corporate teams. Each plan includes everything in the plan before it.</span><span lang="ms">Tiga pakej untuk individu dan pekerja syarikat. Setiap pakej merangkumi semua ujian dalam pakej sebelumnya.</span></p>
       </div>
       <div class="gf" data-glassfile data-plan="a">
         <fieldset class="gf-plans">
           <legend class="sr-only"><span lang="en">Choose a package</span><span lang="ms">Pilih pakej</span></legend>
-          <label><input type="radio" name="gf-plan" value="a" checked><span class="gf-tab"><span class="gf-letter">A</span> <span><span lang="en">Basic</span><span lang="ms">Asas</span></span> <span class="num"><span lang="en">RM 79</span><span lang="ms">RM79</span></span></span></label>
-          <label><input type="radio" name="gf-plan" value="b"><span class="gf-tab"><span class="gf-letter">B</span> <span><span lang="en">Standard</span><span lang="ms">Standard</span></span> <span class="num"><span lang="en">RM 150</span><span lang="ms">RM150</span></span></span></label>
-          <label><input type="radio" name="gf-plan" value="c"><span class="gf-tab"><span class="gf-letter">C</span> <span><span lang="en">Premium</span><span lang="ms">Premium</span></span> <span class="num"><span lang="en">RM 250</span><span lang="ms">RM250</span></span></span></label>
+          <label><input type="radio" name="gf-plan" value="a" checked><span class="gf-tab"><span class="plan">A <span class="plan-name"><span lang="en">Basic</span><span lang="ms">Asas</span></span></span> <span class="price num"><small>RM</small>79</span></span></label>
+          <label><input type="radio" name="gf-plan" value="b"><span class="gf-tab"><span class="plan">B <span class="plan-name"><span lang="en">Standard</span><span lang="ms">Standard</span></span></span> <span class="price num"><small>RM</small>150</span></span></label>
+          <label><input type="radio" name="gf-plan" value="c"><span class="gf-tab"><span class="plan">C <span class="plan-name"><span lang="en">Premium</span><span lang="ms">Premium</span></span></span> <span class="price num"><small>RM</small>250</span></span></label>
         </fieldset>
         <div class="gf-scene">
           <canvas aria-hidden="true"></canvas>
           <p class="gf-hint"><span lang="en">Drag to turn. Tap a test to read about it.</span><span lang="ms">Seret untuk memusingkan. Tekan satu ujian untuk membaca maklumatnya.</span></p>
         </div>
+        <!-- What the package holds, until a test is taken out of the rack -->
+        <div class="gf-sum" data-gf-only="a"><p class="gf-name"><span lang="en">Package A, Basic</span><span lang="ms">Pakej A, Asas</span></p>
+          <p><span lang="en">Essential blood and urine tests: blood count, liver, kidneys, cholesterol and sugar.</span><span lang="ms">Ujian asas darah dan air kencing: kiraan darah, hati, buah pinggang, kolesterol dan gula.</span></p></div>
+        <div class="gf-sum" data-gf-only="b" hidden><p class="gf-name"><span lang="en">Package B, Standard</span><span lang="ms">Pakej B, Standard</span></p>
+          <p><span lang="en">Everything in Package A, more blood tests including thyroid, hepatitis B and blood group, and an ECG or an ultrasound (USG).</span><span lang="ms">Semua ujian dalam Pakej A, ujian darah tambahan termasuk tiroid, hepatitis B dan kumpulan darah, serta ECG atau ultrabunyi (USG).</span></p></div>
+        <div class="gf-sum" data-gf-only="c" hidden><p class="gf-name"><span lang="en">Package C, Premium</span><span lang="ms">Pakej C, Premium</span></p>
+          <p><span lang="en">Everything in Package B, with both the ECG and the ultrasound (USG), and tumour marker blood tests.</span><span lang="ms">Semua ujian dalam Pakej B, dengan kedua-dua ECG dan ultrabunyi (USG), serta ujian darah penanda tumor.</span></p></div>
         <ul class="gf-list" role="list">
           <li data-plate="a b cf cm" data-group="a"><b><span lang="en">Full blood count</span><span lang="ms">Kiraan darah penuh (FBC)</span></b> <span class="gf-what"><span class="gf-lbl"><span lang="en">What it looks for:</span><span lang="ms">Apa yang diperiksa:</span></span> <span lang="en">Red cells, white cells and platelets.</span><span lang="ms">Sel darah merah, sel darah putih dan platelet.</span></span></li>
           <li data-plate="a b cf cm" data-group="a"><b><span lang="en">Liver function profile</span><span lang="ms">Profil fungsi hati</span></b> <span class="gf-what"><span class="gf-lbl"><span lang="en">What it looks for:</span><span lang="ms">Apa yang diperiksa:</span></span> <span lang="en">Enzymes, proteins and bilirubin, which show how the liver is working.</span><span lang="ms">Enzim, protein dan bilirubin, yang menunjukkan fungsi hati.</span></span></li>
@@ -268,10 +221,14 @@
           <li data-plate="cm" data-group="c"><b><span lang="en">AFP</span><span lang="ms">AFP</span></b> <span class="gf-if"><span lang="en">Tumour marker (blood test)</span><span lang="ms">Penanda tumor (ujian darah)</span></span> <span class="gf-what"><span class="gf-lbl"><span lang="en">What it looks for:</span><span lang="ms">Apa yang diperiksa:</span></span> <span lang="en">A substance in the blood. Some cancers can raise it, and so can other conditions.</span><span lang="ms">Sejenis bahan dalam darah. Sesetengah kanser boleh meningkatkannya, begitu juga keadaan selain kanser.</span></span></li>
         </ul>
         <div class="gf-steps">
-          <button type="button" data-gf-step="-1"><span aria-hidden="true">&larr;</span> <span lang="en">Previous test</span><span lang="ms">Ujian sebelumnya</span></button>
-          <button type="button" data-gf-step="1"><span lang="en">Next test</span><span lang="ms">Ujian seterusnya</span> <span aria-hidden="true">&rarr;</span></button>
+          <button type="button" data-gf-step="-1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg><span lang="en">Previous<span class="sr-only"> test</span></span><span lang="ms"><span class="sr-only">Ujian </span>Sebelumnya</span></button>
+          <button type="button" data-gf-step="1"><span lang="en">Next<span class="sr-only"> test</span></span><span lang="ms"><span class="sr-only">Ujian </span>Seterusnya</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
         </div>
         <p class="sr-only" role="status" data-gf-status></p>
+        <div class="gf-end">
+          <a class="btn btn-lg" data-gf-book href="appointment.html?type=screeninga"><span lang="en">Book package <span data-gf-letter>A</span></span><span lang="ms">Tempah pakej <span data-gf-letter>A</span></span></a>
+          <p><span lang="en">Each plate is one test or scan, not one tube of blood.</span><span lang="ms">Setiap kepingan ialah satu ujian atau imbasan, bukan satu tiub darah.</span></p>
+        </div>
         <div class="gf-markers" data-gf-only="c" hidden>
           <fieldset>
             <legend><span lang="en">Tumour markers (blood test)</span><span lang="ms">Penanda tumor (ujian darah)</span></legend>
@@ -280,21 +237,15 @@
           </fieldset>
           <p><span lang="en">These markers cannot confirm or rule out cancer. Levels can rise for reasons other than cancer, and a normal result does not mean you are cancer-free. Guidelines do not recommend them as cancer screening for people without symptoms or known risk. Ask our doctor whether they suit you.</span><span lang="ms">Penanda ini tidak dapat mengesahkan atau menolak kemungkinan kanser. Parasnya boleh meningkat atas sebab bukan kanser, dan keputusan normal tidak bermakna anda bebas kanser. Garis panduan tidak mengesyorkannya sebagai saringan kanser bagi orang tanpa gejala atau risiko yang diketahui. Tanya doktor kami sama ada ujian ini sesuai untuk anda.</span></p>
         </div>
-        <div class="gf-end">
-          <a class="btn" data-gf-book href="appointment.html?type=screeninga"><span lang="en">Book package <span data-gf-letter>A</span></span><span lang="ms">Tempah pakej <span data-gf-letter>A</span></span></a>
-          <p><span lang="en">Each plate is one test or scan, not one tube of blood.</span><span lang="ms">Setiap kepingan ialah satu ujian atau imbasan, bukan satu tiub darah.</span></p>
-        </div>
       </div>
-      <div class="gap card compare-card">
-        <table class="compare">
-          <caption class="compare-title t-32"><span lang="en">What each package includes</span><span lang="ms">Kandungan setiap pakej</span></caption>
+    </div>
+
+    <div class="sec sec-mist sv-table">
+      <div class="wrap">
+        <table class="plans tests">
+          <caption><h3><span lang="en">What each package includes</span><span lang="ms">Kandungan setiap pakej</span></h3></caption>
           <thead>
-            <tr>
-              <th scope="col"><span class="label"><span lang="en">Test</span><span lang="ms">Ujian</span></span></th>
-              <th scope="col"><span class="plan-letter">A</span><span class="plan-name"><span lang="en">Basic plan</span><span lang="ms">Pakej Asas</span></span><span class="plan-price">RM 79</span></th>
-              <th scope="col"><span class="plan-letter">B</span><span class="plan-name"><span lang="en">Standard plan</span><span lang="ms">Pakej Standard</span></span><span class="plan-price">RM 150</span></th>
-              <th scope="col"><span class="plan-letter">C</span><span class="plan-name"><span lang="en">Premium plan</span><span lang="ms">Pakej Premium</span></span><span class="plan-price">RM 250</span></th>
-            </tr>
+            <tr><td></td><th scope="col"><span class="plan">A<span class="sr-only">, </span> <span class="plan-name"><span lang="en">Basic</span><span lang="ms">Asas</span></span></span> <span class="price num"><small>RM</small>79</span></th><th scope="col"><span class="plan">B<span class="sr-only">, </span> <span class="plan-name"><span lang="en">Standard</span><span lang="ms">Standard</span></span></span> <span class="price num"><small>RM</small>150</span></th><th scope="col"><span class="plan">C<span class="sr-only">, </span> <span class="plan-name"><span lang="en">Premium</span><span lang="ms">Premium</span></span></span> <span class="price num"><small>RM</small>250</span></th></tr>
           </thead>
           <tbody>
             <tr class="grp"><th scope="colgroup" colspan="4"><span lang="en">Package A tests, in every plan</span><span lang="ms">Ujian Pakej A, dalam setiap pakej</span></th></tr>
@@ -317,27 +268,24 @@
             <tr><th scope="row"><span lang="en">H. pylori IgG (past or current infection)</span><span lang="ms">H. pylori IgG (jangkitan lalu atau semasa)</span></th><td class="n"><span class="sr-only"><span lang="en">Not included</span><span lang="ms">Tidak termasuk</span></span></td><td class="y"><span class="sr-only"><span lang="en">Included</span><span lang="ms">Termasuk</span></span></td><td class="y"><span class="sr-only"><span lang="en">Included</span><span lang="ms">Termasuk</span></span></td></tr>
 
             <tr class="grp"><th scope="colgroup" colspan="4"><span lang="en">Imaging &amp; extras</span><span lang="ms">Pengimejan &amp; tambahan</span></th></tr>
-            <tr class="extra"><th scope="row"><span lang="en">ECG or USG (ultrasound)</span><span lang="ms">ECG atau USG (ultrabunyi)</span></th><td class="n"><span class="sr-only"><span lang="en">Not included</span><span lang="ms">Tidak termasuk</span></span></td><td><span lang="en">ECG or USG included</span><span lang="ms">Termasuk ECG atau USG</span></td><td><span lang="en">ECG &amp; USG included</span><span lang="ms">Termasuk ECG &amp; USG</span></td></tr>
-            <tr class="extra"><th scope="row"><span lang="en">Tumour markers (blood test)</span><span lang="ms">Penanda tumor (ujian darah)</span></th><td class="n"><span class="sr-only"><span lang="en">Not included</span><span lang="ms">Tidak termasuk</span></span></td><td class="n"><span class="sr-only"><span lang="en">Not included</span><span lang="ms">Tidak termasuk</span></span></td><td><span lang="en">Included</span><span lang="ms">Termasuk</span>
-              <small><span lang="en">Female:</span><span lang="ms">Wanita:</span> CA&nbsp;125, CA&nbsp;15.3, CEA, CA&nbsp;19&#8209;9</small>
-              <small><span lang="en">Male:</span><span lang="ms">Lelaki:</span> CA&nbsp;19&#8209;9, CEA, AFP</small></td></tr>
+            <tr><th scope="row"><span lang="en">ECG and ultrasound (USG)</span><span lang="ms">ECG dan ultrabunyi (USG)</span></th><td class="n"><span class="sr-only"><span lang="en">Not included</span><span lang="ms">Tidak termasuk</span></span></td><td><span lang="en">One of the two</span><span lang="ms">Salah satu</span></td><td><span lang="en">Both</span><span lang="ms">Kedua-duanya</span></td></tr>
+            <tr><th scope="row"><span lang="en">Tumour markers (blood test)</span><span lang="ms">Penanda tumor (ujian darah)</span> <small><span lang="en">Women:</span><span lang="ms">Wanita:</span> CA&nbsp;125, CA&nbsp;15.3, CEA, CA&nbsp;19&#8209;9</small> <small><span lang="en">Men:</span><span lang="ms">Lelaki:</span> CA&nbsp;19&#8209;9, CEA, AFP</small></th><td class="n"><span class="sr-only"><span lang="en">Not included</span><span lang="ms">Tidak termasuk</span></span></td><td class="n"><span class="sr-only"><span lang="en">Not included</span><span lang="ms">Tidak termasuk</span></span></td><td class="y"><span class="sr-only"><span lang="en">Included</span><span lang="ms">Termasuk</span></span></td></tr>
           </tbody>
           <tfoot>
-            <tr class="price-row"><th scope="row"><span class="label"><span lang="en">Price</span><span lang="ms">Harga</span></span></th><td>RM 79</td><td>RM 150</td><td>RM 250</td></tr>
-            <tr class="book-row"><th scope="row"><span class="sr-only"><span lang="en">Book</span><span lang="ms">Tempah</span></span></th>
-              <td><a class="link" href="appointment.html?type=screeninga"><span lang="en">Book this package</span><span lang="ms">Tempah pakej ini</span><span class="sr-only"> (A)</span></a></td>
-              <td><a class="link" href="appointment.html?type=screeningb"><span lang="en">Book this package</span><span lang="ms">Tempah pakej ini</span><span class="sr-only"> (B)</span></a></td>
-              <td><a class="link" href="appointment.html?type=screeningc"><span lang="en">Book this package</span><span lang="ms">Tempah pakej ini</span><span class="sr-only"> (C)</span></a></td></tr>
+            <tr><td></td>
+              <td><a class="btn" href="appointment.html?type=screeninga"><span lang="en">Book A</span><span lang="ms">Tempah A</span></a></td>
+              <td><a class="btn" href="appointment.html?type=screeningb"><span lang="en">Book B</span><span lang="ms">Tempah B</span></a></td>
+              <td><a class="btn" href="appointment.html?type=screeningc"><span lang="en">Book C</span><span lang="ms">Tempah C</span></a></td></tr>
           </tfoot>
         </table>
-      </div>
 
-      <div class="notes">
-      <p class="note"><strong><span lang="en">Tumour markers:</span><span lang="ms">Penanda tumor:</span></strong>
+        <div class="sv-notes">
+          <p><strong><span lang="en">Tumour markers:</span><span lang="ms">Penanda tumor:</span></strong>
         <span lang="en">These markers cannot confirm or rule out cancer. Levels can rise for reasons other than cancer, and a normal result does not mean you are cancer-free. Guidelines do not recommend them as cancer screening for people without symptoms or known risk. Ask our doctor whether they suit you.</span>
         <span lang="ms">Penanda ini tidak dapat mengesahkan atau menolak kemungkinan kanser. Parasnya boleh meningkat atas sebab bukan kanser, dan keputusan normal tidak bermakna anda bebas kanser. Garis panduan tidak mengesyorkannya sebagai saringan kanser bagi orang tanpa gejala atau risiko yang diketahui. Tanya doktor kami sama ada ujian ini sesuai untuk anda.</span></p>
-      <p class="note"><span lang="en">A normal screening result does not rule out illness, and an abnormal result needs a doctor to explain it. If you have symptoms, see a doctor now. Do not wait for a screening package. Before your test, ask us whether you need to fast, and tell us if you have diabetes or take daily medicine.</span>
+          <p><span lang="en">A normal screening result does not rule out illness, and an abnormal result needs a doctor to explain it. If you have symptoms, see a doctor now. Do not wait for a screening package. Before your test, ask us whether you need to fast, and tell us if you have diabetes or take daily medicine.</span>
         <span lang="ms">Keputusan saringan yang normal tidak menolak kemungkinan penyakit, dan keputusan tidak normal perlu dijelaskan oleh doktor. Jika anda mempunyai gejala, berjumpa doktor sekarang. Jangan tunggu pakej saringan. Sebelum ujian, tanya kami sama ada anda perlu berpuasa, dan beritahu kami jika anda menghidap kencing manis atau mengambil ubat setiap hari.</span></p>
+        </div>
       </div>
     </div>
   </section>

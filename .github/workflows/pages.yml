@@ -1,5 +1,5 @@
 # Publishes the test site to GitHub Pages on every push to main.
-# Only the pages, assets and robots.txt go out: never the source documents, database script or settings.
+# Only the pages, assets and robots.txt go out: never the source documents, src/, packages, database script or settings.
 name: Publish test site
 
 on:
@@ -24,6 +24,14 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Build the staff page
+        run: |
+          npm ci
+          npm run build
       - name: Collect the site files
         run: |
           mkdir _site
@@ -31,6 +39,10 @@ jobs:
           # Test site: keep it out of search engines. Delete the next line when the site goes public.
           sed -i '0,/<head>/s//<head>\n<meta name="robots" content="noindex">/' _site/*.html
           test "$(grep -L 'content="noindex"' _site/*.html | wc -l)" = 0
+          # The staff page must be built, and no source, packages or source maps may go out.
+          test -s _site/assets/build/staff.js
+          test -s _site/assets/build/staff.css
+          test -z "$(find _site -name src -o -name node_modules -o -name 'package*.json' -o -name '*.map')"
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

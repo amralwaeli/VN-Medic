@@ -214,7 +214,8 @@
       '</div>' +
       '<div class="wrap foot-base"><p>' + bi('Information on this website is general and is not medical advice. In an emergency, call <a class="num" href="tel:999">999</a>.',
         'Maklumat di laman web ini adalah umum dan bukan nasihat perubatan. Dalam kecemasan, hubungi <a class="num" href="tel:999">999</a>.') + '</p><p>&copy; ' + new Date().getFullYear() + ' VN Medic Sdn. Bhd. · SSM 202501054035 (1655441-U)' +
-        (SITE.kkliu ? ' · KKLIU ' + SITE.kkliu : '') + ' · <a href="staff.html">' + bi('Staff login', 'Log masuk staf') + '</a></p></div>';
+        (SITE.kkliu ? ' · KKLIU ' + SITE.kkliu : '') + ' · <a href="staff.html">' + bi('Staff login', 'Log masuk staf') + '</a></p><p class="foot-by">' + bi('Website designed and built by', 'Laman web direka dan dibina oleh') +
+        ' <a ' + ext('https://amralwaeli.github.io/My_portfolio/') + '>Amr Alwaeli</a></p></div>';
   }
 
   /* Online booking is on once assets/js/booking-config.js is filled in: CSS then shows the [data-booking="on"] wording. */
@@ -343,6 +344,12 @@
         el.innerHTML = html;
       });
     }
+    // The "now" mark on an opening-hours bar (9 AM to 10 PM)
+    var hour = Number(now.slice(11, 13)) + now.slice(14, 16) / 60;
+    document.querySelectorAll('[data-day-bar]').forEach(function (el) {
+      el.style.setProperty('--now', ((hour - 9) / 13 * 100).toFixed(2) + '%');
+      el.classList.toggle('has-now', s.state !== 'closed');
+    });
     var date = now.slice(0, 10);
     var today = (new Date(date).getUTCDay() + 6) % 7;
     document.querySelectorAll('tr[data-day]').forEach(function (tr) {

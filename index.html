@@ -14,12 +14,16 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/figtree-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/scenes.css">
+<link rel="stylesheet" href="assets/css/site.css">
 <script>(function(d,l){try{l=/[?&]lang=(ms|en)\b/.exec(location.search);l=l&&l[1];if(l)localStorage.setItem('vnLang',l);else l=localStorage.getItem('vnLang')}catch(e){}if(l==='en'){d.classList.remove('lang-ms');d.lang='en'}})(document.documentElement)</script>
 <script src="assets/js/status.js" defer></script>
+<script src="assets/js/booking-config.js" defer></script>
+<script src="assets/js/booking.js" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/home.js" defer></script>
 <script src="assets/js/shopfront.js" defer></script>
 <script type="application/ld+json">
 {
@@ -60,254 +64,189 @@
 <header id="site-header"></header>
 
 <main id="main" tabindex="-1">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <p class="eyebrow"><span lang="en">General practice clinic · Taman Pulai Flora, Skudai</span><span lang="ms">Klinik perubatan am · Taman Pulai Flora, Skudai</span></p>
-        <h1 id="hero-title" class="t-88"><span lang="en">Your health, our priority.</span><span lang="ms">Kesihatan anda, keutamaan kami.</span></h1>
-        <p class="hero-lead"><span lang="en">Primary healthcare and corporate medical services for individuals, families and businesses.</span><span lang="ms">Penjagaan kesihatan primer dan perkhidmatan perubatan korporat untuk individu, keluarga dan syarikat.</span></p>
-        <p class="hero-status"><span class="status" data-clinic-status></span></p>
+  <section class="front" aria-labelledby="hero-title">
+    <div class="front-head">
+      <p class="now" data-clinic-status></p>
+      <h1 id="hero-title"><span lang="en">Your health, <span>our priority.</span></span><span lang="ms">Kesihatan anda, <span>keutamaan kami.</span></span></h1>
+      <p class="lead"><span lang="en">General practice clinic in Taman Pulai Flora, Skudai. Open daily, <span class="nw">9 AM – 10 PM.</span></span><span lang="ms">Klinik perubatan am di Taman Pulai Flora, Skudai. Buka setiap hari, <span class="nw">9 pagi – 10 malam.</span></span></p>
+    </div>
+
+    <div class="shop" data-shopfront>
+      <img src="assets/img/gallery/clinic-entrance.jpg" srcset="assets/img/gallery/clinic-entrance-720.webp 720w, assets/img/gallery/clinic-entrance.webp 810w" sizes="(min-width: 960px) 44vw, 100vw"
+           width="810" height="1080" fetchpriority="high"
+           alt="Bahagian hadapan Klinik VN Medic dengan papan tanda biru dan putih serta pintu masuk kaca"
+           data-en-alt="Front of Klinik VN Medic with its blue and white signboard and glass entrance"
+           data-ms-alt="Bahagian hadapan Klinik VN Medic dengan papan tanda biru dan putih serta pintu masuk kaca">
+    </div>
+
+    <div class="front-where">
+      <address>No. 57, Jalan Flora 1/9, Taman Pulai Flora</address>
+      <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Klinik+VN+Medic+No+57+Jalan+Flora+1%2F9+Taman+Pulai+Flora+81300+Skudai+Johor" target="_blank" rel="noopener"><span lang="en">Directions</span><span lang="ms">Tunjuk arah</span></a>
+      <a class="link num" href="tel:+6074702230"><span class="sr-only"><span lang="en">Call</span><span lang="ms">Telefon</span> </span>07-470 2230</a>
+    </div>
+
+    <!-- The front desk. home.js sets data-state: loading, on (times) or off (booking system not reachable). -->
+    <section class="desk" data-next-times data-state="loading" aria-busy="true" aria-labelledby="desk-title">
+      <h2 id="desk-title"><span class="if-times"><span lang="en">Next free times</span><span lang="ms">Masa kosong terdekat</span></span><span class="if-off"><span lang="en">Book an appointment</span><span lang="ms">Buat janji temu</span></span></h2>
+      <div class="if-times">
+        <section class="desk-row" data-doctor="vinothan" aria-labelledby="next-vinothan">
+          <div class="desk-who">
+            <h3 id="next-vinothan">Dr.&nbsp;Vinothan Krishnamoorthy</h3>
+            <p><span lang="en">Resident doctor</span><span lang="ms">Doktor tetap</span></p>
+            <a class="desk-more" href="appointment.html?doctor=vinothan"><span lang="en">Other times</span><span lang="ms">Masa lain</span><span class="sr-only">, Dr.&nbsp;Vinothan Krishnamoorthy</span></a>
+          </div>
+          <div class="days"><ul class="sk" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ul></div>
+        </section>
+        <section class="desk-row" data-doctor="neesshalini" aria-labelledby="next-neesshalini">
+          <div class="desk-who">
+            <h3 id="next-neesshalini">Dr.&nbsp;Neesshalini Bala Raj</h3>
+            <p><span lang="en">Female doctor, by appointment only</span><span lang="ms">Doktor wanita, dengan janji temu sahaja</span></p>
+            <a class="desk-more" href="appointment.html?doctor=neesshalini"><span lang="en">Other times</span><span lang="ms">Masa lain</span><span class="sr-only">, Dr.&nbsp;Neesshalini Bala Raj</span></a>
+          </div>
+          <div class="days"><ul class="sk" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ul></div>
+        </section>
       </div>
-      <div class="hero-media shop-fig">
-        <div class="shop" data-shopfront>
-          <img src="assets/img/gallery/clinic-entrance.jpg" srcset="assets/img/gallery/clinic-entrance-720.webp 720w, assets/img/gallery/clinic-entrance.webp 810w" sizes="(min-width: 960px) 50vw, 92vw"
-               width="810" height="1080" fetchpriority="high"
-               alt="Bahagian hadapan Klinik VN Medic dengan papan tanda biru dan putih serta pintu masuk kaca"
-               data-en-alt="Front of Klinik VN Medic with its blue and white signboard and glass entrance"
-               data-ms-alt="Bahagian hadapan Klinik VN Medic dengan papan tanda biru dan putih serta pintu masuk kaca">
-        </div>
-      </div>
-      <div class="hero-more">
+      <div class="if-off">
+        <p><span lang="en">Choose a doctor, a date and a time, or call us.</span><span lang="ms">Pilih doktor, tarikh dan masa, atau telefon kami.</span></p>
         <div class="btns">
-          <a class="btn btn-lg" href="appointment.html"><span data-icon="calendar"></span><span lang="en">Book an appointment</span><span lang="ms">Buat janji temu</span></a>
-          <a class="btn btn-lg btn-wa" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span>WhatsApp</a>
+          <a class="btn btn-lg" href="appointment.html"><span lang="en">Book an appointment</span><span lang="ms">Buat janji temu</span></a>
+          <a class="btn btn-lg btn-line num" href="tel:+6074702230"><span data-icon="phone"></span><span class="sr-only"><span lang="en">Call</span><span lang="ms">Telefon</span> </span>07-470 2230</a>
+          <a class="btn btn-lg btn-line" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span>WhatsApp</a>
         </div>
-        <ul class="trust" role="list">
-          <li><span data-icon="clock"></span><span><span lang="en">Open daily, 9 AM – 10 PM</span><span lang="ms">Buka setiap hari, 9 pagi – 10 malam</span></span></li>
-          <li><span data-icon="user"></span><span><span lang="en">Female doctor, by appointment</span><span lang="ms">Doktor wanita, dengan janji temu</span></span></li>
-          <li><span data-icon="door"></span><span><span lang="en">Walk-ins welcome</span><span lang="ms">Pesakit tanpa janji temu dialu‑alukan</span></span></li>
-          <li><span data-icon="shield"></span><span><span lang="en">Corporate panels &amp; TPAs accepted</span><span lang="ms">Panel korporat &amp; TPA diterima</span></span></li>
-        </ul>
-        <p class="hero-walkin"><strong><span lang="en">Walk-ins are welcome too.</span><span lang="ms">Pesakit tanpa janji temu juga dialu‑alukan.</span></strong> <span lang="en">To see our female doctor, Dr.&nbsp;Neesshalini, please book first.</span><span lang="ms">Untuk berjumpa doktor wanita kami, Dr.&nbsp;Neesshalini, sila buat janji temu dahulu.</span></p>
       </div>
-    </div>
+      <p class="desk-foot"><strong><span lang="en">Walk-ins are welcome too.</span><span lang="ms">Pesakit tanpa janji temu juga dialu-alukan.</span></strong> <span lang="en">To see our female doctor, please book first.</span><span lang="ms">Untuk berjumpa doktor wanita kami, sila buat janji temu dahulu.</span></p>
+    </section>
   </section>
 
-  <section class="facts" aria-label="Maklumat ringkas klinik" data-en-aria-label="Practical information" data-ms-aria-label="Maklumat ringkas klinik">
-    <div class="wrap">
-      <div class="card facts-card">
-        <div class="fact">
-          <span class="ico"><span data-icon="clock"></span></span>
-          <div>
-            <p class="label"><span lang="en">Open daily</span><span lang="ms">Buka setiap hari</span></p>
-            <p class="fact-main num"><span lang="en">9:00 AM – 10:00 PM</span><span lang="ms">9.00 pagi – 10.00 malam</span></p>
-            <p class="fact-sub num"><span lang="en">Break 2:00 – 3:00 PM</span><span lang="ms">Rehat 2.00 – 3.00 petang</span></p>
-          </div>
-        </div>
-        <div class="fact">
-          <span class="ico"><span data-icon="phone"></span></span>
-          <div>
-            <p class="label"><span lang="en">Call / WhatsApp</span><span lang="ms">Telefon / WhatsApp</span></p>
-            <p class="fact-main"><a class="num" href="tel:+6074702230">07-470 2230</a></p>
-            <p class="fact-sub"><a class="link" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span lang="en">Message on WhatsApp</span><span lang="ms">Hantar mesej WhatsApp</span></a></p>
-          </div>
-        </div>
-        <div class="fact">
-          <span class="ico"><span data-icon="pin"></span></span>
-          <div>
-            <p class="label"><span lang="en">Find us</span><span lang="ms">Lokasi</span></p>
-            <p class="fact-main">Jalan Flora 1/9, Taman Pulai Flora</p>
-            <p class="fact-sub"><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Klinik+VN+Medic+No+57+Jalan+Flora+1%2F9+Taman+Pulai+Flora+81300+Skudai+Johor" target="_blank" rel="noopener"><span lang="en">Directions</span><span lang="ms">Tunjuk arah</span></a></p>
-          </div>
-        </div>
+  <section class="sec" aria-labelledby="services-title">
+    <div class="wrap svc">
+      <div class="svc-head">
+        <h2 id="services-title"><span lang="en">How can we help?</span><span lang="ms">Apa yang boleh kami bantu?</span></h2>
+        <p><span lang="en">Primary healthcare and corporate medical services for individuals, families and businesses.</span><span lang="ms">Penjagaan kesihatan primer dan perkhidmatan perubatan korporat untuk individu, keluarga dan syarikat.</span></p>
+        <a class="btn btn-line" href="services.html"><span lang="en">All services</span><span lang="ms">Semua perkhidmatan</span></a>
       </div>
-    </div>
-  </section>
-
-  <section class="sec first" aria-labelledby="services-title">
-    <div class="wrap">
-      <div class="sec-head split">
-        <div>
-          <p class="eyebrow"><span lang="en">Our services</span><span lang="ms">Perkhidmatan kami</span></p>
-          <h2 id="services-title" class="t-64"><span lang="en">Primary care, screening and corporate health</span><span lang="ms">Penjagaan primer, saringan dan kesihatan korporat</span></h2>
-        </div>
-        <p class="intro"><span lang="en">Primary healthcare and corporate medical services for individuals, families and businesses at Taman Pulai Flora, Skudai.</span><span lang="ms">Penjagaan kesihatan primer dan perkhidmatan perubatan korporat untuk individu, keluarga dan syarikat di Taman Pulai Flora, Skudai.</span></p>
-      </div>
-      <div class="svc-board">
-        <figure class="photo">
-          <img src="assets/img/gallery/consultation-room-crop.webp" width="630" height="787" loading="lazy"
-               alt="Bilik konsultasi dengan meja doktor, katil pemeriksaan dan mesin ultrabunyi"
-               data-en-alt="Consultation room with the doctor’s desk, an examination bed and an ultrasound machine"
-               data-ms-alt="Bilik konsultasi dengan meja doktor, katil pemeriksaan dan mesin ultrabunyi">
-          <figcaption><span lang="en">Consultation room, with in-house ultrasound</span><span lang="ms">Bilik konsultasi, dengan ultrabunyi di klinik</span></figcaption>
-        </figure>
-        <ul class="svc-cards" role="list">
-          <li><a class="card svc-card" href="services.html#acute"><span class="ico"><span data-icon="thermometer"></span></span><span class="name"><span lang="en">Acute &amp; general care</span><span lang="ms">Rawatan akut &amp; am</span></span><span class="line"><span lang="en">Fever, everyday illnesses and dengue testing, for adults and children.</span><span lang="ms">Demam, penyakit biasa dan ujian denggi, untuk dewasa dan kanak-kanak.</span></span><span class="go"><span data-icon="arrow"></span></span></a></li>
-          <li><a class="card svc-card" href="services.html#chronic"><span class="ico"><span data-icon="heartpulse"></span></span><span class="name"><span lang="en">Chronic disease management</span><span lang="ms">Pengurusan penyakit kronik</span></span><span class="line"><span lang="en">Hypertension, diabetes, hyperlipidaemia and asthma.</span><span lang="ms">Darah tinggi, kencing manis, kolesterol tinggi dan asma.</span></span><span class="go"><span data-icon="arrow"></span></span></a></li>
-          <li><a class="card svc-card" href="services.html#women"><span class="ico"><span data-icon="baby"></span></span><span class="name"><span lang="en">Women’s &amp; maternal health</span><span lang="ms">Kesihatan wanita &amp; ibu</span></span><span class="line"><span lang="en">Antenatal and postnatal care, Pap smear and family planning.</span><span lang="ms">Penjagaan ibu mengandung dan selepas bersalin, Pap smear serta perancang keluarga.</span></span><span class="go"><span data-icon="arrow"></span></span></a></li>
-          <li><a class="card svc-card" href="services.html#screening"><span class="ico"><span data-icon="flask"></span></span><span class="name"><span lang="en">Screening &amp; diagnostics</span><span lang="ms">Saringan &amp; diagnostik</span></span><span class="line"><span lang="en">Health screening, blood and urine tests, ECG and ultrasound.</span><span lang="ms">Saringan kesihatan, ujian darah dan air kencing, ECG serta ultrabunyi.</span></span><span class="go"><span data-icon="arrow"></span></span></a></li>
-          <li><a class="card svc-card" href="services.html#vaccinations"><span class="ico"><span data-icon="syringe"></span></span><span class="name"><span lang="en">Vaccinations</span><span lang="ms">Vaksinasi</span></span><span class="line"><span lang="en">Travel vaccines, adult immunisations and flu shots.</span><span lang="ms">Vaksin perjalanan, imunisasi dewasa dan suntikan influenza.</span></span><span class="go"><span data-icon="arrow"></span></span></a></li>
-          <li><a class="card svc-card" href="services.html#procedures"><span class="ico"><span data-icon="bandage"></span></span><span class="name"><span lang="en">Minor procedures &amp; wound care</span><span lang="ms">Prosedur kecil &amp; rawatan luka</span></span><span class="line"><span lang="en">Wound assessment, cleaning, dressing and follow-up.</span><span lang="ms">Periksa, cuci dan balut luka, serta rawatan susulan.</span></span><span class="go"><span data-icon="arrow"></span></span></a></li>
-          <li><a class="card svc-card" href="services.html#corporate"><span class="ico"><span data-icon="briefcase"></span></span><span class="name"><span lang="en">Corporate &amp; pre-employment</span><span lang="ms">Korporat &amp; prapekerjaan</span></span><span class="line"><span lang="en">Pre-employment check-ups and corporate panel services.</span><span lang="ms">Pemeriksaan prapekerjaan dan perkhidmatan panel korporat.</span></span><span class="go"><span data-icon="arrow"></span></span></a></li>
-          <li><a class="card svc-all" href="services.html"><span><span lang="en">All services</span><span lang="ms">Semua perkhidmatan</span></span><span data-icon="arrow"></span></a></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="band packs" aria-labelledby="packages-title">
-    <div class="wrap">
-      <div class="sec-head split">
-        <div>
-          <p class="eyebrow"><span lang="en">Health screening</span><span lang="ms">Saringan kesihatan</span></p>
-          <h2 id="packages-title" class="t-64"><span lang="en">Health screening packages</span><span lang="ms">Pakej saringan kesihatan</span></h2>
-        </div>
-        <div>
-          <p class="intro"><span lang="en">Blood test packages for individuals and corporate teams.</span><span lang="ms">Pakej ujian darah untuk individu dan pekerja syarikat.</span></p>
-          <a class="link" href="services.html#packages"><span lang="en">What each package includes</span><span lang="ms">Kandungan setiap pakej</span></a>
-        </div>
-      </div>
-      <ul class="price-cards" role="list">
-        <li class="card price-card">
-          <p class="pc-head"><span class="letter">A<span class="sr-only"> · </span></span><span><span lang="en">Basic plan</span><span lang="ms">Asas</span></span></p>
-          <p class="price"><small>RM</small>79</p>
-          <p class="pc-line"><span lang="en">Essential blood &amp; urine tests.</span><span lang="ms">Ujian asas darah &amp; air kencing.</span></p>
-          <a class="btn btn-outline" href="appointment.html?type=screeninga"><span lang="en">Book this package</span><span lang="ms">Tempah pakej ini</span><span class="sr-only"> (A)</span></a>
-        </li>
-        <li class="card price-card">
-          <p class="pc-head"><span class="letter">B<span class="sr-only"> · </span></span><span><span lang="en">Standard plan</span><span lang="ms">Standard</span></span></p>
-          <p class="price"><small>RM</small>150</p>
-          <p class="pc-line"><span lang="en">Package A + more tests + ECG or USG.</span><span lang="ms">Pakej A + ujian tambahan + ECG atau USG.</span></p>
-          <a class="btn btn-outline" href="appointment.html?type=screeningb"><span lang="en">Book this package</span><span lang="ms">Tempah pakej ini</span><span class="sr-only"> (B)</span></a>
-        </li>
-        <li class="card price-card">
-          <p class="pc-head"><span class="letter">C<span class="sr-only"> · </span></span><span><span lang="en">Premium plan</span><span lang="ms">Premium</span></span></p>
-          <p class="price"><small>RM</small>250</p>
-          <p class="pc-line"><span lang="en">Package B + ECG &amp; USG + tumour marker blood tests.</span><span lang="ms">Pakej B + ECG &amp; USG + ujian darah penanda tumor.</span></p>
-          <a class="btn btn-outline" href="appointment.html?type=screeningc"><span lang="en">Book this package</span><span lang="ms">Tempah pakej ini</span><span class="sr-only"> (C)</span></a>
-        </li>
+      <ul class="svc-index" role="list">
+        <li><a href="services.html#acute"><b><span lang="en">Acute &amp; general care</span><span lang="ms">Rawatan akut &amp; am</span></b> <span class="what"><span lang="en">Fever, everyday illnesses and dengue testing, for adults and children.</span><span lang="ms">Demam, penyakit biasa dan ujian denggi, untuk dewasa dan kanak-kanak.</span></span></a></li>
+        <li><a href="services.html#chronic"><b><span lang="en">Chronic disease management</span><span lang="ms">Pengurusan penyakit kronik</span></b> <span class="what"><span lang="en">Hypertension, diabetes, hyperlipidaemia and asthma.</span><span lang="ms">Darah tinggi, kencing manis, kolesterol tinggi dan asma.</span></span></a></li>
+        <li><a href="services.html#women"><b><span lang="en">Women’s &amp; maternal health</span><span lang="ms">Kesihatan wanita &amp; ibu</span></b> <span class="what"><span lang="en">Antenatal and postnatal care, Pap smear and family planning.</span><span lang="ms">Penjagaan ibu mengandung dan selepas bersalin, Pap smear serta perancang keluarga.</span></span></a></li>
+        <li><a href="services.html#screening"><b><span lang="en">Screening &amp; diagnostics</span><span lang="ms">Saringan &amp; diagnostik</span></b> <span class="what"><span lang="en">Health screening, blood and urine tests, ECG and ultrasound.</span><span lang="ms">Saringan kesihatan, ujian darah dan air kencing, ECG serta ultrabunyi.</span></span></a></li>
+        <li><a href="services.html#vaccinations"><b><span lang="en">Vaccinations</span><span lang="ms">Vaksinasi</span></b> <span class="what"><span lang="en">Travel vaccines, adult immunisations and flu shots.</span><span lang="ms">Vaksin perjalanan, imunisasi dewasa dan suntikan influenza.</span></span></a></li>
+        <li><a href="services.html#procedures"><b><span lang="en">Minor procedures &amp; wound care</span><span lang="ms">Prosedur kecil &amp; rawatan luka</span></b> <span class="what"><span lang="en">Wound assessment, cleaning, dressing and <span class="nw">follow-up.</span></span><span lang="ms">Periksa, cuci dan balut luka, serta rawatan susulan.</span></span></a></li>
+        <li><a href="services.html#corporate"><b><span lang="en">Corporate &amp; <span class="nw">pre-employment</span></span><span lang="ms">Korporat &amp; prapekerjaan</span></b> <span class="what"><span lang="en">Pre-employment check-ups and corporate panel services.</span><span lang="ms">Pemeriksaan prapekerjaan dan perkhidmatan panel korporat.</span></span></a></li>
       </ul>
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="doctors-title">
+  <section class="sec sec-mist" aria-labelledby="packages-title">
     <div class="wrap">
-      <div class="sec-head split">
-        <div>
-          <p class="eyebrow"><span lang="en">Our doctors</span><span lang="ms">Doktor kami</span></p>
-          <h2 id="doctors-title" class="t-64"><span lang="en">Meet our resident doctors</span><span lang="ms">Kenali doktor kami</span></h2>
-        </div>
-        <p><a class="link" href="doctors.html"><span lang="en">Read our doctors’ profiles</span><span lang="ms">Baca profil doktor kami</span></a></p>
+      <table class="plans">
+        <caption><h2 id="packages-title"><span lang="en">Health screening packages</span><span lang="ms">Pakej saringan kesihatan</span></h2></caption>
+        <thead>
+          <tr><td class="plans-note"><span lang="en">Blood test packages for individuals and corporate teams.</span><span lang="ms">Pakej ujian darah untuk individu dan pekerja syarikat.</span></td><th scope="col"><span class="plan">A<span class="sr-only">, </span><span class="plan-name"><span lang="en">Basic</span><span lang="ms">Asas</span></span></span> <span class="price num"><small>RM</small>79</span></th><th scope="col"><span class="plan">B<span class="sr-only">, </span><span class="plan-name"><span lang="en">Standard</span><span lang="ms">Standard</span></span></span> <span class="price num"><small>RM</small>150</span></th><th scope="col"><span class="plan">C<span class="sr-only">, </span><span class="plan-name"><span lang="en">Premium</span><span lang="ms">Premium</span></span></span> <span class="price num"><small>RM</small>250</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><span lang="en">Essential blood &amp; urine tests</span><span lang="ms">Ujian asas darah &amp; air kencing</span> <small><span lang="en">Blood count, liver, kidneys, cholesterol and sugar</span><span lang="ms">Kiraan darah, hati, buah pinggang, kolesterol dan gula</span></small></th><td class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg><span class="sr-only"><span lang="en">Included</span><span lang="ms">Termasuk</span></span></td><td class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg><span class="sr-only"><span lang="en">Included</span><span lang="ms">Termasuk</span></span></td><td class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg><span class="sr-only"><span lang="en">Included</span><span lang="ms">Termasuk</span></span></td></tr>
+          <tr><th scope="row"><span lang="en">More blood tests</span><span lang="ms">Ujian darah tambahan</span> <small><span lang="en">Including thyroid, hepatitis B and blood group</span><span lang="ms">Termasuk tiroid, hepatitis B dan kumpulan darah</span></small></th><td class="n"><span aria-hidden="true">–</span><span class="sr-only"><span lang="en">Not included</span><span lang="ms">Tidak termasuk</span></span></td><td class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg><span class="sr-only"><span lang="en">Included</span><span lang="ms">Termasuk</span></span></td><td class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg><span class="sr-only"><span lang="en">Included</span><span lang="ms">Termasuk</span></span></td></tr>
+          <tr><th scope="row"><span lang="en">ECG and ultrasound (USG)</span><span lang="ms">ECG dan ultrabunyi (USG)</span></th><td class="n"><span aria-hidden="true">–</span><span class="sr-only"><span lang="en">Not included</span><span lang="ms">Tidak termasuk</span></span></td><td><span lang="en">One of the two</span><span lang="ms">Salah satu</span></td><td><span lang="en">Both</span><span lang="ms">Kedua-duanya</span></td></tr>
+          <tr><th scope="row"><span lang="en">Tumour marker blood tests</span><span lang="ms">Ujian darah penanda tumor</span></th><td class="n"><span aria-hidden="true">–</span><span class="sr-only"><span lang="en">Not included</span><span lang="ms">Tidak termasuk</span></span></td><td class="n"><span aria-hidden="true">–</span><span class="sr-only"><span lang="en">Not included</span><span lang="ms">Tidak termasuk</span></span></td><td class="y"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg><span class="sr-only"><span lang="en">Included</span><span lang="ms">Termasuk</span></span></td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td><a class="link" href="services.html#packages"><span lang="en">What each package includes</span><span lang="ms">Kandungan setiap pakej</span></a></td><td><a class="btn" href="appointment.html?type=screeninga"><span lang="en">Book A</span><span lang="ms">Tempah A</span></a></td><td><a class="btn" href="appointment.html?type=screeningb"><span lang="en">Book B</span><span lang="ms">Tempah B</span></a></td><td><a class="btn" href="appointment.html?type=screeningc"><span lang="en">Book C</span><span lang="ms">Tempah C</span></a></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="about-title">
+    <figure class="room">
+      <img src="assets/img/gallery/consultation-room-wide-960.webp" srcset="assets/img/gallery/consultation-room-wide-960.webp 960w, assets/img/gallery/consultation-room-wide.webp 1590w" sizes="(min-width: 700px) 100vw, 860px" width="1590" height="1000" loading="lazy"
+             alt="Bilik konsultasi dengan mesin ultrabunyi, katil pemeriksaan dan carta mata"
+             data-en-alt="Consultation room with an ultrasound machine, an examination bed and an eye chart"
+             data-ms-alt="Bilik konsultasi dengan mesin ultrabunyi, katil pemeriksaan dan carta mata">
+      <figcaption class="sr-only"><span lang="en">Consultation room, with in-house ultrasound</span><span lang="ms">Bilik konsultasi, dengan ultrabunyi di klinik</span></figcaption>
+      <div class="room-text"><h2 id="about-title"><span lang="en">Care for every stage of your family’s life</span><span lang="ms">Rawatan untuk seisi keluarga, pada setiap peringkat umur</span></h2></div>
+    </figure>
+    <div class="wrap about">
+      <p><span lang="en">At VN Medic, we provide comprehensive primary healthcare and corporate medical solutions designed for individuals, families, and businesses. From routine preventive check-ups and minor procedures to long-term chronic disease management, we see patients in a comfortable setting.</span><span lang="ms">Di VN Medic, kami menyediakan penjagaan kesihatan primer yang menyeluruh serta perkhidmatan perubatan korporat untuk individu, keluarga dan syarikat. Daripada pemeriksaan kesihatan berkala dan prosedur kecil hinggalah rawatan jangka panjang penyakit kronik, kami menerima pesakit dalam suasana yang selesa.</span></p>
+      <a class="link" href="about.html"><span lang="en">More about the clinic</span><span lang="ms">Lebih lanjut tentang klinik</span></a>
+    </div>
+  </section>
+
+  <section class="sec docs" aria-labelledby="doctors-title">
+    <div class="wrap">
+      <div class="docs-head">
+        <h2 id="doctors-title"><span lang="en">Meet our resident doctors</span><span lang="ms">Kenali doktor kami</span></h2>
+        <a class="link" href="doctors.html"><span lang="en">Read our doctors’ profiles</span><span lang="ms">Baca profil doktor kami</span></a>
       </div>
-      <div class="doc-cards">
-        <article class="card doc-card" aria-labelledby="home-dr-v">
-          <div class="doc-top">
-            <!-- Portrait: add <img src="..." alt=""> inside .avatar and it covers the initials. -->
-            <div class="avatar" aria-hidden="true">VK</div>
-            <div>
-              <h3 id="home-dr-v" class="doc-name">Dr.&nbsp;Vinothan Krishnamoorthy</h3>
-              <p class="doc-role"><span lang="en">Resident doctor · Owner</span><span lang="ms">Doktor tetap · Pemilik</span></p>
-              <p class="doc-role"><span lang="en">Registered medical practitioner</span><span lang="ms">Pengamal perubatan berdaftar</span></p>
-            </div>
+      <div class="docs-pair">
+        <article class="doc" aria-labelledby="home-vinothan">
+          <!-- Portrait: put <img src="..." alt="" width="800" height="1000"> here and it stands beside the text. Nothing else changes. -->
+          <div class="doc-text">
+            <h3 id="home-vinothan">Dr.&nbsp;Vinothan <span>Krishnamoorthy</span></h3>
+            <p class="doc-role"><span lang="en">Resident doctor · Owner</span><span lang="ms">Doktor tetap · Pemilik</span></p>
+            <p class="doc-bio"><span lang="en">Dr.&nbsp;Vinothan takes a patient-centred approach to each consultation.</span><span lang="ms">Dr.&nbsp;Vinothan mengamalkan pendekatan berpusatkan pesakit dalam setiap konsultasi.</span></p>
+            <p class="doc-reg num"><span lang="en">Registered medical practitioner, MMC&nbsp;No.&nbsp;78769</span><span lang="ms">Pengamal perubatan berdaftar, No.&nbsp;MMC&nbsp;78769</span></p>
+            <a class="btn btn-line" href="appointment.html?doctor=vinothan"><span lang="en">Book with Dr.&nbsp;Vinothan</span><span lang="ms">Buat janji temu dengan Dr.&nbsp;Vinothan</span></a>
           </div>
-          <p class="badges"><span class="badge badge-quiet num"><span data-icon="shield"></span><span lang="en">MMC No. 78769</span><span lang="ms">No. MMC 78769</span></span></p>
-          <p class="doc-bio"><span lang="en">Dr.&nbsp;Vinothan takes a patient-centred approach to each consultation.</span><span lang="ms">Dr.&nbsp;Vinothan mengamalkan pendekatan berpusatkan pesakit dalam setiap konsultasi.</span></p>
-          <a class="btn btn-outline" href="appointment.html?doctor=vinothan"><span data-icon="calendar"></span><span lang="en">Book with Dr.&nbsp;Vinothan</span><span lang="ms">Buat janji temu dengan Dr.&nbsp;Vinothan</span></a>
         </article>
-        <article class="card doc-card" aria-labelledby="home-dr-n">
-          <div class="doc-top">
-            <!-- Portrait: add <img src="..." alt=""> inside .avatar and it covers the initials. -->
-            <div class="avatar" aria-hidden="true">NB</div>
-            <div>
-              <h3 id="home-dr-n" class="doc-name">Dr.&nbsp;Neesshalini Bala Raj</h3>
-              <p class="doc-role"><span lang="en">Resident doctor · Co-owner</span><span lang="ms">Doktor tetap · Pemilik bersama</span></p>
-              <p class="doc-role"><span lang="en">Registered medical practitioner</span><span lang="ms">Pengamal perubatan berdaftar</span></p>
-            </div>
+        <article class="doc" aria-labelledby="home-neesshalini">
+          <!-- Portrait: put <img src="..." alt="" width="800" height="1000"> here and it stands beside the text. Nothing else changes. -->
+          <div class="doc-text">
+            <h3 id="home-neesshalini">Dr.&nbsp;Neesshalini <span>Bala Raj</span></h3>
+            <p class="doc-role"><span lang="en">Resident doctor · Co-owner</span><span lang="ms">Doktor tetap · Pemilik bersama</span></p>
+            <p class="doc-note"><span lang="en">Female doctor, by appointment only</span><span lang="ms">Doktor wanita, dengan janji temu sahaja</span></p>
+            <p class="doc-bio"><span lang="en">Dr.&nbsp;Neesshalini sees patients of all ages, with a focus on patient education and continuity of care.</span><span lang="ms">Dr.&nbsp;Neesshalini merawat pesakit semua peringkat umur, dengan tumpuan pada pendidikan pesakit dan rawatan susulan yang berterusan.</span></p>
+            <p class="doc-reg num"><span lang="en">Registered medical practitioner, MMC&nbsp;No.&nbsp;94686</span><span lang="ms">Pengamal perubatan berdaftar, No.&nbsp;MMC&nbsp;94686</span></p>
+            <a class="btn btn-line" href="appointment.html?doctor=neesshalini"><span lang="en">Book with Dr.&nbsp;Neesshalini</span><span lang="ms">Buat janji temu dengan Dr.&nbsp;Neesshalini</span></a>
           </div>
-          <p class="badges"><span class="badge badge-quiet num"><span data-icon="shield"></span><span lang="en">MMC No. 94686</span><span lang="ms">No. MMC 94686</span></span> <span class="badge"><span data-icon="user"></span><span lang="en">Female doctor · by appointment only</span><span lang="ms">Doktor wanita · dengan janji temu sahaja</span></span></p>
-          <p class="doc-bio"><span lang="en">Dr.&nbsp;Neesshalini sees patients of all ages, with a focus on patient education and continuity of care.</span><span lang="ms">Dr.&nbsp;Neesshalini merawat pesakit semua peringkat umur, dengan tumpuan pada pendidikan pesakit dan rawatan susulan yang berterusan.</span></p>
-          <a class="btn btn-outline" href="appointment.html?doctor=neesshalini"><span data-icon="calendar"></span><span lang="en">Book with Dr.&nbsp;Neesshalini</span><span lang="ms">Buat janji temu dengan Dr.&nbsp;Neesshalini</span></a>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="sec marble" aria-labelledby="panels-title">
-    <div class="wrap grid">
-      <div class="left">
-        <p class="eyebrow"><span lang="en">Our panels</span><span lang="ms">Panel kami</span></p>
-        <h2 id="panels-title" class="t-64"><span lang="en">Corporate panels &amp; TPAs we accept</span><span lang="ms">Panel korporat &amp; TPA yang kami terima</span></h2>
-        <p class="mt-m muted"><span lang="en">Panel patients: please bring your panel card and IC when you visit.</span><span lang="ms">Pesakit panel: sila bawa kad panel dan kad pengenalan (IC) anda semasa berkunjung.</span></p>
-        <div class="btns mt-m">
-          <a class="btn" href="panels.html"><span data-icon="search"></span><span lang="en">Search the panel directory</span><span lang="ms">Cari dalam direktori panel</span></a>
-          <a class="btn btn-outline" href="partner.html"><span lang="en">Partner with us</span><span lang="ms">Jalin kerjasama dengan kami</span></a>
-        </div>
-      </div>
-      <div class="right">
-        <div class="pl-group">
-          <h3 class="list-h"><span lang="en">Malaysia</span><span lang="ms">Malaysia</span></h3>
-          <ul class="pl-cards" role="list">
-            <li class="card pl-card"><span data-icon="shield"></span><span class="pl-name">Emas Care Plus</span></li>
-            <li class="card pl-card"><span data-icon="shield"></span><span class="pl-name">Health Connect – MediExpress</span></li>
-            <li class="card pl-card"><span data-icon="shield"></span><span class="pl-name">Mednefits</span></li>
-            <li class="card pl-card"><span data-icon="shield"></span><span class="pl-name">Red Alert</span></li>
-            <li class="card pl-card"><span data-icon="shield"></span><span class="pl-name">Healthmetrics</span></li>
-            <li class="card pl-card"><span data-icon="shield"></span><span class="pl-name">PM Care</span></li>
-          </ul>
-        </div>
-        <div class="pl-group">
-          <h3 class="list-h"><span lang="en">Singapore</span><span lang="ms">Singapura</span></h3>
-          <ul class="pl-cards" role="list">
-            <li class="card pl-card"><span data-icon="shield"></span><span class="pl-name">iXchange</span></li>
-            <li class="card pl-card"><span data-icon="shield"></span><span class="pl-name">Raffles Medical Group</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="visit-title">
-    <div class="wrap grid">
-      <figure class="photo visit-photo" style="--pos: 40% 62%">
-        <img src="assets/img/gallery/waiting-area-720.webp" srcset="assets/img/gallery/waiting-area-720.webp 720w, assets/img/gallery/waiting-area.webp 900w" sizes="(min-width: 960px) 50vw, 92vw" width="900" height="1200" loading="lazy"
+  <section class="visit" aria-labelledby="visit-title">
+    <figure class="visit-photo">
+      <img src="assets/img/gallery/waiting-area-wide-640.webp" srcset="assets/img/gallery/waiting-area-wide-640.webp 640w, assets/img/gallery/waiting-area-wide.webp 960w" sizes="(min-width: 960px) 50vw, 100vw" width="960" height="1040" loading="lazy"
              alt="Ruang menunggu yang terang dengan deretan kerusi dan mesin air minuman"
              data-en-alt="Bright waiting area with rows of seats and a water dispenser"
              data-ms-alt="Ruang menunggu yang terang dengan deretan kerusi dan mesin air minuman">
-        <figcaption><span lang="en">Waiting area, ground floor</span><span lang="ms">Ruang menunggu, tingkat bawah</span></figcaption>
-      </figure>
-      <div class="visit-text">
-        <p class="eyebrow"><span lang="en">Location</span><span lang="ms">Lokasi</span></p>
-        <h2 id="visit-title" class="t-64"><span lang="en">Hours &amp; location</span><span lang="ms">Waktu &amp; lokasi</span></h2>
-        <div class="card visit-card">
-          <dl class="rows">
-            <div><dt><span lang="en">Daily</span><span lang="ms">Setiap hari</span></dt><dd class="val num"><span lang="en">9:00 AM – 10:00 PM</span><span lang="ms">9.00 pagi – 10.00 malam</span></dd></div>
-            <div><dt><span lang="en">Break</span><span lang="ms">Rehat</span></dt><dd class="val num"><span lang="en">2:00 – 3:00 PM</span><span lang="ms">2.00 – 3.00 petang</span></dd></div>
-          </dl>
-          <p class="note mt-m"><span lang="en">Open every day, including public holidays. Closed only on Deepavali (2 days).</span><span lang="ms">Buka setiap hari termasuk cuti umum. Tutup pada Hari Deepavali sahaja (2 hari).</span></p>
-          <address class="letterhead mt-m">
-            <strong>Klinik VN Medic</strong>
-            No. 57 <span lang="en">(Ground Floor)</span><span lang="ms">(Tingkat Bawah)</span><br>Jalan Flora 1/9<br>Taman Pulai Flora<br>81300 Skudai, Johor
-          </address>
-        </div>
-        <div class="btns mt-m">
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Klinik+VN+Medic+No+57+Jalan+Flora+1%2F9+Taman+Pulai+Flora+81300+Skudai+Johor" target="_blank" rel="noopener"><span data-icon="pin"></span><span lang="en">Get directions on Google Maps</span><span lang="ms">Tunjuk arah di Google Maps</span></a>
-          <a class="btn btn-outline" href="tel:+6074702230"><span data-icon="phone"></span><span lang="en">Call</span><span lang="ms">Telefon</span>&nbsp;<span class="num">07-470 2230</span></a>
-        </div>
-        <p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Klinik+VN+Medic+No+57+Jalan+Flora+1%2F9+Taman+Pulai+Flora+81300+Skudai+Johor" target="_blank" rel="noopener"><span lang="en">Google reviews</span><span lang="ms">Ulasan Google</span></a></p>
+      <figcaption><span lang="en">Waiting area, ground floor</span><span lang="ms">Ruang menunggu, tingkat bawah</span></figcaption>
+    </figure>
+    <div class="visit-text">
+      <h2 id="visit-title"><span lang="en">Hours &amp; location</span><span lang="ms">Waktu &amp; lokasi</span></h2>
+      <p class="hours-big num"><span lang="en">9 AM – 10 PM</span><span lang="ms">9 pagi – 10 malam</span></p>
+      <p class="hours-sub num"><span lang="en">Open daily. <span class="nw">Break 2:00 – 3:00 PM.</span></span><span lang="ms">Buka setiap hari. <span class="nw">Rehat 2.00 – 3.00 petang.</span></span></p>
+      <div class="day-bar num" data-day-bar aria-hidden="true"><i></i><i></i><i></i><b></b>
+        <span style="--at:0">9</span><span style="--at:5">2</span><span style="--at:6">3</span><span style="--at:13">10</span></div>
+      <p class="hours-note"><span lang="en">Open every day, including public holidays. Closed only on Deepavali (2 days).</span><span lang="ms">Buka setiap hari termasuk cuti umum. Tutup pada Hari Deepavali sahaja (2 hari).</span></p>
+      <address>No. 57 <span lang="en">(Ground Floor)</span><span lang="ms">(Tingkat Bawah)</span><br>Jalan Flora 1/9, Taman Pulai Flora<br>81300 Skudai, Johor</address>
+      <div class="btns">
+        <a class="btn btn-lg" href="https://www.google.com/maps/search/?api=1&amp;query=Klinik+VN+Medic+No+57+Jalan+Flora+1%2F9+Taman+Pulai+Flora+81300+Skudai+Johor" target="_blank" rel="noopener"><span data-icon="pin"></span><span lang="en">Directions on Google Maps</span><span lang="ms">Tunjuk arah di Google Maps</span></a>
+        <a class="btn btn-lg btn-line" href="tel:+6074702230"><span data-icon="phone"></span><span><span lang="en">Call</span><span lang="ms">Telefon</span> <span class="num">07-470 2230</span></span></a>
       </div>
+      <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Klinik+VN+Medic+No+57+Jalan+Flora+1%2F9+Taman+Pulai+Flora+81300+Skudai+Johor" target="_blank" rel="noopener"><span lang="en">Google reviews</span><span lang="ms">Ulasan Google</span></a>
     </div>
   </section>
 
-  <section class="sec marble" aria-labelledby="about-title">
-    <div class="wrap grid">
-      <div class="most">
-        <p class="eyebrow"><span lang="en">About us</span><span lang="ms">Tentang kami</span></p>
-        <h2 id="about-title" class="t-64"><span lang="en">Care for every stage of your family’s life</span><span lang="ms">Rawatan untuk seisi keluarga, pada setiap peringkat umur</span></h2>
+  <section class="sec panels" aria-labelledby="panels-title">
+    <div class="wrap">
+      <h2 id="panels-title"><span lang="en">Corporate panels &amp; TPAs we accept</span><span lang="ms">Panel korporat &amp; TPA yang kami terima</span></h2>
+      <div class="panel-lists">
+        <div class="panel-my">
+          <h3>Malaysia</h3>
+          <ul role="list"><li>Emas Care Plus</li><li>Health Connect – MediExpress</li><li>Mednefits</li><li>Red Alert</li><li>Healthmetrics</li><li>PM Care</li></ul>
+        </div>
+        <div>
+          <h3><span lang="en">Singapore</span><span lang="ms">Singapura</span></h3>
+          <ul role="list"><li>iXchange</li><li>Raffles Medical Group</li></ul>
+        </div>
       </div>
-      <div class="right gap">
-        <p class="standfirst" lang="en">At VN Medic, we provide comprehensive primary healthcare and corporate medical solutions designed for individuals, families, and businesses. From routine preventive check-ups and minor procedures to long-term chronic disease management, we see patients in a comfortable setting.</p>
-        <p class="standfirst" lang="ms">Di VN Medic, kami menyediakan penjagaan kesihatan primer yang menyeluruh serta perkhidmatan perubatan korporat untuk individu, keluarga dan syarikat. Daripada pemeriksaan kesihatan berkala dan prosedur kecil hinggalah rawatan jangka panjang penyakit kronik, kami menerima pesakit dalam suasana yang selesa.</p>
-        <p class="mt-m"><a class="link" href="about.html"><span lang="en">More about the clinic</span><span lang="ms">Lebih lanjut tentang klinik</span></a></p>
+      <div class="panel-foot">
+        <p><span lang="en">Panel patients: please bring your panel card and IC when you visit.</span><span lang="ms">Pesakit panel: sila bawa kad panel dan kad pengenalan (IC) anda semasa berkunjung.</span></p>
+        <div class="btns">
+          <a class="btn btn-line" href="panels.html"><span lang="en">Search the panel directory</span><span lang="ms">Cari dalam direktori panel</span></a>
+          <a class="btn btn-line" href="partner.html"><span lang="en">Partner with us</span><span lang="ms">Jalin kerjasama dengan kami</span></a>
+        </div>
       </div>
     </div>
   </section>

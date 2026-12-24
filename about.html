@@ -14,8 +14,10 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/figtree-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/content.css">
 <script>(function(d,l){try{l=/[?&]lang=(ms|en)\b/.exec(location.search);l=l&&l[1];if(l)localStorage.setItem('vnLang',l);else l=localStorage.getItem('vnLang')}catch(e){}if(l==='en'){d.classList.remove('lang-ms');d.lang='en'}})(document.documentElement)</script>
 <script src="assets/js/status.js" defer></script>
 <script src="assets/js/main.js" defer></script>
@@ -24,100 +26,74 @@
 <header id="site-header"></header>
 
 <main id="main" tabindex="-1">
-  <section class="page-head lead" aria-labelledby="who-title">
-    <div class="wrap grid">
-      <p class="eyebrow"><span lang="en">Klinik VN Medic</span><span lang="ms">Klinik VN Medic</span></p>
-      <h1><span lang="en">About us</span><span lang="ms">Tentang kami</span></h1>
-      <p class="lead-line t-64"><span lang="en">Welcome to VN Medic Clinic.</span><span lang="ms">Selamat datang ke Klinik VN Medic.</span></p>
-      <figure class="photo about-photo gap" style="--pos: 40% 66%">
-        <img src="assets/img/gallery/waiting-area-720.webp" srcset="assets/img/gallery/waiting-area-720.webp 720w, assets/img/gallery/waiting-area.webp 900w" sizes="(min-width: 960px) 63vw, (min-width: 600px) 92vw, 50vw" width="900" height="1200" fetchpriority="high"
-             alt="Ruang menunggu yang terang di Klinik VN Medic dengan deretan kerusi"
-             data-en-alt="Bright waiting area at Klinik VN Medic with rows of seats"
-             data-ms-alt="Ruang menunggu yang terang di Klinik VN Medic dengan deretan kerusi">
-        <figcaption><span lang="en">Waiting area, ground floor</span><span lang="ms">Ruang menunggu, tingkat bawah</span></figcaption>
-      </figure>
-      <div class="about-side gap">
-        <p class="eyebrow"><span lang="en">About us</span><span lang="ms">Tentang kami</span></p>
-        <h2 id="who-title" class="t-32"><span lang="en">Who we are</span><span lang="ms">Siapa kami</span></h2>
-        <p lang="en">At VN Medic, we provide comprehensive primary healthcare and corporate medical solutions designed for individuals, families, and businesses. With a focus on prevention, our clinic serves as a healthcare hub tailored to the needs of modern lifestyles and workplaces.</p>
-      <p lang="ms">Di VN Medic, kami menyediakan penjagaan kesihatan primer yang menyeluruh serta perkhidmatan perubatan korporat untuk individu, keluarga dan syarikat. Dengan penekanan pada pencegahan, klinik kami menjadi pusat kesihatan yang sesuai dengan gaya hidup moden dan keperluan di tempat kerja.</p>
-        <p lang="en">Beyond community medicine, VN Medic also focuses on corporate panel partnerships. We understand that a healthy workforce drives business success. We collaborate with companies across various industries to manage employee health, providing pre-employment screenings, routine health audits, occupational care, and prompt care for minor injuries.</p>
-      <p lang="ms">Selain merawat masyarakat setempat, VN Medic memberi tumpuan khusus kepada kerjasama panel korporat. Kami faham bahawa pekerja yang sihat menyumbang kepada kejayaan syarikat. Kami bekerjasama dengan syarikat daripada pelbagai industri untuk menguruskan kesihatan pekerja, termasuk saringan prapekerjaan, pemeriksaan kesihatan berkala, kesihatan pekerjaan dan rawatan segera untuk kecederaan ringan.</p>
-        <div class="stack mt-m">
-          <a class="link" href="services.html"><span lang="en">Our services</span><span lang="ms">Perkhidmatan kami</span></a>
-          <a class="link" href="partner.html"><span lang="en">Partner with us</span><span lang="ms">Jalin kerjasama dengan kami</span></a>
-        </div>
+  <div class="page-head"><div class="wrap">
+    <h1><span lang="en">About us</span><span lang="ms">Tentang kami</span></h1>
+    <p><span lang="en">Welcome to VN Medic Clinic.</span><span lang="ms">Selamat datang ke Klinik VN Medic.</span></p>
+  </div></div>
+
+  <section class="ab-who" aria-labelledby="who-title">
+    <figure class="cap-photo">
+      <img src="assets/img/gallery/waiting-area-720.webp" srcset="assets/img/gallery/waiting-area-720.webp 720w, assets/img/gallery/waiting-area.webp 900w" sizes="(min-width: 960px) 56vw, 100vw" width="900" height="1200" fetchpriority="high" style="object-position: 50% 78%"
+           alt="Ruang menunggu yang terang di Klinik VN Medic dengan deretan kerusi"
+           data-en-alt="Bright waiting area at Klinik VN Medic with rows of seats"
+           data-ms-alt="Ruang menunggu yang terang di Klinik VN Medic dengan deretan kerusi">
+      <figcaption><span lang="en">Waiting area, ground floor</span><span lang="ms">Ruang menunggu, tingkat bawah</span></figcaption>
+    </figure>
+    <div class="ab-story">
+      <h2 id="who-title"><span lang="en">Who we are</span><span lang="ms">Siapa kami</span></h2>
+      <div class="prose">
+        <p><span lang="en">At VN Medic, we provide comprehensive primary healthcare and corporate medical solutions designed for individuals, families, and businesses. With a focus on prevention, our clinic serves as a healthcare hub tailored to the needs of modern lifestyles and workplaces.</span><span lang="ms">Di VN Medic, kami menyediakan penjagaan kesihatan primer yang menyeluruh serta perkhidmatan perubatan korporat untuk individu, keluarga dan syarikat. Dengan penekanan pada pencegahan, klinik kami menjadi pusat kesihatan yang sesuai dengan gaya hidup moden dan keperluan di tempat kerja.</span></p>
+        <p><span lang="en">Beyond community medicine, VN Medic also focuses on corporate panel partnerships. We understand that a healthy workforce drives business success. We collaborate with companies across various industries to manage employee health, providing pre-employment screenings, routine health audits, occupational care, and prompt care for minor injuries.</span><span lang="ms">Selain merawat masyarakat setempat, VN Medic memberi tumpuan khusus kepada kerjasama panel korporat. Kami faham bahawa pekerja yang sihat menyumbang kepada kejayaan syarikat. Kami bekerjasama dengan syarikat daripada pelbagai industri untuk menguruskan kesihatan pekerja, termasuk saringan prapekerjaan, pemeriksaan kesihatan berkala, kesihatan pekerjaan dan rawatan segera untuk kecederaan ringan.</span></p>
       </div>
+      <p class="ab-links"><a class="link" href="services.html"><span lang="en">Our services</span><span lang="ms">Perkhidmatan kami</span></a> <a class="link" href="partner.html"><span lang="en">Partner with us</span><span lang="ms">Jalin kerjasama dengan kami</span></a></p>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="vision-title">
-    <div class="wrap">
-      <p class="eyebrow"><span lang="en">Our vision</span><span lang="ms">Visi kami</span></p>
-      <h2 id="vision-title" class="sr-only"><span lang="en">Our vision</span><span lang="ms">Visi kami</span></h2>
-      <p class="pullquote t-64"><span lang="en">To transform community and workplace health by delivering healthcare services built on modern facilities and strong corporate partnerships.</span><span lang="ms">Mengubah tahap kesihatan komuniti dan tempat kerja melalui perkhidmatan kesihatan, berteraskan kemudahan moden dan kerjasama korporat yang kukuh.</span></p>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="mission-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow"><span lang="en">About us</span><span lang="ms">Tentang kami</span></p>
-        <h2 id="mission-title" class="t-64"><span lang="en">Our mission</span><span lang="ms">Misi kami</span></h2>
-      </div>
-      <ol class="duo" role="list">
-        <li class="card">
-          <span class="no">01</span>
+  <div class="sec wrap ab-aims">
+    <section aria-labelledby="vision-title">
+      <h2 id="vision-title"><span lang="en">Our vision</span><span lang="ms">Visi kami</span></h2>
+      <p class="ab-vision"><span lang="en">To transform community and workplace health by delivering healthcare services built on modern facilities and strong corporate partnerships.</span><span lang="ms">Mengubah tahap kesihatan komuniti dan tempat kerja melalui perkhidmatan kesihatan, berteraskan kemudahan moden dan kerjasama korporat yang kukuh.</span></p>
+    </section>
+    <section aria-labelledby="mission-title">
+      <h2 id="mission-title"><span lang="en">Our mission</span><span lang="ms">Misi kami</span></h2>
+      <ul class="ab-mission" role="list">
+        <li>
           <h3><span lang="en">Empower businesses</span><span lang="ms">Memperkasakan perniagaan</span></h3>
           <p><span lang="en">To empower businesses and protect workforce productivity by delivering reliable corporate panel services, preventive health screenings, and streamlined occupational medical care.</span><span lang="ms">Memperkasakan perniagaan dan melindungi produktiviti tenaga kerja melalui perkhidmatan panel korporat yang boleh diharapkan, saringan kesihatan pencegahan dan perkhidmatan kesihatan pekerjaan yang teratur.</span></p>
         </li>
-        <li class="card">
-          <span class="no">02</span>
+        <li>
           <h3><span lang="en">Advance community health</span><span lang="ms">Memajukan kesihatan komuniti</span></h3>
           <p><span lang="en">To advance community health through diagnostic technology, medical assessments, and modern facilities that support primary care for every patient.</span><span lang="ms">Memajukan kesihatan komuniti melalui teknologi diagnostik, penilaian perubatan dan kemudahan moden yang menyokong penjagaan primer untuk setiap pesakit.</span></p>
         </li>
-        <li class="card">
-          <span class="no">03</span>
+        <li>
           <h3><span lang="en">Proactive wellness</span><span lang="ms">Mencegah lebih baik daripada merawat</span></h3>
           <p><span lang="en">To shift healthcare from reactive treatment to proactive wellness by prioritising early disease detection, health education, and preventive medicine for families and corporate teams alike.</span><span lang="ms">Beralih daripada merawat selepas sakit kepada menjaga kesihatan lebih awal, dengan mengutamakan pengesanan awal penyakit, pendidikan kesihatan dan perubatan pencegahan untuk keluarga dan pekerja syarikat.</span></p>
         </li>
-        <li class="card">
-          <span class="no">04</span>
+        <li>
           <h3><span lang="en">Accessible, compassionate care</span><span lang="ms">Rawatan yang mudah diperoleh dan penyayang</span></h3>
           <p><span lang="en">To provide accessible, compassionate primary care to individuals while building strong healthcare partnerships with local organisations to foster a healthier society.</span><span lang="ms">Menyediakan penjagaan primer yang mudah diakses dan penuh belas ihsan kepada individu, di samping menjalin kerjasama kesihatan yang kukuh dengan organisasi tempatan demi masyarakat yang lebih sihat.</span></p>
         </li>
-      </ol>
-    </div>
-  </section>
+      </ul>
+    </section>
+  </div>
 
-  <section class="sec" aria-labelledby="why-title">
-    <div class="wrap grid">
-      <figure class="photo home-photo" style="--pos: 50% 30%">
-        <img src="assets/img/gallery/dispensary-counter-720.webp" srcset="assets/img/gallery/dispensary-counter-720.webp 720w, assets/img/gallery/dispensary-counter.webp 810w" sizes="(min-width: 960px) 38vw, (min-width: 600px) 92vw, 50vw" width="810" height="1080" loading="lazy"
-             alt="Tingkap kaunter ubat dengan rak ubat di belakangnya"
-             data-en-alt="Dispensary counter window with medicine shelves behind it"
-             data-ms-alt="Tingkap kaunter ubat dengan rak ubat di belakangnya">
-        <figcaption><span lang="en">Dispensary counter</span><span lang="ms">Kaunter ubat</span></figcaption>
-      </figure>
-      <div class="right why">
-        <p class="eyebrow"><span lang="en">Klinik VN Medic</span><span lang="ms">Klinik VN Medic</span></p>
-        <h2 id="why-title" class="t-64"><span lang="en">Why choose us?</span><span lang="ms">Mengapa pilih kami?</span></h2>
-        <div class="why-list">
-        <div class="card why-item"><span class="ico"><span data-icon="users"></span></span><div>
-        <h3><span lang="en">Comprehensive care for all ages</span><span lang="ms">Penjagaan menyeluruh untuk semua peringkat umur</span></h3>
-        <p class="muted" lang="en">From childhood fevers and vaccinations to adult health screenings and senior chronic care, we provide primary healthcare for every stage of your family’s life.</p>
-      <p class="muted" lang="ms">Daripada demam kanak-kanak dan vaksinasi hinggalah saringan kesihatan dewasa dan penjagaan penyakit kronik warga emas, kami menyediakan penjagaan kesihatan primer untuk setiap peringkat kehidupan keluarga anda.</p>
-        </div></div>
-        <div class="card why-item"><span class="ico"><span data-icon="door"></span></span><div>
-        <h3><span lang="en">Family-friendly &amp; accessible</span><span lang="ms">Mesra keluarga &amp; mudah diakses</span></h3>
-        <p class="muted" lang="en">A clean, comfortable waiting area with easy ground-floor access and dedicated care for children, adults, and seniors.</p>
-      <p class="muted" lang="ms">Ruang menunggu yang bersih dan selesa, akses mudah di tingkat bawah serta penjagaan khusus untuk kanak-kanak, orang dewasa dan warga emas.</p>
-        </div></div>
-        </div>
-        <div class="actions">
-          <a class="btn btn-lg" href="appointment.html"><span data-icon="calendar"></span><span lang="en">Book an appointment</span><span lang="ms">Buat janji temu</span></a>
-          <a class="link" href="doctors.html"><span lang="en">Meet our doctors</span><span lang="ms">Kenali doktor kami</span></a>
-        </div>
+  <section class="split split-r" aria-labelledby="why-title">
+    <figure class="cap-photo">
+      <img src="assets/img/gallery/dispensary-counter-720.webp" srcset="assets/img/gallery/dispensary-counter-720.webp 720w, assets/img/gallery/dispensary-counter.webp 810w" sizes="(min-width: 960px) 50vw, 100vw" width="810" height="1080" loading="lazy" style="object-position: 50% 42%"
+           alt="Tingkap kaunter ubat dengan rak ubat di belakangnya"
+           data-en-alt="Dispensary counter window with medicine shelves behind it"
+           data-ms-alt="Tingkap kaunter ubat dengan rak ubat di belakangnya">
+      <figcaption><span lang="en">Dispensary counter</span><span lang="ms">Kaunter ubat</span></figcaption>
+    </figure>
+    <div class="split-text">
+      <h2 id="why-title"><span lang="en">Why choose us?</span><span lang="ms">Mengapa pilih kami?</span></h2>
+      <h3><span lang="en">Comprehensive care for all ages</span><span lang="ms">Penjagaan menyeluruh untuk semua peringkat umur</span></h3>
+      <p><span lang="en">From childhood fevers and vaccinations to adult health screenings and senior chronic care, we provide primary healthcare for every stage of your family’s life.</span><span lang="ms">Daripada demam kanak-kanak dan vaksinasi hinggalah saringan kesihatan dewasa dan penjagaan penyakit kronik warga emas, kami menyediakan penjagaan kesihatan primer untuk setiap peringkat kehidupan keluarga anda.</span></p>
+      <h3><span lang="en">Family-friendly &amp; accessible</span><span lang="ms">Mesra keluarga &amp; mudah diakses</span></h3>
+      <p><span lang="en">A clean, comfortable waiting area with easy ground-floor access and dedicated care for children, adults, and seniors.</span><span lang="ms">Ruang menunggu yang bersih dan selesa, akses mudah di tingkat bawah serta penjagaan khusus untuk kanak-kanak, orang dewasa dan warga emas.</span></p>
+      <div class="btns">
+        <a class="btn btn-lg" href="appointment.html"><span lang="en">Book an appointment</span><span lang="ms">Buat janji temu</span></a>
+        <a class="btn btn-lg btn-line" href="doctors.html"><span lang="en">Meet our doctors</span><span lang="ms">Kenali doktor kami</span></a>
       </div>
     </div>
   </section>

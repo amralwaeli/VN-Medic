@@ -14,8 +14,9 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/figtree-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
 <script>(function(d,l){try{l=/[?&]lang=(ms|en)\b/.exec(location.search);l=l&&l[1];if(l)localStorage.setItem('vnLang',l);else l=localStorage.getItem('vnLang')}catch(e){}if(l==='en'){d.classList.remove('lang-ms');d.lang='en'}})(document.documentElement)</script>
 <script src="assets/js/status.js" defer></script>
 <script src="assets/js/main.js" defer></script>
@@ -24,73 +25,51 @@
 <header id="site-header"></header>
 
 <main id="main" tabindex="-1">
-  <section class="band contact-lead" aria-labelledby="contact-h1">
+  <section class="page-head call" aria-labelledby="contact-h1">
     <div class="wrap">
-      <p class="eyebrow"><span lang="en">Klinik VN Medic</span><span lang="ms">Klinik VN Medic</span></p>
-      <h1 id="contact-h1" class="t-64"><span lang="en">Contact us</span><span lang="ms">Hubungi kami</span></h1>
-      <p class="mt-m"><span lang="en">Calls and WhatsApp: Mon–Sun, 9.00&nbsp;am&nbsp;–&nbsp;9.45&nbsp;pm.</span><span lang="ms">Panggilan dan WhatsApp: Isnin–Ahad, 9.00&nbsp;pagi&nbsp;–&nbsp;9.45&nbsp;malam.</span></p>
-      <a class="big-number num" href="tel:+6074702230">07-470 2230</a>
+      <h1 id="contact-h1"><span lang="en">Contact us</span><span lang="ms">Hubungi kami</span></h1>
+      <p><span lang="en">Calls and WhatsApp: Mon–Sun, <span class="nw">9.00 am – 9.45 pm.</span></span><span lang="ms">Panggilan dan WhatsApp: Isnin–Ahad, <span class="nw">9.00 pagi – 9.45 malam.</span></span></p>
+      <a class="call-number num" href="tel:+6074702230">07-470 2230</a>
       <div class="btns">
-        <a class="btn btn-lg" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span>WhatsApp</a>
-        <a class="btn btn-lg btn-outline" href="tel:+6074702230"><span data-icon="phone"></span><span lang="en">Call</span><span lang="ms">Telefon</span></a>
+        <a class="btn btn-lg" href="tel:+6074702230"><span data-icon="phone"></span><span lang="en">Call</span><span lang="ms">Telefon</span></a>
+        <a class="btn btn-lg btn-line" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span>WhatsApp</a>
       </div>
     </div>
   </section>
 
-  <section class="sec first" aria-labelledby="channels-title">
-    <div class="wrap grid">
-      <div class="left">
-        <p class="eyebrow"><span lang="en">Contact us</span><span lang="ms">Hubungi kami</span></p>
-        <h2 id="channels-title" class="t-64"><span lang="en">Talk to the clinic</span><span lang="ms">Hubungi klinik</span></h2>
-        <p class="mt-m muted"><span lang="en">Reach us by WhatsApp, phone or email, or visit us in Taman Pulai Flora, Skudai.</span><span lang="ms">Hubungi kami melalui WhatsApp, telefon atau e‑mel, atau kunjungi kami di Taman Pulai Flora, Skudai.</span></p>
-      </div>
-      <ul class="right channels" role="list">
-        <li><a class="card channel" href="tel:+6074702230"><span class="ico"><span data-icon="phone"></span></span><span><span class="channel-k"><span lang="en">Call</span><span lang="ms">Telefon</span></span><span class="channel-v num">07-470 2230</span></span></a></li>
-        <li><a class="card channel" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span class="ico"><span data-icon="whatsapp"></span></span><span><span class="channel-k">WhatsApp</span><span class="channel-v num">07-470 2230</span></span></a></li>
-        <li class="channel-wide"><a class="card channel" href="mailto:info@vn-medic.com"><span class="ico"><span data-icon="mail"></span></span><span><span class="channel-k"><span lang="en">Email</span><span lang="ms">E-mel</span></span><span class="channel-v">info@vn-medic.com</span></span></a></li>
-        <li class="channel-wide"><div class="card channel"><span class="ico"><span data-icon="pin"></span></span><span><span class="channel-k"><span lang="en">Address</span><span lang="ms">Alamat</span></span><span class="channel-v">No. 57 <span lang="en">(Ground Floor)</span><span lang="ms">(Tingkat Bawah)</span>, Jalan Flora 1/9, Taman Pulai Flora, 81300 Skudai, Johor</span>
-          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Klinik+VN+Medic+No+57+Jalan+Flora+1%2F9+Taman+Pulai+Flora+81300+Skudai+Johor" target="_blank" rel="noopener"><span lang="en">Directions on Google Maps</span><span lang="ms">Tunjuk arah di Google Maps</span></a></span></div></li>
-        <li><a class="card channel" href="https://www.instagram.com/klinikvnmedicc/" target="_blank" rel="noopener"><span class="ico"><span data-icon="instagram"></span></span><span><span class="channel-k">Instagram</span><span class="channel-v">@klinikvnmedicc</span></span></a></li>
-        <li><a class="card channel" href="https://www.facebook.com/search/top?q=Klinik%20VN%20Medic" target="_blank" rel="noopener"><span class="ico"><span data-icon="facebook"></span></span><span><span class="channel-k">Facebook</span><span class="channel-v">Klinik VN Medic</span></span></a></li>
-        <li><a class="card channel" href="https://www.tiktok.com/search?q=Klinik%20VN%20Medic" target="_blank" rel="noopener"><span class="ico"><span data-icon="tiktok"></span></span><span><span class="channel-k">TikTok</span><span class="channel-v">Klinik VN Medic</span></span></a></li>
-      </ul>
-    </div>
+  <section class="wrap reach" aria-labelledby="channels-title">
+    <h2 id="channels-title" class="sr-only"><span lang="en">Email, address and social media</span><span lang="ms">E-mel, alamat dan media sosial</span></h2>
+    <dl>
+      <div><dt><span lang="en">Email</span><span lang="ms">E-mel</span></dt><dd><a href="mailto:info@vn-medic.com">info@vn-medic.com</a></dd></div>
+      <div><dt><span lang="en">Address</span><span lang="ms">Alamat</span></dt><dd><address>No. 57 <span lang="en">(Ground Floor)</span><span lang="ms">(Tingkat Bawah)</span>, <span class="nw">Jalan Flora 1/9</span>, <span class="nw">Taman Pulai Flora</span>, <span class="nw">81300 Skudai</span>, Johor</address>
+        <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Klinik+VN+Medic+No+57+Jalan+Flora+1%2F9+Taman+Pulai+Flora+81300+Skudai+Johor" target="_blank" rel="noopener"><span lang="en">Directions on Google Maps</span><span lang="ms">Tunjuk arah di Google Maps</span></a></dd></div>
+      <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/klinikvnmedicc/" target="_blank" rel="noopener">@klinikvnmedicc</a></dd></div>
+      <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/search/top?q=Klinik%20VN%20Medic" target="_blank" rel="noopener">Klinik VN Medic</a></dd></div>
+      <div><dt>TikTok</dt><dd><a href="https://www.tiktok.com/search?q=Klinik%20VN%20Medic" target="_blank" rel="noopener">Klinik VN Medic</a></dd></div>
+    </dl>
   </section>
 
-  <section class="sec marble" aria-labelledby="hours-title">
-    <div class="wrap grid">
-      <div class="left">
-        <p class="eyebrow"><span lang="en">Open daily</span><span lang="ms">Buka setiap hari</span></p>
-        <h2 id="hours-title" class="t-64"><span lang="en">Opening hours</span><span lang="ms">Waktu operasi</span></h2>
-        <p class="mt-m"><span class="status" data-clinic-status></span></p>
-        <p class="mt-m"><strong><span lang="en">Book an appointment. Walk-ins are welcome too.</span><span lang="ms">Buat janji temu. Pesakit tanpa janji temu juga dialu‑alukan.</span></strong> <span lang="en">To see our female doctor, Dr.&nbsp;Neesshalini, please book first.</span><span lang="ms">Untuk berjumpa doktor wanita kami, Dr.&nbsp;Neesshalini, sila buat janji temu dahulu.</span></p>
-      </div>
-      <div class="right card hours-card" data-hours></div>
+  <div class="sec sec-mist">
+    <div class="wrap halves">
+      <section aria-labelledby="hours-title">
+        <h2 id="hours-title"><span lang="en">Opening hours</span><span lang="ms">Waktu operasi</span></h2>
+        <p class="hours-big num"><span lang="en">9 AM – 10 PM</span><span lang="ms">9 pagi – 10 malam</span></p>
+        <p class="hours-sub num"><span lang="en">Open daily. <span class="nw">Break 2:00 – 3:00 PM.</span></span><span lang="ms">Buka setiap hari. <span class="nw">Rehat 2.00 – 3.00 petang.</span></span></p>
+        <div class="day-bar num" data-day-bar aria-hidden="true"><i></i><i></i><i></i><b></b>
+          <span style="--at:0">9</span><span style="--at:5">2</span><span style="--at:6">3</span><span style="--at:13">10</span></div>
+        <p data-clinic-status></p>
+        <p class="hours-note"><span lang="en">Open every day, including public holidays. Closed only on Deepavali (2 days).</span><span lang="ms">Buka setiap hari termasuk cuti umum. Tutup pada Hari Deepavali sahaja (2 hari).</span></p>
+      </section>
+      <section aria-labelledby="forms-title">
+        <h2 id="forms-title"><span lang="en">Book or enquire online</span><span lang="ms">Buat janji temu atau pertanyaan dalam talian</span></h2>
+        <p><strong><span lang="en">Book an appointment. Walk-ins are welcome too.</span><span lang="ms">Buat janji temu. Pesakit tanpa janji temu juga dialu‑alukan.</span></strong> <span lang="en">To see our female doctor, Dr.&nbsp;Neesshalini, please book first.</span><span lang="ms">Untuk berjumpa doktor wanita kami, Dr.&nbsp;Neesshalini, sila buat janji temu dahulu.</span></p>
+        <ul class="rows stacked" role="list">
+          <li><a href="appointment.html"><b><span lang="en">Book an appointment</span><span lang="ms">Buat janji temu</span></b> <span class="what"><span lang="en">Schedule your visit. Our clinic team will contact you to confirm your booking.</span><span lang="ms">Pilih tarikh dan masa. Kakitangan klinik akan menghubungi anda untuk mengesahkan janji temu.</span></span></a></li>
+          <li><a href="partner.html"><b><span lang="en">Partner with us</span><span lang="ms">Jalin kerjasama dengan kami</span></b> <span class="what"><span lang="en">For companies, employers, insurance providers and TPAs.</span><span lang="ms">Untuk syarikat, majikan, penyedia insurans dan TPA.</span></span></a></li>
+        </ul>
+      </section>
     </div>
-  </section>
-
-  <section class="sec" aria-labelledby="forms-title">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow"><span lang="en">Forms</span><span lang="ms">Borang</span></p>
-        <h2 id="forms-title" class="t-64"><span lang="en">Book or enquire online</span><span lang="ms">Buat janji temu atau pertanyaan dalam talian</span></h2>
-      </div>
-      <div class="duo">
-        <div class="card">
-          <span class="ico"><span data-icon="calendar"></span></span>
-          <h3><span lang="en">Appointment booking form</span><span lang="ms">Borang janji temu</span></h3>
-          <p><span lang="en">Schedule your visit. Our clinic team will contact you to confirm your booking.</span><span lang="ms">Pilih tarikh dan masa. Kakitangan klinik akan menghubungi anda untuk mengesahkan janji temu.</span></p>
-          <a class="link" href="appointment.html"><span lang="en">Book an appointment</span><span lang="ms">Buat janji temu</span></a>
-        </div>
-        <div class="card">
-          <span class="ico"><span data-icon="building"></span></span>
-          <h3><span lang="en">Partner with us enquiry form</span><span lang="ms">Borang pertanyaan kerjasama</span></h3>
-          <p><span lang="en">For companies, employers, insurance providers and TPAs.</span><span lang="ms">Untuk syarikat, majikan, penyedia insurans dan TPA.</span></p>
-          <a class="link" href="partner.html"><span lang="en">Partner with us</span><span lang="ms">Jalin kerjasama dengan kami</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
+  </div>
 </main>
 
 <footer id="site-footer"></footer>

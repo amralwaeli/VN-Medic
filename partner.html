@@ -14,8 +14,9 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/figtree-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
 <script>(function(d,l){try{l=/[?&]lang=(ms|en)\b/.exec(location.search);l=l&&l[1];if(l)localStorage.setItem('vnLang',l);else l=localStorage.getItem('vnLang')}catch(e){}if(l==='en'){d.classList.remove('lang-ms');d.lang='en'}})(document.documentElement)</script>
 <script src="assets/js/status.js" defer></script>
 <script src="assets/js/main.js" defer></script>
@@ -25,30 +26,36 @@
 <header id="site-header"></header>
 
 <main id="main" tabindex="-1">
-  <div class="page-head tinted">
-    <div class="wrap grid">
-      <p class="eyebrow most"><span lang="en">For companies</span><span lang="ms">Untuk syarikat</span></p>
-      <h1 class="t-64 most"><span lang="en">Partner with us</span><span lang="ms">Jalin kerjasama dengan kami</span></h1>
-      <p class="intro most"><span lang="en">We welcome partnerships with companies, employers, insurance providers, third-party administrators (TPAs) and other organisations.</span><span lang="ms">Kami mengalu-alukan kerjasama dengan syarikat, majikan, penyedia insurans, pentadbir pihak ketiga (TPA) dan organisasi lain.</span></p>
+  <div class="page-head">
+    <div class="wrap">
+      <div>
+        <h1><span lang="en">Partner with us</span><span lang="ms">Jalin kerjasama dengan kami</span></h1>
+        <p><span lang="en">We welcome partnerships with companies, employers, insurance providers, third-party administrators (TPAs) and other organisations.</span><span lang="ms">Kami mengalu-alukan kerjasama dengan syarikat, majikan, penyedia insurans, pentadbir pihak ketiga (TPA) dan organisasi lain.</span></p>
+      </div>
+      <div class="head-side">
+        <p lang="en">Whether you are interested in corporate panel registration, employee health screening or pre-employment medical examinations, we would be happy to explore how our clinic can support your healthcare needs.</p>
+          <p lang="ms">Jika syarikat anda berminat dengan pendaftaran panel korporat, saringan kesihatan pekerja atau pemeriksaan perubatan prapekerjaan, kami sedia berbincang untuk memenuhi keperluan anda.</p>
+        <p><strong><span lang="en">Prefer to talk?</span><span lang="ms">Mahu bercakap terus dengan kami?</span></strong>
+          <span lang="en">Email</span><span lang="ms">E-mel</span> <a href="mailto:info@vn-medic.com">info@vn-medic.com</a>
+          <span lang="en">or call</span><span lang="ms">atau telefon</span> <a class="num" href="tel:+6074702230">07-470 2230</a>.</p>
+      </div>
     </div>
   </div>
 
-  <section class="sec form-sec" aria-label="Pertanyaan kerjasama" data-en-aria-label="Partnership enquiry" data-ms-aria-label="Pertanyaan kerjasama">
-    <div class="wrap grid">
-      <div class="form-main">
-        <div class="form-success" id="partner-success" tabindex="-1" hidden>
+  <section class="wrap partner" aria-label="Pertanyaan kerjasama" data-en-aria-label="Partnership enquiry" data-ms-aria-label="Pertanyaan kerjasama">
+    <div class="form-success navy" id="partner-success" tabindex="-1" hidden>
           <h2><span lang="en">Your enquiry is ready to send</span><span lang="ms">Pertanyaan anda sedia untuk dihantar</span></h2>
           <p><span lang="en">Please press <strong>Send</strong> in your email app or WhatsApp to deliver it. Our clinic team will get back to you.</span>
             <span lang="ms">Sila tekan <strong>Hantar</strong> dalam aplikasi e‑mel atau WhatsApp anda. Kakitangan klinik akan menghubungi anda semula.</span></p>
           <p id="p-mail-hint"><span lang="en">Email didn’t open? Send by WhatsApp below.</span><span lang="ms">E-mel tidak dibuka? Hantar melalui WhatsApp di bawah.</span></p>
-          <div class="actions">
-            <a class="link" id="p-mail-link" href="mailto:info@vn-medic.com"><span lang="en">Open email again</span><span lang="ms">Buka e‑mel semula</span></a>
-            <a class="link" id="p-wa-link" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span lang="en">Send via WhatsApp</span><span lang="ms">Hantar melalui WhatsApp</span></a>
+          <div class="btns">
+            <a class="btn btn-line" id="p-mail-link" href="mailto:info@vn-medic.com"><span lang="en">Open email again</span><span lang="ms">Buka e‑mel semula</span></a>
+            <a class="btn" id="p-wa-link" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span lang="en">Send via WhatsApp</span><span lang="ms">Hantar melalui WhatsApp</span></a>
           </div>
         </div>
 
-        <noscript><p class="note">Borang ini memerlukan JavaScript. Sila telefon atau WhatsApp 07-470 2230.<br><span lang="en-MY">This form needs JavaScript. Please call or WhatsApp 07-470 2230.</span></p></noscript>
-        <form id="partner-form" class="form-card" action="#" method="post">
+    <noscript><p class="note">Borang ini memerlukan JavaScript. Sila telefon atau WhatsApp 07-470 2230.<br><span lang="en-MY">This form needs JavaScript. Please call or WhatsApp 07-470 2230.</span></p></noscript>
+    <form id="partner-form" class="form form-split" action="#" method="post">
           <p class="form-req"><span lang="en">Fields marked</span><span lang="ms">Ruangan bertanda</span> <span class="req">*</span> <span lang="en">are required.</span><span lang="ms">wajib diisi.</span></p>
 
           <fieldset class="form-section">
@@ -128,7 +135,7 @@
 
             <fieldset class="field">
               <legend><span lang="en">Estimated employee / patient volume</span><span lang="ms">Anggaran bilangan pekerja / pesakit</span><span class="req" aria-hidden="true">*</span><span class="sr-only"><span lang="en"> (required)</span><span lang="ms"> (wajib)</span></span></legend>
-              <div class="choices choices-2">
+              <div class="choices choices-3">
                 <label class="choice"><input type="radio" name="volume" value="1-100" required><span class="choice-label"><span lang="en">1–100 employees</span><span lang="ms">1–100 pekerja</span></span></label>
                 <label class="choice"><input type="radio" name="volume" value="100+" required><span class="choice-label"><span lang="en">More than 100 employees</span><span lang="ms">Lebih 100 pekerja</span></span></label>
                 <label class="choice"><input type="radio" name="volume" value="tbc" required><span class="choice-label"><span lang="en">To be confirmed</span><span lang="ms">Belum dipastikan</span></span></label>
@@ -146,23 +153,10 @@
 
           <div class="form-actions">
             <button type="submit" class="btn btn-lg"><span lang="en">Send enquiry by email</span><span lang="ms">Hantar pertanyaan melalui e‑mel</span></button>
-            <button type="button" class="link" id="p-send-wa"><span data-icon="whatsapp"></span><span lang="en">Send via WhatsApp instead</span><span lang="ms">Hantar melalui WhatsApp</span></button>
+            <button type="button" class="btn btn-lg btn-line" id="p-send-wa"><span data-icon="whatsapp"></span><span lang="en">Send via WhatsApp instead</span><span lang="ms">Hantar melalui WhatsApp</span></button>
           </div>
           <p class="form-foot"><span lang="en">Your enquiry opens in your email app (to info@vn-medic.com) or WhatsApp, ready to send. WhatsApp may process messages outside Malaysia. Your details are not stored on this website.</span><span lang="ms">Pertanyaan anda akan dibuka dalam aplikasi e‑mel (kepada info@vn-medic.com) atau WhatsApp, sedia untuk dihantar. WhatsApp mungkin memproses mesej di luar Malaysia. Butiran anda tidak disimpan di laman web ini.</span></p>
         </form>
-      </div>
-      <div class="form-aside sticky">
-        <div class="card aside-card">
-        <div class="prose">
-          <p lang="en">Whether you are interested in corporate panel registration, employee health screening or pre-employment medical examinations, we would be happy to explore how our clinic can support your healthcare needs.</p>
-          <p lang="ms">Jika syarikat anda berminat dengan pendaftaran panel korporat, saringan kesihatan pekerja atau pemeriksaan perubatan prapekerjaan, kami sedia berbincang untuk memenuhi keperluan anda.</p>
-        </div>
-        <p class="note"><strong><span lang="en">Prefer to talk?</span><span lang="ms">Mahu bercakap terus dengan kami?</span></strong>
-          <span lang="en">Email</span><span lang="ms">E-mel</span> <a href="mailto:info@vn-medic.com">info@vn-medic.com</a>
-          <span lang="en">or call</span><span lang="ms">atau telefon</span> <a class="num" href="tel:+6074702230">07-470 2230</a>.</p>
-        </div>
-      </div>
-    </div>
   </section>
 </main>
 

@@ -171,6 +171,7 @@ create policy "read staff list" on public.staff for select to authenticated
 -- ---------- What the public booking form may call ----------
 
 -- Booked or blocked slots in a date range (at most 62 days), with no personal data.
+-- A closed date is one row with doctor = 'closed', so the website can say so and never offer a time on it.
 create or replace function public.taken_slots(p_from date, p_to date)
 returns table (slot_date date, slot_time time, doctor text)
 language sql stable security definer set search_path = '' as $$
@@ -178,6 +179,10 @@ language sql stable security definer set search_path = '' as $$
   from public.bookings b
   where b.state = 'booked'
     and b.slot_date between p_from and least(p_to, p_from + 62)
+  union
+  select c.day, time '00:00', 'closed'
+  from public.closed_dates c
+  where c.day between p_from and least(p_to, p_from + 62)
   order by 1, 2, 3
 $$;
 

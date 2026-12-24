@@ -43,6 +43,10 @@
   }
 
   root.addEventListener('change', function () { rebuild(); });
+  // the price buttons at the top of the page open their own package
+  document.querySelectorAll('[data-gf-pick]').forEach(function (a) {
+    a.addEventListener('click', function () { $('[name="gf-plan"][value="' + a.getAttribute('data-gf-pick') + '"]').checked = true; rebuild(); });
+  });
   root.addEventListener('click', function (e) {
     var b = e.target.closest('[data-gf-step]');
     var step = b && Number(b.getAttribute('data-gf-step'));
@@ -220,7 +224,7 @@
     function print() {
       ink.clearRect(0, 0, sheet.width, sheet.height);
       ink.textAlign = 'center';
-      ink.font = '400 ' + view.px + 'px Newsreader, Georgia, serif';
+      ink.font = '600 ' + view.px + 'px Figtree, sans-serif';
       items.forEach(function (li, i) {
         var x = i % 2 * CW, y = Math.floor(i / 2) * CH, name = text(li.querySelector('b')).split(' (')[0];
         ink.fillStyle = { a: '#0E2A47', b: '#1F5FAE', c: '#C8202F' }[li.getAttribute('data-group')];
@@ -262,7 +266,7 @@
       var name = text(li.querySelector('b')), note = li.querySelector('.gf-if');
       var body = (note ? text(note) + '. ' : '') + text(li.querySelector('.gf-what')), n, d;
       for (;;) {                                   // the largest type that fits
-        n = lines(name.split(' '), '400 ' + ns + 'px Newsreader, Georgia, serif', room);
+        n = lines(name.split(' '), '700 ' + ns + 'px Figtree, sans-serif', room);
         d = lines(body.split(' '), '400 ' + ds + 'px ' + sans, room);
         if ((n.length * ns * 1.15 < band * .86 && d.length * ds * 1.4 < ph - band - pad * 1.3) || ds < 11) break;
         ns *= .94; ds *= .94;
@@ -278,7 +282,7 @@
       pen.fillStyle = { a: '#0E2A47', b: '#1F5FAE', c: '#C8202F' }[li.getAttribute('data-group')];
       pen.fillRect(0, band - band * .076, pw, band * .076);
       pen.fillStyle = '#0E2A47'; pen.textAlign = 'center'; pen.textBaseline = 'middle';
-      pen.font = '400 ' + ns + 'px Newsreader, Georgia, serif';
+      pen.font = '700 ' + ns + 'px Figtree, sans-serif';
       n.forEach(function (l, i) { pen.fillText(l, pw / 2, band * .46 + (i - (n.length - 1) / 2) * ns * 1.15); });
       pen.textAlign = 'left'; pen.textBaseline = 'top';
       pen.font = '400 ' + ds + 'px ' + sans;
@@ -468,7 +472,7 @@
     };
     layout();
     var ready = function () { fonts = true; if (scene === self) print(); };
-    document.fonts.load('400 60px Newsreader').then(ready, ready);
+    Promise.all(['400', '600', '700'].map(function (w) { return document.fonts.load(w + ' 60px Figtree'); })).then(ready, ready);
     return self;
   }
 

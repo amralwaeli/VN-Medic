@@ -1,0 +1,287 @@
+/* The staff app. Layers, weakest first: Astryx's reset, its components, its theme (theme.js), then the layout below.
+   The page loads none of the site's CSS, so the few colours used here are named again: same values as theme.js. */
+@layer reset, astryx-base, astryx-theme, app;
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+
+/* Figtree, SIL Open Font License 1.1 (assets/fonts/OFL-figtree.txt). Paths are from assets/build/. */
+@font-face { font-family: "Figtree"; font-weight: 400; font-display: swap; src: url("../fonts/figtree-400.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 500; font-display: swap; src: url("../fonts/figtree-500.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 600; font-display: swap; src: url("../fonts/figtree-600.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 700; font-display: swap; src: url("../fonts/figtree-700.woff2") format("woff2"); }
+
+/* As on the site's own pages: without it the browser logs an error when moving between them. */
+@view-transition { navigation: auto; }
+
+@layer app {
+  :root { --ink: #0E2A47; --muted: #4A5A6D; --blue: #1F5FAE; --deep: #184A8A; --red: #C8202F; --tint: #EAF1FA; --mist: #F7F8FA; --line: #DFE4EA; --hair: #EDF0F4; --edge: #B9CBE2; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 400 .875rem/1.45 Figtree, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body > noscript p { padding: 2rem; }
+  #staff-root :is(h1, h2, p) { margin: 0; }
+  #staff-root :is(h1, h2):focus { outline: none; } /* focused only by the app, to say where the reader is */
+  #staff-root a { color: var(--deep); }
+  #staff-root :is(button, a):not([class*='astryx']):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .num, #staff-slots, #staff-tickets, .staff-week, #staff-count, #staff-new, .staff-people { font-variant-numeric: tabular-nums; }
+  .staff-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* An empty message box keeps its place for screen readers, not in the layout. */
+  #staff-root :is([role='alert'], [role='status']):empty { position: absolute; }
+
+  /* ---------- Shell ---------- */
+  #staff-app { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100dvh; }
+  .staff-shell { height: auto; min-height: 0; }
+  .astryx-side-nav { width: 14.5rem; }
+  .staff-shell .astryx-app-shell-sidenav { background: var(--mist); }
+  .staff-logo { display: block; width: 7rem; height: auto; }
+  .astryx-side-nav .staff-logo { margin: .75rem .5rem .5rem; }
+  .staff-me { display: grid; gap: .5rem; padding: .75rem .5rem .25rem; border-top: 1px solid var(--line); font-size: .8125rem; color: var(--muted); }
+  #staff-who { display: block; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+  .staff-me-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  #staff-home { justify-self: start; padding-block: .25rem; color: var(--muted); text-decoration: none; }
+  #staff-home:hover { color: var(--deep); text-decoration: underline; }
+  .staff-lang { display: inline-flex; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .staff-lang button { min-width: 2.25rem; padding: .25rem .5rem; border-radius: 6px; font-weight: 600; font-size: .8125rem; color: var(--muted); }
+  .staff-lang [aria-pressed='true'] { background: var(--tint); color: var(--deep); }
+
+  .staff-screen { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+  .staff-screen:not([hidden]) { display: flex; flex-direction: column; }
+  .staff-head { padding: 1.5rem 2rem 1rem; }
+  .staff-head h1 { font-size: 1.5rem; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; }
+  .staff-body { flex: 1; min-height: 0; padding: 0 2rem 2rem; }
+  .staff-lead { max-width: 42rem; color: var(--muted); }
+  .staff-lead-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; max-width: none; }
+  .staff-lead-row p { flex: 1 1 20rem; max-width: 42rem; }
+
+  /* Messages float over the page, so they show wherever the staff member has scrolled to, and nothing jumps. */
+  #staff-msg { position: fixed; z-index: 30; inset-inline: 1rem; bottom: 1.5rem; width: fit-content; max-width: 34rem; margin-inline: auto; }
+
+  /* ---------- Schedule ---------- */
+  .staff-screen-day { overflow: hidden; }
+  .staff-screen-day .staff-head { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); } /* the date is the title; phones show this one */
+  .staff-screen-day .staff-body { display: flex; flex-direction: column; padding: 1.25rem 0 0; }
+  .staff-day { --row: 3rem; --head: 2.5rem; --axis: 7.25rem; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .staff-datebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding-inline: 2rem; }
+  #staff-day-words { font-size: 1.5rem; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; }
+  .staff-datenav { display: grid; grid-template-columns: auto auto auto 11.5rem; align-items: center; gap: .375rem; }
+  .staff-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .25rem; padding: 1rem 2rem .75rem; }
+  .staff-week button { display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: .375rem; padding: .5rem .75rem; border-radius: 8px; text-align: start; color: var(--muted); }
+  .staff-week button:hover { background: var(--mist); }
+  .staff-week button[aria-current] { background: var(--tint); color: var(--deep); }
+  .staff-week b { font-weight: 600; color: var(--ink); }
+  .staff-week [data-today] b { color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .staff-week-n { justify-self: end; font-size: .8125rem; }
+  .staff-week-n span { display: none; }
+  @media (min-width: 1200px) { .staff-week-n span { display: inline; } }
+  #staff-summary { display: flex; flex-wrap: wrap; gap: .125rem 1.25rem; padding: 0 2rem .875rem; color: var(--muted); }
+  #staff-summary span:first-child { color: var(--ink); }
+  .staff-lane { width: calc(100% - 2rem); margin: 0 1rem .75rem; }
+    .staff-lane button { min-height: 2.75rem; }
+
+  .staff-scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-gutter: stable; border-top: 1px solid var(--line); }
+  .staff-cal { position: relative; padding-inline: 2rem 1.375rem; }
+  .staff-cal table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+  .staff-cal thead th { position: sticky; top: 0; z-index: 4; height: var(--head); padding: 0 .75rem; border-bottom: 1px solid var(--line); background: #fff; font-weight: 600; text-align: start; }
+  .staff-cal col:first-child { width: var(--axis); }
+  .staff-cal tbody :is(th, td) { height: var(--row); padding: 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .staff-cal tbody tr:not([data-half], .staff-rest) > * { border-bottom-color: var(--hair); } /* the half-hour line is lighter than the hour line */
+  .staff-cal tbody td { border-inline-start: 1px solid var(--line); }
+  .staff-cal tbody th { padding-top: .375rem; font-size: .8125rem; font-weight: 500; text-align: start; color: var(--ink); }
+  .staff-cal tr[data-half] th { font-weight: 400; color: var(--muted); }
+  .staff-cal tr[data-half] .staff-period { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .staff-cal .staff-rest > * { height: calc(var(--row) * 2); background: var(--mist); color: var(--muted); vertical-align: middle; }
+  .staff-cal .staff-rest th { padding: 0 .5rem 0 0; font-weight: 400; }
+  .staff-cal .staff-rest td { padding-inline: .75rem; }
+
+  .staff-slot { position: relative; display: flex; align-items: stretch; height: calc(var(--row) - 1px); }
+  .staff-slot > .astryx-skeleton { margin: auto .75rem; }
+  .staff-add { flex: 1; min-width: 0; padding: 0 .75rem; text-align: start; font-weight: 600; font-size: .8125rem; color: var(--deep); }
+  .staff-slot .staff-add:focus-visible, .staff-slot .staff-appt:focus-visible { outline-offset: -2px; border-radius: 6px; }
+  .staff-slot :is(.staff-add span, [data-menu]) { opacity: 0; }
+  .staff-slot:is(:hover, :focus-within) :is(.staff-add span, [data-menu]), .staff-slot:has([aria-expanded="true"]) [data-menu] { opacity: 1; }
+  .staff-slot:hover:has(> .staff-add) { background: var(--mist); }
+  .staff-slot > [data-menu] { align-self: center; margin-inline-end: .5rem; }
+  .staff-appt { display: grid; align-content: center; flex: 1; min-width: 0; margin: 2px 4px; padding: 0 .5rem; border: 1px solid #CFDDF0; border-radius: 6px; background: var(--tint); text-align: start; line-height: 1.3; }
+  .staff-appt:hover { background: #DDE8F6; }
+  .staff-appt-top { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+  .staff-appt :is(.staff-name, .staff-appt-sub) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .staff-name { font-weight: 600; }
+  .staff-appt-sub { font-size: .8125rem; color: var(--muted); }
+  .staff-blocked { display: flex; align-items: center; justify-content: space-between; flex: 1; margin: 2px 4px; padding-inline-start: .5rem; border-radius: 6px; background: #EEF1F4; color: var(--muted); }
+  /* Times that have gone step back; what is booked there stays readable. */
+  .staff-cal tr[data-past] th { font-weight: 400; color: var(--muted); }
+  .staff-cal tr[data-past] .staff-appt { border-color: var(--line); background: var(--mist); }
+  .staff-cal tr[data-past] .staff-name { font-weight: 500; color: var(--muted); }
+
+  /* The time it is now: its booking is outlined, and its own label gives way to the clock. */
+  .staff-cal tr[data-now] .staff-appt { border-color: var(--blue); }
+  .staff-cal tr[data-now] th { color: transparent; }
+  .staff-slot > * { position: relative; z-index: 1; } /* above the line, so it never strikes out a name */
+
+  #staff-now { position: absolute; z-index: 0; top: calc(var(--head) + var(--row) * var(--at)); inset-inline: 2rem 1.375rem; height: 2px; margin-top: -1px; background: var(--blue); pointer-events: none; }
+  #staff-now span { position: absolute; top: 50%; inset-inline-start: 0; translate: 0 -50%; padding: .0625rem .375rem; border-radius: 6px; background: var(--blue); color: #fff; font-size: .75rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* ---------- Bookings ---------- */
+  #staff-find { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem; }
+  #staff-find > :first-child { flex: 1 1 20rem; max-width: 34rem; }
+  .staff-filters { display: flex; gap: .5rem; }
+  .staff-filters > :first-child { width: 12rem; }
+  #staff-by-new { border: 1px solid var(--edge); font-weight: 600; }
+  #staff-count { margin-block: 1rem .5rem; color: var(--muted); }
+  #staff-tickets { display: grid; gap: .5rem; }
+  .staff-table, .staff-table > * { overflow: visible; } /* so the headings can stick to the screen's own scroll */
+  .staff-table thead th { max-width: none; position: sticky; top: 0; z-index: 3; background: #fff; }
+  .staff-table thead th:nth-child(1) { width: 8.25rem; } .staff-table thead th:nth-child(2) { width: 23%; } .staff-table thead th:nth-child(3) { width: 8.25rem; }
+  .staff-table thead th:nth-child(5) { width: 8.75rem; } .staff-table thead th:nth-child(6) { width: 9rem; } .staff-table thead th:nth-child(7) { width: 6rem; }
+  .staff-table .staff-ticket-day { position: sticky; top: 2.25rem; z-index: 2; background: var(--mist); }
+  .staff-ticket-day { font-weight: 600; color: var(--ink); }
+  .staff-table .staff-ticket { height: 2.75rem; cursor: pointer; }
+  .staff-patient { display: flex; align-items: center; gap: .5rem; }
+  .staff-table .staff-row { min-width: 0; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; color: var(--ink); }
+  .staff-ref-cell { letter-spacing: .02em; }
+
+  /* ---------- Details panel, dialogs ---------- */
+  .staff-details { display: grid; gap: 1.25rem; }
+  .staff-details header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+  .staff-details h2 { font-size: 1.25rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .staff-details .staff-new-tag { vertical-align: middle; }
+  .staff-details-phone { margin-top: -1rem !important; font-size: 1rem; }
+  .staff-details dd { overflow-wrap: anywhere; }
+  .staff-ref { display: inline-flex; align-items: center; gap: .25rem; }
+  .staff-ref > .num { font-weight: 600; letter-spacing: .04em; }
+  .staff-details footer { display: flex; gap: .75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  .staff-details [data-act='cancel'] { color: var(--red); }
+  #staff-root dialog :has(> .astryx-dialog-header) { margin-bottom: -1.5rem; } /* its own bottom padding, on top of the form's gap */
+  #staff-dlg-who { color: var(--muted); overflow-wrap: anywhere; }
+  .staff-dlg-acts { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+  /* ---------- Closed dates, Staff, My account ---------- */
+  #staff-closed-add { display: grid; grid-template-columns: minmax(0, 18rem) auto; align-items: end; justify-content: start; gap: .75rem; margin-block: 1.25rem 1.5rem; }
+  #staff-closed-list { max-width: 42rem; }
+  #staff-closed-list [data-past] { color: var(--muted); }
+  #staff-team-msg:not(:empty), #staff-shown { max-width: 42rem; margin-top: 1rem; }
+  #staff-team-list { margin-top: 1.25rem; }
+  .staff-people thead th:nth-child(1) { width: 38%; } .staff-people thead th:last-child { width: 3.5rem; }
+  .staff-member { height: 2.75rem; }
+  .staff-narrow { display: none; }
+  .staff-email { font-weight: 500; overflow-wrap: anywhere; }
+  .staff-gen { display: grid; gap: .5rem; }
+  .staff-pw { margin-block: .25rem; font-family: ui-monospace, Consolas, monospace; font-size: 1.25rem; letter-spacing: .06em; overflow-wrap: anywhere; user-select: all; }
+  #staff-shown p + p, #staff-shown button { margin-top: .5rem; }
+  #staff-pw { max-width: 24rem; }
+  .staff-account-me { margin-bottom: 1.5rem !important; color: var(--muted); }
+  .staff-account-me strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Sign in ---------- */
+  .staff-door { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: auto 1fr; min-height: 100dvh; }
+  .staff-door-photo { display: grid; align-items: center; grid-column: 2; grid-row: 1 / 3; padding: 3rem; background: var(--tint); }
+  .staff-door-photo img { width: 100%; height: auto; aspect-ratio: 1.38; object-fit: cover; object-position: 50% 100%; border-radius: 16px; }
+  .staff-door header { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2rem; }
+  .staff-door header a { text-decoration: none; font-weight: 500; }
+  .staff-door header a:hover { text-decoration: underline; }
+  .staff-door main { align-self: center; justify-self: center; width: min(22rem, 100% - 2.5rem); padding-block: 1rem 5rem; }
+  .staff-door .staff-logo { width: 9.5rem; margin: 0 0 2rem -.5rem; }
+  #staff-root .staff-door h1 { font-size: 1.75rem; line-height: 1.2; font-weight: 700; letter-spacing: -.015em; }
+  #staff-root .staff-door h1 + p { margin: .25rem 0 1.75rem; color: var(--muted); }
+
+  @media (min-width: 600px) { .staff-gen { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+
+  /* ---------- Fingers: 44 px, and what a mouse finds by hovering stays faintly in view ---------- */
+  @media (max-width: 767.98px), (pointer: coarse) {
+    [role='option'], [role='menuitem'] { min-height: 44px; }
+    .staff-lang button { min-width: 44px; min-height: 44px; }
+    #staff-home, .staff-door header a { display: inline-flex; align-items: center; min-height: 44px; }
+    #staff-home { font-size: .9375rem; }
+    .staff-slot :is(.staff-add span, [data-menu]) { opacity: .75; }
+    .staff-cal tr[data-past] .staff-add { font-weight: 400; color: var(--muted); }
+    .staff-details-phone a { display: inline-flex; align-items: center; min-height: 44px; }
+    .staff-slot > [data-menu] { margin-inline-end: 0; }
+  }
+
+  /* ---------- Phones ---------- */
+  @media (max-width: 767.98px) {
+    body { font-size: .9375rem; }
+    .staff-head, .staff-screen-day .staff-head { position: sticky; top: 0; z-index: 5; width: auto; height: auto; padding: calc(.75rem + env(safe-area-inset-top)) 1rem .75rem; overflow: visible; clip-path: none; background: #fff; border-bottom: 1px solid var(--line); }
+    .staff-head h1 { font-size: 1.125rem; }
+    .staff-body { padding: 1rem 1rem 2rem; }
+    .staff-screen-day .staff-body { padding-top: .75rem; }
+    .staff-bottom { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--line); background: #fff; }
+    .staff-bottom button { position: relative; display: grid; justify-items: center; align-content: center; gap: .125rem; min-height: 3.5rem; padding: 0 .125rem; font-size: .6875rem; line-height: 1.2; font-weight: 500; color: var(--muted); }
+    .staff-bottom svg { width: 1.5rem; height: 1.5rem; }
+    .staff-bottom [aria-current] { color: var(--blue); font-weight: 600; }
+    #staff-root .staff-bottom button:focus-visible { outline-offset: -3px; }
+    .staff-bottom #staff-new { position: absolute; top: .125rem; inset-inline-start: calc(50% + .25rem); }
+    #staff-msg { bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+
+    .staff-day { --axis: 4.5rem; }
+    .staff-datebar { padding-inline: 1rem; gap: .5rem; }
+    #staff-day-words { width: 100%; font-size: 1.125rem; }
+    .staff-datenav { width: 100%; grid-template-columns: auto auto auto minmax(0, 1fr); }
+    .staff-datenav .astryx-date-input { min-width: 0; }
+    .staff-week { gap: 0; padding: .625rem clamp(.25rem, 5vw - .75rem, .75rem) .5rem; }
+    .staff-week button { grid-template-columns: 1fr; justify-items: center; gap: 0; min-height: 44px; padding: .25rem 0; font-size: .75rem; }
+    .staff-week b { font-size: 1rem; }
+    .staff-week-n { justify-self: center; min-height: 1.1em; font-size: .75rem; }
+    #staff-summary { gap: 0 .875rem; padding: 0 1rem .625rem; font-size: .875rem; }
+    .staff-cal { padding-inline: 1rem 0; }
+    .staff-cal thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .staff-day { --head: 0rem; }
+    .staff-cal .staff-period { display: block; font-size: .6875rem; line-height: 1.1; }
+    .staff-cal .staff-rest th { white-space: normal; font-size: .75rem; }
+    #staff-now { inset-inline: 1rem 0; }
+
+    .staff-screen-list .staff-body { padding-inline: 0; }
+    #staff-find, #staff-count { padding-inline: 1rem; }
+    #staff-find > *, .staff-filters > :first-child { flex: 1 1 100%; }
+    .staff-filters > :first-child { flex: 1; width: auto; }
+    #staff-tickets > .astryx-skeleton { margin-inline: 1rem; width: auto; }
+    #staff-closed-add { grid-template-columns: 1fr; }
+    #staff-pw { max-width: none; }
+    .staff-screen-account .staff-me { margin-bottom: 1.5rem; padding: 0 0 1.25rem; border-top: 0; border-bottom: 1px solid var(--line); font-size: .9375rem; }
+
+    .staff-narrow { display: inline; }
+    .staff-details { gap: .875rem; }
+    .staff-details-phone { margin-top: -.875rem !important; }
+    /* People: one block each instead of columns. */
+    .staff-people :is(table, tbody) { display: block; }
+    .staff-people thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .staff-people .staff-member { display: grid; grid-template-columns: auto 1fr 44px; gap: 0 .75rem; height: auto; padding-block: .625rem; border-bottom: 1px solid var(--line); }
+    .staff-people .staff-member > td { padding: 0; border: 0; height: auto; white-space: normal; color: var(--muted); }
+    .staff-people .staff-member > td:nth-child(1) { grid-column: 1 / 3; color: var(--ink); }
+    .staff-people .staff-member > td:nth-child(4) { grid-column: 1 / 3; font-size: .875rem; }
+    .staff-people .staff-member > td:nth-child(5) { grid-column: 3; grid-row: 1 / 4; align-self: center; }
+
+    .staff-door { grid-template-columns: 1fr; grid-template-rows: auto 11rem 1fr; }
+    .staff-door header { grid-row: 1; padding: calc(.5rem + env(safe-area-inset-top)) 1.25rem .5rem; }
+    .staff-door-photo { grid-column: 1; grid-row: 2; padding: 0; }
+    .staff-door-photo img { height: 11rem; aspect-ratio: auto; object-position: 50% 66%; border-radius: 0; }
+    .staff-door main { align-self: start; padding-block: 1.5rem 2rem; }
+    .staff-door .staff-logo { width: 7rem; margin-bottom: 1.25rem; }
+  }
+
+  /* The list for screens too narrow for the table: a time, then two lines. */
+  #staff-tickets ul { margin: 0; padding: 0; list-style: none; }
+  #staff-tickets section > .staff-ticket-day { position: sticky; top: 0; z-index: 2; padding: .5rem 1rem; background: var(--mist); font-size: .875rem; }
+  #staff-tickets li { border-bottom: 1px solid var(--line); }
+  #staff-tickets li .staff-row { display: grid; grid-template-columns: 5.75rem minmax(0, 1fr); gap: 0 .5rem; width: 100%; min-height: 3.75rem; align-content: center; padding: .5rem 1rem; text-align: start; }
+  #staff-tickets li .staff-row:hover { background: var(--mist); }
+  #staff-root #staff-tickets li .staff-row:focus-visible { outline-offset: -2px; }
+  .staff-row-time { grid-row: 1 / 3; font-size: .8125rem; line-height: 1.6; color: var(--ink); }
+  .staff-row-top { display: flex; align-items: center; gap: .5rem; min-width: 0; overflow-wrap: anywhere; }
+  .staff-row-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .8125rem; color: var(--muted); }
+  @media (max-width: 767.98px) { #staff-tickets section > .staff-ticket-day { top: calc(2.8125rem + env(safe-area-inset-top)); } }
+
+  /* Short windows (a phone on its side): the whole Schedule scrolls, not a sliver of it. */
+  @media (max-height: 640px) {
+    .staff-screen-day { overflow-y: auto; }
+    .staff-screen-day .staff-body, .staff-day { flex: none; }
+    .staff-scroll { overflow: visible; }
+  }
+  /* iOS zooms into a field whose text is under 16 px. */
+  @media (pointer: coarse) { #staff-root input { font-size: 16px; } }
+
+  @media (max-width: 359.98px) {
+    .staff-datenav { gap: .25rem; }
+    #staff-today { padding-inline: .5rem; }
+    .staff-datenav .astryx-date-input button { display: none; } /* room for the whole date; tapping the field opens the phone's own calendar */
+    .staff-bottom button { padding: 0; white-space: nowrap; letter-spacing: -.01em; }
+  }
+}

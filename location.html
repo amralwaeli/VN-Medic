@@ -14,8 +14,9 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/figtree-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
 <script>(function(d,l){try{l=/[?&]lang=(ms|en)\b/.exec(location.search);l=l&&l[1];if(l)localStorage.setItem('vnLang',l);else l=localStorage.getItem('vnLang')}catch(e){}if(l==='en'){d.classList.remove('lang-ms');d.lang='en'}})(document.documentElement)</script>
 <script src="assets/js/status.js" defer></script>
 <script src="assets/js/main.js" defer></script>
@@ -24,62 +25,52 @@
 <header id="site-header"></header>
 
 <main id="main" tabindex="-1">
-  <section class="page-head lead" aria-labelledby="address-title">
-    <div class="wrap grid">
-      <p class="eyebrow"><span lang="en">Klinik VN Medic</span><span lang="ms">Klinik VN Medic</span></p>
+  <section class="place" aria-labelledby="address-title">
+    <div class="page-head">
       <h1><span lang="en">Location and opening hours</span><span lang="ms">Lokasi dan waktu operasi</span></h1>
-      <div class="lead-left">
-        <h2 id="address-title" class="sr-only"><span lang="en">Address</span><span lang="ms">Alamat</span></h2>
-        <address class="t-64 lead-address">
-          Klinik VN Medic<br>
-          No. 57 <span lang="en">(Ground Floor)</span><span lang="ms">(Tingkat Bawah)</span><br>Jalan Flora 1/9<br>Taman Pulai Flora<br>81300 Skudai, Johor
-        </address>
-        <div class="actions mt-m">
-          <a class="btn btn-lg" href="https://www.google.com/maps/search/?api=1&amp;query=Klinik+VN+Medic+No+57+Jalan+Flora+1%2F9+Taman+Pulai+Flora+81300+Skudai+Johor" target="_blank" rel="noopener"><span data-icon="pin"></span><span lang="en">Get directions on Google Maps</span><span lang="ms">Tunjuk arah di Google Maps</span></a>
-          <a class="btn btn-lg btn-outline" href="tel:+6074702230"><span data-icon="phone"></span><span lang="en">Call</span><span lang="ms">Telefon</span> <span class="num">07-470 2230</span></a>
-        </div>
+    </div>
+    <figure class="place-photo">
+      <img src="assets/img/gallery/clinic-entrance-720.webp" srcset="assets/img/gallery/clinic-entrance-720.webp 720w, assets/img/gallery/clinic-entrance.webp 810w" sizes="(min-width: 960px) 50vw, 100vw" width="810" height="1080" fetchpriority="high"
+           alt="Bahagian hadapan Klinik VN Medic dengan papan tanda biru dan putih serta pintu masuk kaca"
+           data-en-alt="Front of Klinik VN Medic with its blue and white signboard and glass entrance"
+           data-ms-alt="Bahagian hadapan Klinik VN Medic dengan papan tanda biru dan putih serta pintu masuk kaca">
+      <figcaption><span lang="en">Clinic entrance, Jalan Flora 1/9</span><span lang="ms">Pintu masuk klinik, Jalan Flora 1/9</span></figcaption>
+    </figure>
+    <div class="place-text">
+      <h2 id="address-title" class="sr-only"><span lang="en">Address</span><span lang="ms">Alamat</span></h2>
+      <address><b>Klinik VN Medic</b><br>
+        No. 57 <span lang="en">(Ground Floor)</span><span lang="ms">(Tingkat Bawah)</span><br>Jalan Flora 1/9<br>Taman Pulai Flora<br>81300 Skudai, Johor</address>
+      <div class="btns">
+        <a class="btn btn-lg" href="https://www.google.com/maps/search/?api=1&amp;query=Klinik+VN+Medic+No+57+Jalan+Flora+1%2F9+Taman+Pulai+Flora+81300+Skudai+Johor" target="_blank" rel="noopener"><span data-icon="pin"></span><span lang="en">Directions on Google Maps</span><span lang="ms">Tunjuk arah di Google Maps</span></a>
+        <a class="btn btn-lg btn-line" href="tel:+6074702230"><span data-icon="phone"></span><span><span lang="en">Call</span><span lang="ms">Telefon</span> <span class="num">07-470 2230</span></span></a>
       </div>
-      <figure class="photo lead-photo" style="--pos: 50% 54%">
-        <img src="assets/img/gallery/clinic-entrance-720.webp" srcset="assets/img/gallery/clinic-entrance-720.webp 720w, assets/img/gallery/clinic-entrance.webp 810w" sizes="(min-width: 960px) 38vw, (min-width: 600px) 92vw, 50vw" width="810" height="1080" fetchpriority="high"
-             alt="Bahagian hadapan Klinik VN Medic dengan papan tanda biru dan putih serta pintu masuk kaca"
-             data-en-alt="Front of Klinik VN Medic with its blue and white signboard and glass entrance"
-             data-ms-alt="Bahagian hadapan Klinik VN Medic dengan papan tanda biru dan putih serta pintu masuk kaca">
-        <figcaption><span lang="en">Clinic entrance, Jalan Flora 1/9</span><span lang="ms">Pintu masuk klinik, Jalan Flora 1/9</span></figcaption>
-      </figure>
     </div>
   </section>
 
-  <section class="band" id="hours" aria-labelledby="hours-title">
-    <div class="wrap grid">
-      <p class="eyebrow"><span lang="en">Opening hours</span><span lang="ms">Waktu operasi</span></p>
-      <h2 id="hours-title" class="sr-only"><span lang="en">Opening hours</span><span lang="ms">Waktu operasi</span></h2>
-      <p class="t-64 num band-line"><span lang="en">Open daily 9&nbsp;AM – 10&nbsp;PM. Break 2&nbsp;–&nbsp;3&nbsp;PM.</span><span lang="ms">Buka setiap hari 9&nbsp;pagi – 10&nbsp;malam. Rehat 2&nbsp;–&nbsp;3&nbsp;petang.</span></p>
-      <div class="left gap">
-        <p class="t-24"><span class="status" data-clinic-status></span></p>
+  <section class="sec wrap find" aria-labelledby="entrance-title">
+    <h2 id="entrance-title"><span lang="en">Look for our signboard</span><span lang="ms">Cari papan tanda kami</span></h2>
+    <p><span lang="en">Our clinic entrance is on the ground floor, with easy access for children, adults and seniors.</span><span lang="ms">Pintu masuk klinik kami terletak di tingkat bawah, mudah diakses oleh kanak-kanak, orang dewasa dan warga emas.</span></p>
+    <p class="find-help"><a class="link" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span lang="en">WhatsApp us for help finding us</span><span lang="ms">WhatsApp kami jika sukar mencari klinik</span></a></p>
+    <div class="map">
+      <div><button type="button" class="btn btn-lg btn-line" data-show-map><span data-icon="pin"></span><span lang="en">Show map</span><span lang="ms">Papar peta</span></button></div>
+      <iframe hidden data-src="https://www.google.com/maps?q=No+57+Jalan+Flora+1%2F9+Taman+Pulai+Flora+81300+Skudai+Johor&amp;output=embed"
+              title="Peta lokasi Klinik VN Medic, Taman Pulai Flora, Skudai"
+              data-en-title="Map showing Klinik VN Medic, Taman Pulai Flora, Skudai"
+              data-ms-title="Peta lokasi Klinik VN Medic, Taman Pulai Flora, Skudai"
+              referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <section class="sec sec-mist" id="hours" aria-labelledby="hours-title">
+    <div class="wrap halves">
+      <div>
+        <h2 id="hours-title" class="num"><span lang="en">Open daily <span class="nw">9 AM – 10 PM.</span> <span class="nw">Break 2 – 3 PM.</span></span><span lang="ms">Buka setiap hari <span class="nw">9 pagi – 10 malam.</span> <span class="nw">Rehat 2 – 3 petang.</span></span></h2>
+        <p class="hours-sub" data-clinic-status></p>
         <p><strong><span lang="en">Book an appointment. Walk-ins are welcome too.</span><span lang="ms">Buat janji temu. Pesakit tanpa janji temu juga dialu‑alukan.</span></strong> <span lang="en">To see our female doctor, Dr.&nbsp;Neesshalini, please book first.</span><span lang="ms">Untuk berjumpa doktor wanita kami, Dr.&nbsp;Neesshalini, sila buat janji temu dahulu.</span></p>
-        <p class="mt-m"><span lang="en">Follow our social media for any changes</span><span lang="ms">Ikuti media sosial kami untuk sebarang perubahan</span></p>
+        <p><span lang="en">Follow our social media for any changes</span><span lang="ms">Ikuti media sosial kami untuk sebarang perubahan</span></p>
         <div data-socials></div>
       </div>
-      <div class="right gap card hours-card" data-hours></div>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="entrance-title">
-    <div class="wrap grid">
-      <div class="left">
-        <p class="eyebrow"><span lang="en">Location</span><span lang="ms">Lokasi</span></p>
-        <h2 id="entrance-title" class="t-64"><span lang="en">Look for our signboard</span><span lang="ms">Cari papan tanda kami</span></h2>
-        <p class="mt-m"><span lang="en">Our clinic entrance is on the ground floor, with easy access for children, adults and seniors.</span><span lang="ms">Pintu masuk klinik kami terletak di tingkat bawah, mudah diakses oleh kanak-kanak, orang dewasa dan warga emas.</span></p>
-        <p class="mt-m"><a class="btn btn-wa" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span lang="en">WhatsApp us for help finding us</span><span lang="ms">WhatsApp kami jika sukar mencari klinik</span></a></p>
-      </div>
-      <div class="right map">
-        <div><button type="button" class="btn" data-show-map><span data-icon="pin"></span><span lang="en">Show map</span><span lang="ms">Papar peta</span></button></div>
-        <iframe hidden data-src="https://www.google.com/maps?q=No+57+Jalan+Flora+1%2F9+Taman+Pulai+Flora+81300+Skudai+Johor&amp;output=embed"
-                title="Peta lokasi Klinik VN Medic, Taman Pulai Flora, Skudai"
-                data-en-title="Map showing Klinik VN Medic, Taman Pulai Flora, Skudai"
-                data-ms-title="Peta lokasi Klinik VN Medic, Taman Pulai Flora, Skudai"
-                referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      </div>
+      <div data-hours></div>
     </div>
   </section>
 </main>

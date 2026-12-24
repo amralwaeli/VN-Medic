@@ -1,0 +1,16 @@
+{
+  "name": "vn-medic-site",
+  "private": true,
+  "scripts": {
+    "build": "node src/staff/build.mjs"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.34",
+    "@stylexjs/stylex": "0.19.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

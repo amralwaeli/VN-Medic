@@ -14,8 +14,10 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/figtree-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/content.css">
 <script>(function(d,l){try{l=/[?&]lang=(ms|en)\b/.exec(location.search);l=l&&l[1];if(l)localStorage.setItem('vnLang',l);else l=localStorage.getItem('vnLang')}catch(e){}if(l==='en'){d.classList.remove('lang-ms');d.lang='en'}})(document.documentElement)</script>
 <script src="assets/js/status.js" defer></script>
 <script src="assets/js/main.js" defer></script>
@@ -24,241 +26,219 @@
 <header id="site-header"></header>
 
 <main id="main" tabindex="-1">
-  <section class="page-head lead" id="index" aria-labelledby="edu-h1">
-    <div class="wrap">
-      <p class="eyebrow"><span lang="en">Klinik VN Medic</span><span lang="ms">Klinik VN Medic</span></p>
+  <section class="wrap ed-top" id="index" aria-labelledby="edu-h1">
+    <div class="page-head"><div class="wrap">
       <h1 id="edu-h1"><span lang="en">Education hub</span><span lang="ms">Info kesihatan</span></h1>
-      <p class="intro"><span lang="en">Six short reads from the clinic.</span><span lang="ms">Enam artikel ringkas daripada klinik kami.</span></p>
-      <h2 class="sr-only"><span lang="en">Health tips</span><span lang="ms">Tip kesihatan</span></h2>
-      <ol class="edu-cards gap" role="list">
-          <li><a class="card edu-card" href="#hydration"><span class="no">1</span><span class="name"><span lang="en">Important benefits of staying hydrated</span><span lang="ms">Manfaat penting minum air secukupnya</span></span><span class="line"><span lang="en">Why fluids matter for your heart, brain, kidneys and digestion.</span><span lang="ms">Mengapa cecair penting untuk jantung, otak, buah pinggang dan penghadaman.</span></span><span class="meta" data-readtime="hydration"></span></a></li>
-          <li><a class="card edu-card" href="#healthy-routines"><span class="no">2</span><span class="name"><span lang="en">Easy routines for a healthier lifestyle</span><span lang="ms">Rutin mudah untuk gaya hidup lebih sihat</span></span><span class="line"><span lang="en">Small daily habits lead to big health changes.</span><span lang="ms">Tabiat kecil setiap hari membawa perubahan besar kepada kesihatan.</span></span><span class="meta" data-readtime="healthy-routines"></span></a></li>
-          <li><a class="card edu-card" href="#digital-balance"><span class="no">3</span><span class="name"><span lang="en">Digital balance</span><span lang="ms">Keseimbangan digital</span></span><span class="line"><span lang="en">Goals are built on mindful, daily routines.</span><span lang="ms">Matlamat dicapai melalui rutin harian yang dibuat dengan penuh sedar.</span></span><span class="meta" data-readtime="digital-balance"></span></a></li>
-          <li><a class="card edu-card" href="#mental-health"><span class="no">4</span><span class="name"><span lang="en">Mental health awareness</span><span lang="ms">Kesedaran kesihatan mental</span></span><span class="line"><span lang="en">Why it matters, signs to watch for, and how to look after yourself.</span><span lang="ms">Mengapa ia penting, tanda yang perlu diberi perhatian dan cara menjaga diri.</span></span><span class="meta" data-readtime="mental-health"></span></a></li>
-          <li><a class="card edu-card" href="#smoking"><span class="no">5</span><span class="name"><span lang="en">The health impact of smoking</span><span lang="ms">Kesan merokok terhadap kesihatan</span></span><span class="line"><span lang="en">What every cigarette does to your lungs, heart and brain.</span><span lang="ms">Kesan setiap batang rokok terhadap paru-paru, jantung dan otak anda.</span></span><span class="meta" data-readtime="smoking"></span></a></li>
-          <li><a class="card edu-card" href="#migraine"><span class="no">6</span><span class="name"><span lang="en">Migraine isn’t just a headache</span><span lang="ms">Migrain bukan sekadar sakit kepala</span></span><span class="line"><span lang="en">The stages of a migraine, and why spotting them early helps.</span><span lang="ms">Peringkat migrain, dan mengapa mengesannya lebih awal membantu.</span></span><span class="meta" data-readtime="migraine"></span></a></li>
-        </ol>
-      <div class="follow mt-m">
-        <p><span lang="en">Follow our social media for more educational information.</span><span lang="ms">Ikuti media sosial kami untuk lebih banyak maklumat pendidikan kesihatan.</span></p>
-        <div data-socials></div>
-      </div>
+      <p><span lang="en">Six short reads from the clinic, about a minute each.</span><span lang="ms">Enam artikel ringkas daripada klinik kami, kira-kira seminit setiap satu.</span></p>
+    </div></div>
+    <nav aria-label="Artikel" data-en-aria-label="Articles" data-ms-aria-label="Artikel">
+      <ol class="rows" role="list">
+        <li><a href="#hydration"><b><span lang="en">Important benefits of staying hydrated</span><span lang="ms">Manfaat penting minum air secukupnya</span></b> <span class="what"><span lang="en">Why fluids matter for your heart, brain, kidneys and digestion.</span><span lang="ms">Mengapa cecair penting untuk jantung, otak, buah pinggang dan penghadaman.</span></span></a></li>
+        <li><a href="#healthy-routines"><b><span lang="en">Easy routines for a healthier lifestyle</span><span lang="ms">Rutin mudah untuk gaya hidup lebih sihat</span></b> <span class="what"><span lang="en">Small daily habits lead to big health changes.</span><span lang="ms">Tabiat kecil setiap hari membawa perubahan besar kepada kesihatan.</span></span></a></li>
+        <li><a href="#digital-balance"><b><span lang="en">Digital balance</span><span lang="ms">Keseimbangan digital</span></b> <span class="what"><span lang="en">Goals are built on mindful, daily routines.</span><span lang="ms">Matlamat dicapai melalui rutin harian yang dibuat dengan penuh sedar.</span></span></a></li>
+        <li><a href="#mental-health"><b><span lang="en">Mental health awareness</span><span lang="ms">Kesedaran kesihatan mental</span></b> <span class="what"><span lang="en">Why it matters, signs to watch for, and how to look after yourself.</span><span lang="ms">Mengapa ia penting, tanda yang perlu diberi perhatian dan cara menjaga diri.</span></span></a></li>
+        <li><a href="#smoking"><b><span lang="en">The health impact of smoking</span><span lang="ms">Kesan merokok terhadap kesihatan</span></b> <span class="what"><span lang="en">What every cigarette does to your lungs, heart and brain.</span><span lang="ms">Kesan setiap batang rokok terhadap paru-paru, jantung dan otak anda.</span></span></a></li>
+        <li><a href="#migraine"><b><span lang="en">Migraine isn’t just a headache</span><span lang="ms">Migrain bukan sekadar sakit kepala</span></b> <span class="what"><span lang="en">The stages of a migraine, and why spotting them early helps.</span><span lang="ms">Peringkat migrain, dan mengapa mengesannya lebih awal membantu.</span></span></a></li>
+      </ol>
+    </nav>
+    <div class="ed-follow">
+      <p><span lang="en">Follow our social media for more educational information.</span><span lang="ms">Ikuti media sosial kami untuk lebih banyak maklumat pendidikan kesihatan.</span></p>
+      <div data-socials></div>
     </div>
   </section>
 
-  <article class="sec article" id="hydration" aria-labelledby="hydration-title">
-    <div class="wrap grid">
-      <header class="article-head">
-        <span class="no" aria-hidden="true">1</span>
-        <h2 class="t-64" id="hydration-title"><span lang="en">Important benefits of staying hydrated</span><span lang="ms">Manfaat penting minum air secukupnya</span></h2>
-        <div class="meta"><span data-readtime="hydration"></span> <a class="link link-up" href="#index"><span lang="en">Back to index</span><span lang="ms">Kembali ke indeks</span></a></div>
-      </header>
-      <div class="article-text">
-        <p class="standfirst" lang="en">Hydration is one of the simplest yet most effective ways to protect your everyday health. From keeping your brain sharp to supporting your heart and kidneys, adequate fluid intake keeps every system in your body running smoothly.</p>
-        <p class="standfirst" lang="ms">Minum air secukupnya ialah antara cara paling mudah tetapi paling berkesan untuk melindungi kesihatan harian anda. Air yang cukup membantu otak kekal cergas, menyokong jantung dan buah pinggang, serta memastikan seluruh badan berfungsi dengan lancar.</p>
-        <p class="note mt-m"><span lang="en">If you have heart failure or kidney disease, your doctor may limit your fluids. Follow that limit.</span><span lang="ms">Jika anda menghidap kegagalan jantung atau penyakit buah pinggang, doktor mungkin mengehadkan cecair anda. Patuhi had itu.</span></p>
-      </div>
-        <ul class="points" role="list">
-          <li>
-            <h3><span lang="en">Supports heart health</span><span lang="ms">Menyokong kesihatan jantung</span></h3>
-            <p><span lang="en">Proper hydration helps maintain healthy blood volume and circulation, allowing your heart to pump more efficiently and reducing strain on the cardiovascular system.</span><span lang="ms">Minum air secukupnya membantu mengekalkan isi padu dan peredaran darah yang sihat, membolehkan jantung mengepam dengan lebih cekap dan mengurangkan beban pada sistem kardiovaskular.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">Improves brain function</span><span lang="ms">Meningkatkan fungsi otak</span></h3>
-            <p><span lang="en">Even mild dehydration can affect concentration, memory, and mood. Drinking enough water supports mental clarity and focus throughout the day.</span><span lang="ms">Dehidrasi ringan pun boleh menjejaskan tumpuan, ingatan dan emosi. Minum air secukupnya membantu fikiran kekal jelas dan fokus sepanjang hari.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">Regulates body temperature</span><span lang="ms">Mengawal suhu badan</span></h3>
-            <p><span lang="en">Water helps your body cool down through sweating and maintains a stable internal temperature, especially during exercise or hot weather.</span><span lang="ms">Air membantu badan menyejukkan diri melalui peluh dan mengekalkan suhu dalaman yang stabil, terutamanya semasa bersenam atau cuaca panas.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">Aids digestion</span><span lang="ms">Membantu penghadaman</span></h3>
-            <p><span lang="en">Adequate fluid intake supports digestion and nutrient absorption, and helps prevent constipation.</span><span lang="ms">Pengambilan cecair yang mencukupi menyokong penghadaman dan penyerapan nutrien, serta membantu mencegah sembelit.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">Supports kidney function</span><span lang="ms">Menyokong fungsi buah pinggang</span></h3>
-            <p><span lang="en">Hydration helps your kidneys remove waste products from the body and reduces the risk of urinary issues.</span><span lang="ms">Hidrasi membantu buah pinggang menyingkirkan bahan buangan daripada badan dan mengurangkan risiko masalah saluran kencing.</span></p>
-          </li>
-        </ul>
+  <div class="wrap">
+  <article class="ed" id="hydration" aria-labelledby="hydration-title">
+    <header>
+      <h2 id="hydration-title"><span lang="en">Important benefits of staying hydrated</span><span lang="ms">Manfaat penting minum air secukupnya</span></h2>
+      <p><a class="link" href="#index"><span lang="en">All articles</span><span lang="ms">Semua artikel</span></a></p>
+    </header>
+    <div class="ed-text">
+      <p class="standfirst" lang="en">Hydration is one of the simplest yet most effective ways to protect your everyday health. From keeping your brain sharp to supporting your heart and kidneys, adequate fluid intake keeps every system in your body running smoothly.</p>
+      <p class="standfirst" lang="ms">Minum air secukupnya ialah antara cara paling mudah tetapi paling berkesan untuk melindungi kesihatan harian anda. Air yang cukup membantu otak kekal cergas, menyokong jantung dan buah pinggang, serta memastikan seluruh badan berfungsi dengan lancar.</p>
+      <p class="ed-care"><span lang="en">If you have heart failure or kidney disease, your doctor may limit your fluids. Follow that limit.</span><span lang="ms">Jika anda menghidap kegagalan jantung atau penyakit buah pinggang, doktor mungkin mengehadkan cecair anda. Patuhi had itu.</span></p>
+      <ul role="list">
+        <li>
+          <h3><span lang="en">Supports heart health</span><span lang="ms">Menyokong kesihatan jantung</span></h3>
+          <p><span lang="en">Proper hydration helps maintain healthy blood volume and circulation, allowing your heart to pump more efficiently and reducing strain on the cardiovascular system.</span><span lang="ms">Minum air secukupnya membantu mengekalkan isi padu dan peredaran darah yang sihat, membolehkan jantung mengepam dengan lebih cekap dan mengurangkan beban pada sistem kardiovaskular.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">Improves brain function</span><span lang="ms">Meningkatkan fungsi otak</span></h3>
+          <p><span lang="en">Even mild dehydration can affect concentration, memory, and mood. Drinking enough water supports mental clarity and focus throughout the day.</span><span lang="ms">Dehidrasi ringan pun boleh menjejaskan tumpuan, ingatan dan emosi. Minum air secukupnya membantu fikiran kekal jelas dan fokus sepanjang hari.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">Regulates body temperature</span><span lang="ms">Mengawal suhu badan</span></h3>
+          <p><span lang="en">Water helps your body cool down through sweating and maintains a stable internal temperature, especially during exercise or hot weather.</span><span lang="ms">Air membantu badan menyejukkan diri melalui peluh dan mengekalkan suhu dalaman yang stabil, terutamanya semasa bersenam atau cuaca panas.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">Aids digestion</span><span lang="ms">Membantu penghadaman</span></h3>
+          <p><span lang="en">Adequate fluid intake supports digestion and nutrient absorption, and helps prevent constipation.</span><span lang="ms">Pengambilan cecair yang mencukupi menyokong penghadaman dan penyerapan nutrien, serta membantu mencegah sembelit.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">Supports kidney function</span><span lang="ms">Menyokong fungsi buah pinggang</span></h3>
+          <p><span lang="en">Hydration helps your kidneys remove waste products from the body and reduces the risk of urinary issues.</span><span lang="ms">Hidrasi membantu buah pinggang menyingkirkan bahan buangan daripada badan dan mengurangkan risiko masalah saluran kencing.</span></p>
+        </li>
+      </ul>
     </div>
   </article>
 
-  <article class="sec article" id="healthy-routines" aria-labelledby="routines-title">
-    <div class="wrap grid">
-      <header class="article-head">
-        <span class="no" aria-hidden="true">2</span>
-        <h2 class="t-64" id="routines-title"><span lang="en">Easy routines for a healthier lifestyle</span><span lang="ms">Rutin mudah untuk gaya hidup lebih sihat</span></h2>
-        <div class="meta"><span data-readtime="healthy-routines"></span> <a class="link link-up" href="#index"><span lang="en">Back to index</span><span lang="ms">Kembali ke indeks</span></a></div>
-      </header>
-      <div class="article-text">
-        <p class="standfirst"><span lang="en">Small daily habits lead to big health changes!</span><span lang="ms">Tabiat kecil setiap hari membawa perubahan besar kepada kesihatan!</span></p>
-        
-          <p lang="en">Improving your overall well-being doesn’t require a complete overhaul; consistency with simple routines is key.</p>
-          <p lang="ms">Meningkatkan kesejahteraan diri tidak memerlukan perubahan besar-besaran; yang penting ialah konsisten dengan rutin yang mudah.</p>
-        
-      </div>
-        <ul class="points" role="list">
-          <li>
-            <h3><span lang="en">Drink more water</span><span lang="ms">Minum lebih banyak air</span></h3>
-            <p><span lang="en">Keep your body hydrated and energised. If you have heart failure or kidney disease, your doctor may limit your fluids. Follow that limit.</span><span lang="ms">Pastikan badan anda cukup air dan bertenaga. Jika anda menghidap kegagalan jantung atau penyakit buah pinggang, doktor mungkin mengehadkan cecair anda. Patuhi had itu.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">Move every day</span><span lang="ms">Bergerak setiap hari</span></h3>
-            <p><span lang="en">Light activity helps boost your strength and mood.</span><span lang="ms">Aktiviti ringan membantu meningkatkan kekuatan dan emosi anda.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">Get enough sleep</span><span lang="ms">Tidur secukupnya</span></h3>
-            <p><span lang="en">Quality rest helps your body recover and stay strong.</span><span lang="ms">Rehat yang berkualiti membantu badan pulih dan kekal kuat.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">Choose healthy snacks</span><span lang="ms">Pilih snek sihat</span></h3>
-            <p><span lang="en">Pick foods that give you clean and lasting energy.</span><span lang="ms">Pilih makanan berkhasiat yang membekalkan tenaga lebih lama.</span></p>
-          </li>
-        </ul>
+  <article class="ed" id="healthy-routines" aria-labelledby="routines-title">
+    <header>
+      <h2 id="routines-title"><span lang="en">Easy routines for a healthier lifestyle</span><span lang="ms">Rutin mudah untuk gaya hidup lebih sihat</span></h2>
+      <p><a class="link" href="#index"><span lang="en">All articles</span><span lang="ms">Semua artikel</span></a></p>
+    </header>
+    <div class="ed-text">
+      <p class="standfirst"><span lang="en">Small daily habits lead to big health changes!</span><span lang="ms">Tabiat kecil setiap hari membawa perubahan besar kepada kesihatan!</span></p>
+      <p lang="en">Improving your overall well-being doesn’t require a complete overhaul; consistency with simple routines is key.</p>
+      <p lang="ms">Meningkatkan kesejahteraan diri tidak memerlukan perubahan besar-besaran; yang penting ialah konsisten dengan rutin yang mudah.</p>
+      <ul role="list">
+        <li>
+          <h3><span lang="en">Drink more water</span><span lang="ms">Minum lebih banyak air</span></h3>
+          <p><span lang="en">Keep your body hydrated and energised. If you have heart failure or kidney disease, your doctor may limit your fluids. Follow that limit.</span><span lang="ms">Pastikan badan anda cukup air dan bertenaga. Jika anda menghidap kegagalan jantung atau penyakit buah pinggang, doktor mungkin mengehadkan cecair anda. Patuhi had itu.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">Move every day</span><span lang="ms">Bergerak setiap hari</span></h3>
+          <p><span lang="en">Light activity helps boost your strength and mood.</span><span lang="ms">Aktiviti ringan membantu meningkatkan kekuatan dan emosi anda.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">Get enough sleep</span><span lang="ms">Tidur secukupnya</span></h3>
+          <p><span lang="en">Quality rest helps your body recover and stay strong.</span><span lang="ms">Rehat yang berkualiti membantu badan pulih dan kekal kuat.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">Choose healthy snacks</span><span lang="ms">Pilih snek sihat</span></h3>
+          <p><span lang="en">Pick foods that give you clean and lasting energy.</span><span lang="ms">Pilih makanan berkhasiat yang membekalkan tenaga lebih lama.</span></p>
+        </li>
+      </ul>
     </div>
   </article>
 
-  <article class="sec article" id="digital-balance" aria-labelledby="digital-title">
-    <div class="wrap grid">
-      <header class="article-head">
-        <span class="no" aria-hidden="true">3</span>
-        <h2 class="t-64" id="digital-title"><span lang="en">Digital balance</span><span lang="ms">Keseimbangan digital</span></h2>
-        <div class="meta"><span data-readtime="digital-balance"></span> <a class="link link-up" href="#index"><span lang="en">Back to index</span><span lang="ms">Kembali ke indeks</span></a></div>
-      </header>
-      <div class="article-text">
-        <p class="standfirst"><span lang="en">Goals are built on mindful, daily routines.</span><span lang="ms">Matlamat dicapai melalui rutin harian yang dibuat dengan penuh sedar.</span></p>
-        
-          <p lang="en">Modern life demands a lot of screen time, but your body and mind need balance. Building mindful digital routines helps lower stress, prevent eye strain, and boost overall mental clarity.</p>
-          <p lang="ms">Kehidupan moden membuatkan kita lama menghadap skrin, tetapi badan dan minda perlukan keseimbangan. Rutin digital yang terkawal membantu mengurangkan tekanan, mencegah mata letih dan menjadikan fikiran lebih jelas.</p>
-        
-      </div>
-        <ul class="points" role="list">
-          <li>
-            <h3><span lang="en">Tech-free mornings</span><span lang="ms">Pagi tanpa gajet</span></h3>
-            <p><span lang="en">The first hour is for you, not your feeds. Read, stretch and reflect! Keep your gadgets and phone away. Go for a morning run or yoga and appreciate nature.</span><span lang="ms">Sejam pertama adalah untuk anda, bukan untuk media sosial. Baca buku, regangkan badan dan luangkan masa untuk berfikir! Jauhkan gajet dan telefon anda. Keluar berjoging atau beryoga pada waktu pagi dan hargai alam semula jadi.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">Screen-time boundaries</span><span lang="ms">Had masa skrin</span></h3>
-            <p><span lang="en">Set clear times for work, social media and unplugging. Protect your flow! Update your screen-time settings and get active with your hobbies.</span><span lang="ms">Tetapkan masa yang jelas untuk kerja, media sosial dan berehat daripada skrin. Lindungi fokus anda! Kemas kini tetapan masa skrin dan isi masa lapang dengan hobi yang aktif.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">Physical work breaks</span><span lang="ms">Rehat fizikal semasa bekerja</span></h3>
-            <p><span lang="en">Move, stretch and look away to protect your eyes, neck and back. Stand up and look at your surroundings. Find something interesting, clear your mind and release the stress from your body.</span><span lang="ms">Bergerak, regangkan badan dan alihkan pandangan untuk melindungi mata, leher dan belakang anda. Bangun dan lihat persekitaran anda. Cari sesuatu yang menarik, kosongkan fikiran dan lepaskan tekanan daripada badan anda.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">Offline nourishment</span><span lang="ms">Nikmati masa tanpa skrin</span></h3>
-            <p><span lang="en">Disconnect to connect with food, friends and offline joys. Savour life! Come on, let’s get outside! Play with your own pet or a friend’s cat. Please don’t touch strays. If an animal bites or scratches you, wash the wound with soap and running water for at least 15 minutes and see a doctor straight away. Not a fan of animals? Hang out with your family and friends, and keep up with the stories of their lives.</span><span lang="ms">Letakkan telefon, nikmati makanan dan luangkan masa bersama rakan-rakan. Jom keluar! Bermain dengan haiwan peliharaan anda atau kucing kawan anda. Jangan sentuh haiwan terbiar. Jika digigit atau dicakar, basuh luka dengan sabun dan air mengalir sekurang-kurangnya 15 minit dan segera berjumpa doktor. Kurang gemar haiwan? Lepak sahaja bersama keluarga dan rakan-rakan sambil bertukar cerita.</span></p>
-          </li>
-        </ul>
+  <article class="ed" id="digital-balance" aria-labelledby="digital-title">
+    <header>
+      <h2 id="digital-title"><span lang="en">Digital balance</span><span lang="ms">Keseimbangan digital</span></h2>
+      <p><a class="link" href="#index"><span lang="en">All articles</span><span lang="ms">Semua artikel</span></a></p>
+    </header>
+    <div class="ed-text">
+      <p class="standfirst"><span lang="en">Goals are built on mindful, daily routines.</span><span lang="ms">Matlamat dicapai melalui rutin harian yang dibuat dengan penuh sedar.</span></p>
+      <p lang="en">Modern life demands a lot of screen time, but your body and mind need balance. Building mindful digital routines helps lower stress, prevent eye strain, and boost overall mental clarity.</p>
+      <p lang="ms">Kehidupan moden membuatkan kita lama menghadap skrin, tetapi badan dan minda perlukan keseimbangan. Rutin digital yang terkawal membantu mengurangkan tekanan, mencegah mata letih dan menjadikan fikiran lebih jelas.</p>
+      <ul role="list">
+        <li>
+          <h3><span lang="en">Tech-free mornings</span><span lang="ms">Pagi tanpa gajet</span></h3>
+          <p><span lang="en">The first hour is for you, not your feeds. Read, stretch and reflect! Keep your gadgets and phone away. Go for a morning run or yoga and appreciate nature.</span><span lang="ms">Sejam pertama adalah untuk anda, bukan untuk media sosial. Baca buku, regangkan badan dan luangkan masa untuk berfikir! Jauhkan gajet dan telefon anda. Keluar berjoging atau beryoga pada waktu pagi dan hargai alam semula jadi.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">Screen-time boundaries</span><span lang="ms">Had masa skrin</span></h3>
+          <p><span lang="en">Set clear times for work, social media and unplugging. Protect your flow! Update your screen-time settings and get active with your hobbies.</span><span lang="ms">Tetapkan masa yang jelas untuk kerja, media sosial dan berehat daripada skrin. Lindungi fokus anda! Kemas kini tetapan masa skrin dan isi masa lapang dengan hobi yang aktif.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">Physical work breaks</span><span lang="ms">Rehat fizikal semasa bekerja</span></h3>
+          <p><span lang="en">Move, stretch and look away to protect your eyes, neck and back. Stand up and look at your surroundings. Find something interesting, clear your mind and release the stress from your body.</span><span lang="ms">Bergerak, regangkan badan dan alihkan pandangan untuk melindungi mata, leher dan belakang anda. Bangun dan lihat persekitaran anda. Cari sesuatu yang menarik, kosongkan fikiran dan lepaskan tekanan daripada badan anda.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">Offline nourishment</span><span lang="ms">Nikmati masa tanpa skrin</span></h3>
+          <p><span lang="en">Disconnect to connect with food, friends and offline joys. Savour life! Come on, let’s get outside! Play with your own pet or a friend’s cat. Please don’t touch strays. If an animal bites or scratches you, wash the wound with soap and running water for at least 15 minutes and see a doctor straight away. Not a fan of animals? Hang out with your family and friends, and keep up with the stories of their lives.</span><span lang="ms">Letakkan telefon, nikmati makanan dan luangkan masa bersama rakan-rakan. Jom keluar! Bermain dengan haiwan peliharaan anda atau kucing kawan anda. Jangan sentuh haiwan terbiar. Jika digigit atau dicakar, basuh luka dengan sabun dan air mengalir sekurang-kurangnya 15 minit dan segera berjumpa doktor. Kurang gemar haiwan? Lepak sahaja bersama keluarga dan rakan-rakan sambil bertukar cerita.</span></p>
+        </li>
+      </ul>
     </div>
   </article>
 
-  <article class="sec article" id="mental-health" aria-labelledby="mental-title">
-    <div class="wrap grid">
-      <header class="article-head">
-        <span class="no" aria-hidden="true">4</span>
-        <h2 class="t-64" id="mental-title"><span lang="en">Mental health awareness</span><span lang="ms">Kesedaran kesihatan mental</span></h2>
-        <div class="meta"><span data-readtime="mental-health"></span> <a class="link link-up" href="#index"><span lang="en">Back to index</span><span lang="ms">Kembali ke indeks</span></a></div>
-      </header>
-      <div class="article-text">
-        <p class="standfirst" lang="en">Mental wellness affects everything, from how we handle daily stress to how we connect with the people around us. If you’ve been feeling emotionally drained, overwhelmed, or just not like yourself lately, take this as a gentle sign to pause and check in on yourself.</p>
-        <p class="standfirst" lang="ms">Kesejahteraan mental mempengaruhi segala-galanya, daripada cara kita menangani tekanan harian hinggalah cara kita berhubung dengan orang di sekeliling. Jika anda berasa letih dari segi emosi, terbeban, atau rasa seperti bukan diri sendiri kebelakangan ini, anggaplah ini peringatan untuk berhenti seketika dan bertanya khabar diri sendiri.</p>
-        <p class="takeaway" lang="en"><strong>In crisis or thinking about suicide?</strong> Call Talian HEAL <a class="num" href="tel:15555">15555</a> (Ministry of Health, daily 8 am – midnight) or Befrienders KL <a class="num" href="tel:+60376272929">03-7627 2929</a> (24 hours, free, confidential). In immediate danger, call <a class="num" href="tel:999">999</a>.</p>
-        <p class="takeaway" lang="ms"><strong>Dalam krisis atau terfikir untuk bunuh diri?</strong> Hubungi Talian HEAL <a class="num" href="tel:15555">15555</a> (Kementerian Kesihatan, setiap hari 8 pagi – 12 tengah malam) atau Befrienders KL <a class="num" href="tel:+60376272929">03-7627 2929</a> (24 jam, percuma, sulit). Jika nyawa terancam, hubungi <a class="num" href="tel:999">999</a>.</p>
-      </div>
-        <ul class="points" role="list">
-          <li>
-            <h3><span lang="en">Why does mental health matter?</span><span lang="ms">Mengapa kesihatan mental penting?</span></h3>
-            <p><span lang="en">It helps us manage stress, improves relationships, supports productivity and creativity, and builds emotional resilience.</span><span lang="ms">Ia membantu kita menguruskan tekanan, memperbaik hubungan, menyokong produktiviti dan kreativiti, serta membina daya tahan emosi.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">Common mental health issues</span><span lang="ms">Masalah kesihatan mental yang biasa</span></h3>
-            <p><span lang="en">Anxiety, depression, burnout, stress and low self-esteem.</span><span lang="ms">Keresahan (anxiety), kemurungan, keletihan melampau (burnout), tekanan dan rasa rendah diri.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">Signs you should pay attention to</span><span lang="ms">Tanda-tanda yang perlu diberi perhatian</span></h3>
-            <p><span lang="en">Feeling overwhelmed for a long time, loss of interest in things you love, trouble sleeping or concentrating, and feeling emotionally tired.</span><span lang="ms">Berasa terbeban untuk tempoh yang lama, hilang minat terhadap perkara yang anda gemari, sukar tidur atau memberi tumpuan, dan berasa letih dari segi emosi.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">How to take care of your mental health</span><span lang="ms">Cara menjaga kesihatan mental anda</span></h3>
-            <p><span lang="en">Talk to someone you trust, take breaks and rest, express your feelings and seek professional help when needed.</span><span lang="ms">Bercakap dengan seseorang yang anda percayai, berehat secukupnya, luahkan perasaan anda dan dapatkan bantuan profesional apabila perlu.</span></p>
-          </li>
-        </ul>
+  <article class="ed" id="mental-health" aria-labelledby="mental-title">
+    <header>
+      <h2 id="mental-title"><span lang="en">Mental health awareness</span><span lang="ms">Kesedaran kesihatan mental</span></h2>
+      <p><a class="link" href="#index"><span lang="en">All articles</span><span lang="ms">Semua artikel</span></a></p>
+    </header>
+    <div class="ed-text">
+      <p class="standfirst" lang="en">Mental wellness affects everything, from how we handle daily stress to how we connect with the people around us. If you’ve been feeling emotionally drained, overwhelmed, or just not like yourself lately, take this as a gentle sign to pause and check in on yourself.</p>
+      <p class="standfirst" lang="ms">Kesejahteraan mental mempengaruhi segala-galanya, daripada cara kita menangani tekanan harian hinggalah cara kita berhubung dengan orang di sekeliling. Jika anda berasa letih dari segi emosi, terbeban, atau rasa seperti bukan diri sendiri kebelakangan ini, anggaplah ini peringatan untuk berhenti seketika dan bertanya khabar diri sendiri.</p>
+      <p class="ed-care" lang="en"><strong>In crisis or thinking about suicide?</strong> Call Talian HEAL <a class="num" href="tel:15555">15555</a> (Ministry of Health, daily 8 am – midnight) or Befrienders KL <a class="num" href="tel:+60376272929">03-7627 2929</a> (24 hours, free, confidential). In immediate danger, call <a class="num" href="tel:999">999</a>.</p>
+      <p class="ed-care" lang="ms"><strong>Dalam krisis atau terfikir untuk bunuh diri?</strong> Hubungi Talian HEAL <a class="num" href="tel:15555">15555</a> (Kementerian Kesihatan, setiap hari 8 pagi – 12 tengah malam) atau Befrienders KL <a class="num" href="tel:+60376272929">03-7627 2929</a> (24 jam, percuma, sulit). Jika nyawa terancam, hubungi <a class="num" href="tel:999">999</a>.</p>
+      <ul role="list">
+        <li>
+          <h3><span lang="en">Why does mental health matter?</span><span lang="ms">Mengapa kesihatan mental penting?</span></h3>
+          <p><span lang="en">It helps us manage stress, improves relationships, supports productivity and creativity, and builds emotional resilience.</span><span lang="ms">Ia membantu kita menguruskan tekanan, memperbaik hubungan, menyokong produktiviti dan kreativiti, serta membina daya tahan emosi.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">Common mental health issues</span><span lang="ms">Masalah kesihatan mental yang biasa</span></h3>
+          <p><span lang="en">Anxiety, depression, burnout, stress and low self-esteem.</span><span lang="ms">Keresahan (anxiety), kemurungan, keletihan melampau (burnout), tekanan dan rasa rendah diri.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">Signs you should pay attention to</span><span lang="ms">Tanda-tanda yang perlu diberi perhatian</span></h3>
+          <p><span lang="en">Feeling overwhelmed for a long time, loss of interest in things you love, trouble sleeping or concentrating, and feeling emotionally tired.</span><span lang="ms">Berasa terbeban untuk tempoh yang lama, hilang minat terhadap perkara yang anda gemari, sukar tidur atau memberi tumpuan, dan berasa letih dari segi emosi.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">How to take care of your mental health</span><span lang="ms">Cara menjaga kesihatan mental anda</span></h3>
+          <p><span lang="en">Talk to someone you trust, take breaks and rest, express your feelings and seek professional help when needed.</span><span lang="ms">Bercakap dengan seseorang yang anda percayai, berehat secukupnya, luahkan perasaan anda dan dapatkan bantuan profesional apabila perlu.</span></p>
+        </li>
+      </ul>
     </div>
   </article>
 
-  <article class="sec article" id="smoking" aria-labelledby="smoking-title">
-    <div class="wrap grid">
-      <header class="article-head">
-        <span class="no" aria-hidden="true">5</span>
-        <h2 class="t-64" id="smoking-title"><span lang="en">The health impact of smoking</span><span lang="ms">Kesan merokok terhadap kesihatan</span></h2>
-        <div class="meta"><span data-readtime="smoking"></span> <a class="link link-up" href="#index"><span lang="en">Back to index</span><span lang="ms">Kembali ke indeks</span></a></div>
-      </header>
-      <div class="article-text">
-        <p class="standfirst" lang="en">Every cigarette takes a toll on your body’s vital organs, but the benefits of quitting start within 20 minutes of your last cigarette. Free support to quit: <a href="https://jomquit.my" target="_blank" rel="noopener">jomquit.my</a> (Ministry of Health).</p>
-        <p class="standfirst" lang="ms">Setiap batang rokok memberi kesan buruk kepada organ penting dalam badan anda, tetapi manfaat berhenti merokok bermula dalam masa 20 minit selepas rokok terakhir anda. Sokongan percuma untuk berhenti: <a href="https://jomquit.my" target="_blank" rel="noopener">jomquit.my</a> (Kementerian Kesihatan).</p>
-      </div>
-        <ul class="points" role="list">
-          <li>
-            <h3><span lang="en">Lungs: the first to suffer</span><span lang="ms">Paru-paru: yang pertama menerima kesan</span></h3>
-            <p><span lang="en">Cigarette smoke damages lung tissue and causes diseases like bronchitis, emphysema and lung cancer. It weakens your lungs’ ability to breathe and absorb oxygen.</span><span lang="ms">Asap rokok merosakkan tisu paru-paru dan menyebabkan penyakit seperti bronkitis, emfisema dan kanser paru-paru. Ia melemahkan keupayaan paru-paru anda untuk bernafas dan menyerap oksigen.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">Heart: under constant attack</span><span lang="ms">Jantung: sentiasa diserang</span></h3>
-            <p><span lang="en">Smoking narrows blood vessels and raises blood pressure, forcing your heart to work harder. It significantly increases the risk of heart disease, stroke and heart attacks, including in younger smokers.</span><span lang="ms">Merokok menyempitkan saluran darah dan meningkatkan tekanan darah, memaksa jantung bekerja lebih keras. Ia meningkatkan risiko penyakit jantung, strok dan serangan jantung dengan ketara, termasuk dalam kalangan perokok muda.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">Brain: silent but deadly</span><span lang="ms">Otak: senyap tetapi membawa maut</span></h3>
-            <p><span lang="en">Nicotine changes brain chemistry and causes addiction. Without it, withdrawal brings irritability, low mood and poor concentration. Long-term smoking also raises the risk of stroke and cognitive decline, affecting memory and decision-making.</span><span lang="ms">Nikotin mengubah kimia otak dan menyebabkan ketagihan. Tanpanya, gejala penarikan menyebabkan cepat marah, murung dan kurang tumpuan. Merokok jangka panjang juga meningkatkan risiko strok dan kemerosotan kognitif, yang menjejaskan ingatan dan keupayaan membuat keputusan.</span></p>
-          </li>
-        </ul>
+  <article class="ed" id="smoking" aria-labelledby="smoking-title">
+    <header>
+      <h2 id="smoking-title"><span lang="en">The health impact of smoking</span><span lang="ms">Kesan merokok terhadap kesihatan</span></h2>
+      <p><a class="link" href="#index"><span lang="en">All articles</span><span lang="ms">Semua artikel</span></a></p>
+    </header>
+    <div class="ed-text">
+      <p class="standfirst" lang="en">Every cigarette takes a toll on your body’s vital organs, but the benefits of quitting start within 20 minutes of your last cigarette. Free support to quit: <a href="https://jomquit.my" target="_blank" rel="noopener">jomquit.my</a> (Ministry of Health).</p>
+      <p class="standfirst" lang="ms">Setiap batang rokok memberi kesan buruk kepada organ penting dalam badan anda, tetapi manfaat berhenti merokok bermula dalam masa 20 minit selepas rokok terakhir anda. Sokongan percuma untuk berhenti: <a href="https://jomquit.my" target="_blank" rel="noopener">jomquit.my</a> (Kementerian Kesihatan).</p>
+      <ul role="list">
+        <li>
+          <h3><span lang="en">Lungs: the first to suffer</span><span lang="ms">Paru-paru: yang pertama menerima kesan</span></h3>
+          <p><span lang="en">Cigarette smoke damages lung tissue and causes diseases like bronchitis, emphysema and lung cancer. It weakens your lungs’ ability to breathe and absorb oxygen.</span><span lang="ms">Asap rokok merosakkan tisu paru-paru dan menyebabkan penyakit seperti bronkitis, emfisema dan kanser paru-paru. Ia melemahkan keupayaan paru-paru anda untuk bernafas dan menyerap oksigen.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">Heart: under constant attack</span><span lang="ms">Jantung: sentiasa diserang</span></h3>
+          <p><span lang="en">Smoking narrows blood vessels and raises blood pressure, forcing your heart to work harder. It significantly increases the risk of heart disease, stroke and heart attacks, including in younger smokers.</span><span lang="ms">Merokok menyempitkan saluran darah dan meningkatkan tekanan darah, memaksa jantung bekerja lebih keras. Ia meningkatkan risiko penyakit jantung, strok dan serangan jantung dengan ketara, termasuk dalam kalangan perokok muda.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">Brain: silent but deadly</span><span lang="ms">Otak: senyap tetapi membawa maut</span></h3>
+          <p><span lang="en">Nicotine changes brain chemistry and causes addiction. Without it, withdrawal brings irritability, low mood and poor concentration. Long-term smoking also raises the risk of stroke and cognitive decline, affecting memory and decision-making.</span><span lang="ms">Nikotin mengubah kimia otak dan menyebabkan ketagihan. Tanpanya, gejala penarikan menyebabkan cepat marah, murung dan kurang tumpuan. Merokok jangka panjang juga meningkatkan risiko strok dan kemerosotan kognitif, yang menjejaskan ingatan dan keupayaan membuat keputusan.</span></p>
+        </li>
+      </ul>
     </div>
   </article>
 
-  <article class="band article" id="migraine" aria-labelledby="migraine-title">
-    <div class="wrap grid">
-      <header class="article-head">
-        <span class="no" aria-hidden="true">6</span>
-        <h2 class="t-64" id="migraine-title"><span lang="en">Migraine isn’t just a headache</span><span lang="ms">Migrain bukan sekadar sakit kepala</span></h2>
-        <div class="meta"><span data-readtime="migraine"></span> <a class="link link-up" href="#index"><span lang="en">Back to index</span><span lang="ms">Kembali ke indeks</span></a></div>
-      </header>
-      <div class="article-text">
-        <p class="question"><span lang="en">“Why do I feel completely exhausted before the head pain even starts?”</span><span lang="ms">“Kenapa saya rasa sangat letih sebelum sakit kepala bermula?”</span></p>
-        
-          <p lang="en">If you’ve ever asked yourself this, you might be experiencing a migraine phase without realising it! A migraine isn’t just a regular headache. It’s a complex cycle. It can move through up to four stages, and not everyone gets every stage.</p>
-          <p lang="ms">Jika anda pernah bertanya soalan ini, anda mungkin sedang melalui satu fasa migrain tanpa menyedarinya! Migrain bukan sekadar sakit kepala biasa. Migrain ialah satu kitaran yang kompleks. Ia boleh melalui sehingga empat peringkat, dan tidak semua orang mengalami setiap peringkat.</p>
-        
-      </div>
-        <ol class="stages wide">
-          <li>
-            <h3><span lang="en">Before the pain</span><span lang="ms">Sebelum sakit</span></h3>
-            <p><span lang="en">You might feel irritable, tired or hungry.</span><span lang="ms">Anda mungkin berasa mudah marah, letih atau lapar.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">During aura</span><span lang="ms">Semasa aura</span></h3>
-            <p><span lang="en">Up to a third of people with migraine get aura: blind spots, coloured lines or flashing lights, lasting no more than an hour.</span><span lang="ms">Sehingga satu pertiga penghidap migrain mengalami aura: titik buta, garisan berwarna atau cahaya berkelip, tidak lebih daripada sejam.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">The attack</span><span lang="ms">Serangan</span></h3>
-            <p><span lang="en">Intense pain, often on one side.</span><span lang="ms">Sakit yang teruk, selalunya pada sebelah kepala.</span></p>
-          </li>
-          <li>
-            <h3><span lang="en">Aftermath</span><span lang="ms">Selepas serangan</span></h3>
-            <p><span lang="en">Feeling drained for a day or two.</span><span lang="ms">Berasa lesu selama sehari atau dua.</span></p>
-          </li>
-        </ol>
-      <div class="article-text">
-        <p class="takeaway"><strong><span lang="en">Knowing the stages helps you catch it early:</span><span lang="ms">Mengenali peringkat-peringkat ini membantu anda mengesannya lebih awal:</span></strong>
-          <span lang="en">spotting the early signs gives you time to rest and follow the plan you agreed with your doctor.</span>
-          <span lang="ms">mengesan tanda awal memberi anda masa untuk berehat dan mengikut pelan yang dipersetujui bersama doktor anda.</span></p>
-        <p class="takeaway"><span lang="en">Call <a class="num" href="tel:999">999</a> for a sudden, extremely painful headache, weakness on one side, trouble speaking, confusion, a fit, or blurred or lost vision. See a doctor the same day if aura lasts more than an hour, an attack lasts more than 72 hours, or you are pregnant or have recently given birth. If you get aura, tell the doctor before starting the combined contraceptive pill.</span><span lang="ms">Hubungi <a class="num" href="tel:999">999</a> jika sakit kepala datang mengejut dan amat teruk, lemah sebelah badan, sukar bertutur, keliru, sawan, atau penglihatan kabur atau hilang. Berjumpa doktor pada hari yang sama jika aura berlarutan lebih sejam, serangan berlarutan lebih 72 jam, atau anda hamil atau baru bersalin. Jika anda mengalami aura, beritahu doktor sebelum memulakan pil perancang gabungan.</span></p>
-      </div>
+  <article class="ed" id="migraine" aria-labelledby="migraine-title">
+    <header>
+      <h2 id="migraine-title"><span lang="en">Migraine isn’t just a headache</span><span lang="ms">Migrain bukan sekadar sakit kepala</span></h2>
+      <p><a class="link" href="#index"><span lang="en">All articles</span><span lang="ms">Semua artikel</span></a></p>
+    </header>
+    <div class="ed-text">
+      <p class="question"><span lang="en">“Why do I feel completely exhausted before the head pain even starts?”</span><span lang="ms">“Kenapa saya rasa sangat letih sebelum sakit kepala bermula?”</span></p>
+      <p lang="en">If you’ve ever asked yourself this, you might be experiencing a migraine phase without realising it! A migraine isn’t just a regular headache. It’s a complex cycle. It can move through up to four stages, and not everyone gets every stage.</p>
+      <p lang="ms">Jika anda pernah bertanya soalan ini, anda mungkin sedang melalui satu fasa migrain tanpa menyedarinya! Migrain bukan sekadar sakit kepala biasa. Migrain ialah satu kitaran yang kompleks. Ia boleh melalui sehingga empat peringkat, dan tidak semua orang mengalami setiap peringkat.</p>
+    </div>
+      <ol class="ed-stages">
+        <li>
+          <h3><span lang="en">Before the pain</span><span lang="ms">Sebelum sakit</span></h3>
+          <p><span lang="en">You might feel irritable, tired or hungry.</span><span lang="ms">Anda mungkin berasa mudah marah, letih atau lapar.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">During aura</span><span lang="ms">Semasa aura</span></h3>
+          <p><span lang="en">Up to a third of people with migraine get aura: blind spots, coloured lines or flashing lights, lasting no more than an hour.</span><span lang="ms">Sehingga satu pertiga penghidap migrain mengalami aura: titik buta, garisan berwarna atau cahaya berkelip, tidak lebih daripada sejam.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">The attack</span><span lang="ms">Serangan</span></h3>
+          <p><span lang="en">Intense pain, often on one side.</span><span lang="ms">Sakit yang teruk, selalunya pada sebelah kepala.</span></p>
+        </li>
+        <li>
+          <h3><span lang="en">Aftermath</span><span lang="ms">Selepas serangan</span></h3>
+          <p><span lang="en">Feeling drained for a day or two.</span><span lang="ms">Berasa lesu selama sehari atau dua.</span></p>
+        </li>
+      </ol>
+    <div class="ed-text">
+      <p class="ed-care"><strong><span lang="en">Knowing the stages helps you catch it early:</span><span lang="ms">Mengenali peringkat-peringkat ini membantu anda mengesannya lebih awal:</span></strong>
+      <span lang="en">spotting the early signs gives you time to rest and follow the plan you agreed with your doctor.</span>
+      <span lang="ms">mengesan tanda awal memberi anda masa untuk berehat dan mengikut pelan yang dipersetujui bersama doktor anda.</span></p>
+      <p class="ed-care"><span lang="en">Call <a class="num" href="tel:999">999</a> for a sudden, extremely painful headache, weakness on one side, trouble speaking, confusion, a fit, or blurred or lost vision. See a doctor the same day if aura lasts more than an hour, an attack lasts more than 72 hours, or you are pregnant or have recently given birth. If you get aura, tell the doctor before starting the combined contraceptive pill.</span><span lang="ms">Hubungi <a class="num" href="tel:999">999</a> jika sakit kepala datang mengejut dan amat teruk, lemah sebelah badan, sukar bertutur, keliru, sawan, atau penglihatan kabur atau hilang. Berjumpa doktor pada hari yang sama jika aura berlarutan lebih sejam, serangan berlarutan lebih 72 jam, atau anda hamil atau baru bersalin. Jika anda mengalami aura, beritahu doktor sebelum memulakan pil perancang gabungan.</span></p>
     </div>
   </article>
+  </div>
 
-  <section class="sec marble" aria-labelledby="disclaimer-title">
-    <div class="wrap grid">
-      <h2 id="disclaimer-title" class="t-32 left"><span lang="en">A note from the clinic</span><span lang="ms">Nota daripada klinik</span></h2>
-      <p class="standfirst right"><span lang="en">These articles are for general health education and do not replace a consultation with a doctor. If you are unwell, please see a doctor. In an emergency, call <a class="num" href="tel:999">999</a>.</span><span lang="ms">Artikel ini adalah untuk pendidikan kesihatan umum dan tidak menggantikan konsultasi dengan doktor. Jika anda kurang sihat, sila berjumpa doktor. Jika kecemasan, hubungi <a class="num" href="tel:999">999</a>.</span></p>
+  <section class="sec-mist ed-note" aria-labelledby="disclaimer-title">
+    <div class="wrap">
+      <h2 id="disclaimer-title"><span lang="en">A note from the clinic</span><span lang="ms">Nota daripada klinik</span></h2>
+      <p><span lang="en">These articles are for general health education and do not replace a consultation with a doctor. If you are unwell, please see a doctor. In an emergency, call <a class="num" href="tel:999">999</a>.</span><span lang="ms">Artikel ini adalah untuk pendidikan kesihatan umum dan tidak menggantikan konsultasi dengan doktor. Jika anda kurang sihat, sila berjumpa doktor. Jika kecemasan, hubungi <a class="num" href="tel:999">999</a>.</span></p>
     </div>
   </section>
 </main>

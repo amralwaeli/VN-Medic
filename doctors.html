@@ -14,8 +14,10 @@
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="preload" href="assets/fonts/figtree-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/content.css">
 <script>(function(d,l){try{l=/[?&]lang=(ms|en)\b/.exec(location.search);l=l&&l[1];if(l)localStorage.setItem('vnLang',l);else l=localStorage.getItem('vnLang')}catch(e){}if(l==='en'){d.classList.remove('lang-ms');d.lang='en'}})(document.documentElement)</script>
 <script src="assets/js/status.js" defer></script>
 <script src="assets/js/main.js" defer></script>
@@ -24,64 +26,50 @@
 <header id="site-header"></header>
 
 <main id="main" tabindex="-1">
-  <div class="page-head">
-    <div class="wrap">
-      <p class="eyebrow"><span lang="en">Klinik VN Medic</span><span lang="ms">Klinik VN Medic</span></p>
-      <h1><span lang="en">Our doctors</span><span lang="ms">Doktor kami</span></h1>
-      <p class="intro"><span lang="en">Meet the resident doctors of Klinik VN Medic.</span><span lang="ms">Kenali doktor tetap Klinik VN Medic.</span></p>
-    </div>
-  </div>
+  <div class="page-head"><div class="wrap">
+    <h1><span lang="en">Our doctors</span><span lang="ms">Doktor kami</span></h1>
+    <p><span lang="en">Meet the resident doctors of Klinik VN Medic.</span><span lang="ms">Kenali doktor tetap Klinik VN Medic.</span></p>
+  </div></div>
 
-  <section class="sec" aria-label="Doktor tetap" data-en-aria-label="Resident doctors" data-ms-aria-label="Doktor tetap">
-    <div class="wrap profiles">
-      <article class="card profile" id="vinothan" aria-labelledby="dr-vinothan">
-        <!-- Portrait: add <img src="..." alt=""> inside .avatar and it covers the initials. -->
-        <div class="avatar avatar-lg" aria-hidden="true">VK</div>
-        <div class="profile-body">
-          <div>
-            <h2 id="dr-vinothan" class="doc-name">Dr.&nbsp;Vinothan Krishnamoorthy</h2>
-            <p class="doc-role"><span lang="en">Resident doctor · Owner</span><span lang="ms">Doktor tetap · Pemilik</span></p>
-            <p class="doc-role"><span lang="en">Registered medical practitioner</span><span lang="ms">Pengamal perubatan berdaftar</span></p>
-          </div>
-          <p class="badges"><span class="badge badge-quiet num"><span data-icon="shield"></span><span lang="en">MMC No. 78769</span><span lang="ms">No. MMC 78769</span></span></p>
-          <p class="standfirst" lang="en">Dr.&nbsp;Vinothan is the owner of Klinik VN Medic and provides primary healthcare.</p>
-          <p class="standfirst" lang="ms">Dr.&nbsp;Vinothan ialah pemilik Klinik VN Medic dan menyediakan penjagaan kesihatan primer.</p>
-          <p class="doc-bio" lang="en">Dr.&nbsp;Vinothan takes a patient-centred approach to each consultation.</p>
-          <p class="doc-bio" lang="ms">Dr.&nbsp;Vinothan mengamalkan pendekatan berpusatkan pesakit dalam setiap konsultasi.</p>
-          <a class="btn btn-lg" href="appointment.html?doctor=vinothan"><span data-icon="calendar"></span><span lang="en">Book with Dr.&nbsp;Vinothan</span><span lang="ms">Buat janji temu dengan Dr.&nbsp;Vinothan</span></a>
-        </div>
-      </article>
+  <section class="wrap drs" aria-label="Doktor tetap" data-en-aria-label="Resident doctors" data-ms-aria-label="Doktor tetap">
+    <article class="dr" id="vinothan" aria-labelledby="dr-vinothan">
+      <!-- Portrait: put <img src="..." alt="" width="800" height="1000"> here and it stands beside the name. Nothing else changes. -->
+      <h2 id="dr-vinothan">Dr.&nbsp;Vinothan <span>Krishnamoorthy</span></h2>
+      <div class="dr-text">
+        <p class="dr-role"><span lang="en">Resident doctor · Owner</span><span lang="ms">Doktor tetap · Pemilik</span></p>
+        <p class="dr-bio"><span lang="en">Dr.&nbsp;Vinothan is the owner of Klinik VN Medic, provides primary healthcare and takes a patient-centred approach to each consultation.</span><span lang="ms">Dr.&nbsp;Vinothan ialah pemilik Klinik VN Medic dan menyediakan penjagaan kesihatan primer. Beliau mengamalkan pendekatan berpusatkan pesakit dalam setiap konsultasi.</span></p>
+        <p class="dr-reg num"><span lang="en">Registered medical practitioner, MMC&nbsp;No.&nbsp;78769</span><span lang="ms">Pengamal perubatan berdaftar, No.&nbsp;MMC&nbsp;78769</span></p>
+        <a class="btn btn-lg" href="appointment.html?doctor=vinothan"><span lang="en">Book with Dr.&nbsp;Vinothan</span><span lang="ms">Buat janji temu dengan Dr.&nbsp;Vinothan</span></a>
+      </div>
+    </article>
 
-      <article class="card profile" id="neesshalini" aria-labelledby="dr-neesshalini">
-        <!-- Portrait: add <img src="..." alt=""> inside .avatar and it covers the initials. -->
-        <div class="avatar avatar-lg" aria-hidden="true">NB</div>
-        <div class="profile-body">
-          <div>
-            <h2 id="dr-neesshalini" class="doc-name">Dr.&nbsp;Neesshalini Bala Raj</h2>
-            <p class="doc-role"><span lang="en">Resident doctor · Co-owner</span><span lang="ms">Doktor tetap · Pemilik bersama</span></p>
-            <p class="doc-role"><span lang="en">Registered medical practitioner</span><span lang="ms">Pengamal perubatan berdaftar</span></p>
-          </div>
-          <p class="badges"><span class="badge badge-quiet num"><span data-icon="shield"></span><span lang="en">MMC No. 94686</span><span lang="ms">No. MMC 94686</span></span> <span class="badge"><span data-icon="user"></span><span lang="en">Female doctor · by appointment only</span><span lang="ms">Doktor wanita · dengan janji temu sahaja</span></span></p>
-          <p class="standfirst" lang="en">Dr.&nbsp;Neesshalini is the co-owner of Klinik VN Medic and provides primary healthcare.</p>
-          <p class="standfirst" lang="ms">Dr.&nbsp;Neesshalini ialah pemilik bersama Klinik VN Medic dan menyediakan penjagaan kesihatan primer.</p>
-          <p class="doc-bio" lang="en">Dr.&nbsp;Neesshalini sees patients of all ages, with a focus on patient education and continuity of care.</p>
-          <p class="doc-bio" lang="ms">Dr.&nbsp;Neesshalini merawat pesakit semua peringkat umur, dengan tumpuan pada pendidikan pesakit dan rawatan susulan yang berterusan.</p>
-          <a class="btn btn-lg" href="appointment.html?doctor=neesshalini"><span data-icon="calendar"></span><span lang="en">Book with Dr.&nbsp;Neesshalini</span><span lang="ms">Buat janji temu dengan Dr.&nbsp;Neesshalini</span></a>
-        </div>
-      </article>
-    </div>
+    <article class="dr" id="neesshalini" aria-labelledby="dr-neesshalini">
+      <!-- Portrait: put <img src="..." alt="" width="800" height="1000"> here and it stands beside the name. Nothing else changes. -->
+      <h2 id="dr-neesshalini">Dr.&nbsp;Neesshalini <span>Bala Raj</span></h2>
+      <div class="dr-text">
+        <p class="dr-role"><span lang="en">Resident doctor · Co-owner</span><span lang="ms">Doktor tetap · Pemilik bersama</span></p>
+        <p class="dr-role"><span lang="en">Female doctor, by appointment only</span><span lang="ms">Doktor wanita, dengan janji temu sahaja</span></p>
+        <p class="dr-bio"><span lang="en">Dr.&nbsp;Neesshalini is the co-owner of Klinik VN Medic and provides primary healthcare. She sees patients of all ages, with a focus on patient education and continuity of care.</span><span lang="ms">Dr.&nbsp;Neesshalini ialah pemilik bersama Klinik VN Medic dan menyediakan penjagaan kesihatan primer. Beliau merawat pesakit semua peringkat umur, dengan tumpuan pada pendidikan pesakit dan rawatan susulan yang berterusan.</span></p>
+        <p class="dr-reg num"><span lang="en">Registered medical practitioner, MMC&nbsp;No.&nbsp;94686</span><span lang="ms">Pengamal perubatan berdaftar, No.&nbsp;MMC&nbsp;94686</span></p>
+        <a class="btn btn-lg" href="appointment.html?doctor=neesshalini"><span lang="en">Book with Dr.&nbsp;Neesshalini</span><span lang="ms">Buat janji temu dengan Dr.&nbsp;Neesshalini</span></a>
+      </div>
+    </article>
   </section>
 
-  <section class="band" aria-labelledby="female-title">
-    <div class="wrap grid">
-      <div class="most">
-      <p class="eyebrow"><span lang="en">Female doctor</span><span lang="ms">Doktor wanita</span></p>
-      <h2 id="female-title" class="t-64"><span lang="en">Prefer a female doctor?</span><span lang="ms">Lebih selesa dengan doktor wanita?</span></h2>
-      </div>
-      <p class="t-32 right gap"><span lang="en">To see our female doctor, Dr.&nbsp;Neesshalini, please book first. Use the appointment form or call us, and our clinic team will confirm your slot.</span><span lang="ms">Untuk berjumpa doktor wanita kami, Dr.&nbsp;Neesshalini, sila buat janji temu dahulu. Gunakan borang janji temu atau telefon kami, dan kakitangan klinik akan mengesahkan masa anda.</span></p>
-      <div class="btns right mt-m">
-        <a class="btn btn-lg" href="appointment.html?doctor=neesshalini"><span data-icon="calendar"></span><span lang="en">Book with Dr.&nbsp;Neesshalini</span><span lang="ms">Buat janji temu dengan Dr.&nbsp;Neesshalini</span></a>
-        <a class="btn btn-lg btn-wa" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span lang="en">Ask on WhatsApp</span><span lang="ms">Tanya di WhatsApp</span></a>
+  <section class="split" aria-labelledby="female-title">
+    <figure class="cap-photo">
+      <img src="assets/img/gallery/consultation-room-720.webp" srcset="assets/img/gallery/consultation-room-720.webp 720w, assets/img/gallery/consultation-room.webp 900w" sizes="(min-width: 960px) 50vw, 100vw" width="900" height="1200" loading="lazy" style="object-position: 50% 52%"
+           alt="Bilik konsultasi dengan meja doktor, katil pemeriksaan dan mesin ultrabunyi"
+           data-en-alt="Consultation room with the doctor’s desk, an examination bed and an ultrasound machine"
+           data-ms-alt="Bilik konsultasi dengan meja doktor, katil pemeriksaan dan mesin ultrabunyi">
+      <figcaption><span lang="en">Consultation room</span><span lang="ms">Bilik konsultasi</span></figcaption>
+    </figure>
+    <div class="split-text">
+      <h2 id="female-title"><span lang="en">Prefer a female doctor?</span><span lang="ms">Lebih selesa dengan doktor wanita?</span></h2>
+      <p class="big"><span lang="en">To see our female doctor, Dr.&nbsp;Neesshalini, please book first. Use the appointment form or call us, and our clinic team will confirm your slot.</span><span lang="ms">Untuk berjumpa doktor wanita kami, Dr.&nbsp;Neesshalini, sila buat janji temu dahulu. Gunakan borang janji temu atau telefon kami, dan kakitangan klinik akan mengesahkan masa anda.</span></p>
+      <div class="btns">
+        <a class="btn btn-lg" href="appointment.html?doctor=neesshalini"><span lang="en">Book an appointment</span><span lang="ms">Buat janji temu</span></a>
+        <a class="btn btn-lg btn-line" href="https://wa.me/6074702230" target="_blank" rel="noopener"><span data-icon="whatsapp"></span><span lang="en">Ask on WhatsApp</span><span lang="ms">Tanya di WhatsApp</span></a>
       </div>
     </div>
   </section>
