@@ -9,11 +9,10 @@
     email: 'info@vn-medic.com',
     kkliu: '', // advertising approval, e.g. '1234 / EXP 31.12.2027'; the footer shows it only when filled in
     maps: 'https://www.google.com/maps/search/?api=1&query=Klinik+VN+Medic+No+57+Jalan+Flora+1%2F9+Taman+Pulai+Flora+81300+Skudai+Johor',
-    // shortcut: Facebook/TikTok are search links until the real page URLs are known
     social: {
       instagram: 'https://www.instagram.com/klinikvnmedicc/',
-      facebook: 'https://www.facebook.com/search/top?q=Klinik%20VN%20Medic',
-      tiktok: 'https://www.tiktok.com/search?q=Klinik%20VN%20Medic'
+      facebook: 'https://www.facebook.com/KlinikVNMedic/',
+      tiktok: 'https://www.tiktok.com/@klinik.vn.medic'
     }
   };
 
@@ -137,7 +136,7 @@
           '<a class="header-phone num" href="' + SITE.tel + '">' + icon('phone') + '<span class="sr-only">' + bi('Call ', 'Telefon ') + '</span>' + SITE.phone + '</a>' +
           langToggle() +
           '<a class="btn btn-sm" href="' + BOOK + '"' + cur('appointment.html') + '>' +
-            bi('Book<span class="hide-sm"> appointment</span>', '<span class="hide-sm">Buat janji temu</span><span class="show-sm">Tempah</span>') + '</a>' +
+            bi('Book<span class="hide-sm"> appointment</span>', '<span class="hide-sm">Buat janji temu</span><span class="show-sm">Janji temu</span>') + '</a>' +
           '<button class="menu-btn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-menu">' + icon('menu') + 'Menu</button>' +
         '</div>' +
       '</div>' +
@@ -151,7 +150,7 @@
             '<p class="menu-contact">' +
               '<a class="num" href="' + SITE.tel + '">' + icon('phone') + '<span>' + bi('Call ', 'Telefon ') + SITE.phone + '</span></a>' +
               '<a ' + ext(SITE.wa) + '>' + icon('whatsapp') + '<span>WhatsApp ' + SITE.phone + '</span></a>' +
-              '<a href="mailto:' + SITE.email + '">' + icon('mail') + '<span>' + SITE.email + '</span></a>' +
+              '<span class="mail">' + icon('mail') + '<span>' + SITE.email + '</span></span>' + // text, not a link: phones would open their own mail app
             '</p>' +
             '<p class="menu-addr">No. 57 ' + FLOOR + ', Jalan Flora 1/9, Taman Pulai Flora, 81300 Skudai, Johor</p>' +
             langToggle() +
@@ -198,7 +197,7 @@
           '<ul class="foot-list">' +
             item('href="' + SITE.tel + '"', icon('phone') + '<span>' + bi('Call ', 'Telefon ') + '<span class="num">' + SITE.phone + '</span></span>') +
             item(ext(SITE.wa), icon('whatsapp') + '<span>WhatsApp <span class="num">' + SITE.phone + '</span></span>') +
-            item('href="mailto:' + SITE.email + '"', icon('mail') + '<span>' + SITE.email + '</span>') +
+            '<li><span class="mail">' + icon('mail') + '<span>' + SITE.email + '</span></span></li>' +
             item('href="contact.html"', bi('All contact details', 'Semua maklumat hubungan')) +
           '</ul>') +
         col('Hours', 'Waktu operasi',
@@ -310,7 +309,7 @@
     document.dispatchEvent(new Event('langchange'));
   }
 
-  setLang(currentLang()); // Malay, unless the script in <head> found ?lang=en or a saved choice of English
+  setLang(currentLang()); // English, unless the script in <head> found ?lang=ms or a saved choice of Malay
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-set-lang]');

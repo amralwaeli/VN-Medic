@@ -1,23 +1,24 @@
 <!DOCTYPE html>
-<html lang="ms" class="lang-ms">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-en="Book an Appointment | Klinik VN Medic, Skudai" data-ms="Buat Janji Temu | Klinik VN Medic, Skudai">Buat Janji Temu | Klinik VN Medic, Skudai</title>
-<meta name="description" content="Mohon janji temu di Klinik VN Medic, Skudai. Pilih tarikh, masa dan doktor, kemudian tempah masa itu dalam talian. Kakitangan klinik akan menghubungi anda untuk mengesahkannya." data-en-content="Request an appointment at Klinik VN Medic, Skudai. Choose your preferred date, time and doctor, and book the time online. Our clinic team will contact you to confirm." data-ms-content="Mohon janji temu di Klinik VN Medic, Skudai. Pilih tarikh, masa dan doktor, kemudian tempah masa itu dalam talian. Kakitangan klinik akan menghubungi anda untuk mengesahkannya.">
+<meta name="format-detection" content="email=no">
+<title data-en="Book an Appointment | Klinik VN Medic, Skudai" data-ms="Buat Janji Temu | Klinik VN Medic, Skudai">Book an Appointment | Klinik VN Medic, Skudai</title>
+<meta name="description" content="Request an appointment at Klinik VN Medic, Skudai. Choose your preferred date, time and doctor, and book the time online. Our clinic team will contact you to confirm." data-en-content="Request an appointment at Klinik VN Medic, Skudai. Choose your preferred date, time and doctor, and book the time online. Our clinic team will contact you to confirm." data-ms-content="Mohon janji temu di Klinik VN Medic, Skudai. Pilih tarikh, masa dan doktor, kemudian tempah masa itu dalam talian. Kakitangan klinik akan menghubungi anda untuk mengesahkannya.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Klinik VN Medic">
-<meta property="og:title" content="Buat Janji Temu | Klinik VN Medic, Skudai">
-<meta property="og:description" content="Mohon janji temu di Klinik VN Medic, Skudai. Pilih tarikh, masa dan doktor, kemudian tempah masa itu dalam talian. Kakitangan klinik akan menghubungi anda untuk mengesahkannya.">
-<meta property="og:locale" content="ms_MY">
-<meta property="og:locale:alternate" content="en_MY">
+<meta property="og:title" content="Book an Appointment | Klinik VN Medic, Skudai">
+<meta property="og:description" content="Request an appointment at Klinik VN Medic, Skudai. Choose your preferred date, time and doctor, and book the time online. Our clinic team will contact you to confirm.">
+<meta property="og:locale" content="en_MY">
+<meta property="og:locale:alternate" content="ms_MY">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/figtree-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
-<script>(function(d,l){try{l=/[?&]lang=(ms|en)\b/.exec(location.search);l=l&&l[1];if(l)localStorage.setItem('vnLang',l);else l=localStorage.getItem('vnLang')}catch(e){}if(l==='en'){d.classList.remove('lang-ms');d.lang='en'}})(document.documentElement)</script>
+<script>(function(d,l){try{l=/[?&]lang=(ms|en)\b/.exec(location.search);l=l&&l[1];if(l)localStorage.setItem('vnLang',l);else l=localStorage.getItem('vnLang')}catch(e){}if(l==='ms'){d.classList.add('lang-ms');d.lang='ms'}})(document.documentElement)</script>
 <script src="assets/js/status.js" defer></script>
 <script src="assets/js/booking-config.js" defer></script>
 <script src="assets/js/booking.js" defer></script>
@@ -45,7 +46,7 @@
     </div>
   </div>
 
-  <section class="wrap book" aria-label="Permohonan janji temu" data-en-aria-label="Appointment request" data-ms-aria-label="Permohonan janji temu">
+  <section class="wrap book" aria-label="Appointment request" data-en-aria-label="Appointment request" data-ms-aria-label="Permohonan janji temu">
     <div class="form-success navy" id="appt-success" tabindex="-1" hidden>
           <h2><span lang="en">Your time is held</span><span lang="ms">Masa anda telah dikhaskan</span></h2>
           <p id="appt-ref"><span lang="en">Booking reference:</span><span lang="ms">Rujukan tempahan:</span> <strong class="num"></strong></p>
@@ -92,8 +93,8 @@
               <!-- forms.js fills both: people press the buttons, the select carries the value -->
               <div class="times" id="appt-times"></div>
               <p class="hint times-key"><span lang="en">Crossed-out times are taken.</span><span lang="ms">Masa yang dipotong sudah penuh.</span></p>
-              <select id="appt-time" name="time" required aria-label="Masa yang anda mahu" data-en-aria-label="Preferred time" data-ms-aria-label="Masa yang anda mahu">
-                <option value="" data-en="Select a time" data-ms="Pilih masa">Pilih masa</option>
+              <select id="appt-time" name="time" required aria-label="Preferred time" data-en-aria-label="Preferred time" data-ms-aria-label="Masa yang anda mahu">
+                <option value="" data-en="Select a time" data-ms="Pilih masa">Select a time</option>
               </select>
             </fieldset>
           </fieldset>
@@ -104,19 +105,19 @@
             <div class="field">
               <label for="appt-type"><span lang="en">Type of appointment</span><span lang="ms">Jenis janji temu</span><span class="req" aria-hidden="true">*</span></label>
               <select id="appt-type" name="type" required>
-                <option value="" data-en="Select appointment type" data-ms="Pilih jenis janji temu">Pilih jenis janji temu</option>
-                <option value="general" data-en="General Consultation" data-ms="Konsultasi Am">Konsultasi Am</option>
-                <option value="chronic" data-en="Chronic Disease Follow-up" data-ms="Susulan Penyakit Kronik">Susulan Penyakit Kronik</option>
-                <option value="screeninga" data-en="Screening Package A (RM 79)" data-ms="Pakej Saringan A (RM79)">Pakej Saringan A (RM79)</option>
-                <option value="screeningb" data-en="Screening Package B (RM 150)" data-ms="Pakej Saringan B (RM150)">Pakej Saringan B (RM150)</option>
-                <option value="screeningc" data-en="Screening Package C (RM 250)" data-ms="Pakej Saringan C (RM250)">Pakej Saringan C (RM250)</option>
-                <option value="screening" data-en="Health Screening (not sure yet)" data-ms="Pakej Saringan (belum pasti)">Pakej Saringan (belum pasti)</option>
-                <option value="wound" data-en="Wound Care Dressing Follow-up" data-ms="Cuci Luka (Susulan)">Cuci Luka (Susulan)</option>
-                <option value="preemployment" data-en="Pre-employment Medical Check-up" data-ms="Pemeriksaan Perubatan Prapekerjaan">Pemeriksaan Perubatan Prapekerjaan</option>
-                <option value="vaccination" data-en="Vaccination" data-ms="Vaksinasi">Vaksinasi</option>
-                <option value="minor" data-en="Minor Procedure" data-ms="Prosedur Kecil">Prosedur Kecil</option>
-                <option value="maternity" data-en="Maternity" data-ms="Pemeriksaan Ibu Mengandung">Pemeriksaan Ibu Mengandung</option>
-                <option value="others" data-en="Others" data-ms="Lain-lain">Lain-lain</option>
+                <option value="" data-en="Select appointment type" data-ms="Pilih jenis janji temu">Select appointment type</option>
+                <option value="general" data-en="General Consultation" data-ms="Konsultasi Am">General Consultation</option>
+                <option value="chronic" data-en="Chronic Disease Follow-up" data-ms="Susulan Penyakit Kronik">Chronic Disease Follow-up</option>
+                <option value="screeninga" data-en="Screening Package A (RM 79)" data-ms="Pakej Saringan A (RM79)">Screening Package A (RM 79)</option>
+                <option value="screeningb" data-en="Screening Package B (RM 150)" data-ms="Pakej Saringan B (RM150)">Screening Package B (RM 150)</option>
+                <option value="screeningc" data-en="Screening Package C (RM 250)" data-ms="Pakej Saringan C (RM250)">Screening Package C (RM 250)</option>
+                <option value="screening" data-en="Health Screening (not sure yet)" data-ms="Pakej Saringan (belum pasti)">Health Screening (not sure yet)</option>
+                <option value="wound" data-en="Wound Care Dressing Follow-up" data-ms="Cuci Luka (Susulan)">Wound Care Dressing Follow-up</option>
+                <option value="preemployment" data-en="Pre-employment Medical Check-up" data-ms="Pemeriksaan Perubatan Prapekerjaan">Pre-employment Medical Check-up</option>
+                <option value="vaccination" data-en="Vaccination" data-ms="Vaksinasi">Vaccination</option>
+                <option value="minor" data-en="Minor Procedure" data-ms="Prosedur Kecil">Minor Procedure</option>
+                <option value="maternity" data-en="Maternity" data-ms="Pemeriksaan Ibu Mengandung">Maternity</option>
+                <option value="others" data-en="Others" data-ms="Lain-lain">Others</option>
               </select>
               <p class="field-error" id="appt-type-error"></p>
             </div>
@@ -143,8 +144,8 @@
               <label for="appt-pay"><span lang="en">Payment</span><span lang="ms">Bayaran</span> <span class="optional"><span lang="en">(optional)</span><span lang="ms">(tidak wajib)</span></span></label>
               <!-- Keep the panels in step with panels.html -->
               <select id="appt-pay" name="payment">
-                <option value="" data-en="Choose if you know" data-ms="Pilih jika sudah tahu">Pilih jika sudah tahu</option>
-                <option value="self" data-en="Self-pay" data-ms="Bayar sendiri">Bayar sendiri</option>
+                <option value="" data-en="Choose if you know" data-ms="Pilih jika sudah tahu">Choose if you know</option>
+                <option value="self" data-en="Self-pay" data-ms="Bayar sendiri">Self-pay</option>
                 <option>Panel: Emas Care Plus</option>
                 <option>Panel: Health Connect – MediExpress</option>
                 <option>Panel: Mednefits</option>
@@ -153,7 +154,7 @@
                 <option>Panel: PM Care</option>
                 <option>Panel: iXchange</option>
                 <option>Panel: Raffles Medical Group</option>
-                <option value="other" data-en="Other panel" data-ms="Panel lain">Panel lain</option>
+                <option value="other" data-en="Other panel" data-ms="Panel lain">Other panel</option>
               </select>
             </div>
           </fieldset>
@@ -171,7 +172,7 @@
             <div class="field">
               <label for="appt-phone"><span lang="en">Contact number</span><span lang="ms">Nombor telefon</span><span class="req" aria-hidden="true">*</span></label>
               <input type="tel" id="appt-phone" name="phone" autocomplete="tel" inputmode="tel" required
-                     pattern="\+?[0-9\s\-\(\)]{9,20}" placeholder="cth. 012-345 6789" data-en-placeholder="e.g. 012-345 6789" data-ms-placeholder="cth. 012-345 6789">
+                     pattern="\+?[0-9\s\-\(\)]{9,20}" placeholder="e.g. 012-345 6789" data-en-placeholder="e.g. 012-345 6789" data-ms-placeholder="cth. 012-345 6789">
               <p class="field-error" id="appt-phone-error"></p>
             </div>
             </div>
